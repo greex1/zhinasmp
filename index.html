@@ -174,7 +174,7 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
     </div>
     <div style="margin:2px 0 10px"><button id="refreshPlayers" class="open-btn" title="重新获取服务器内的玩家数量">重新拉取玩家人数</button></div>
     <div class="chart-wrap"><canvas id="playerChart"></canvas></div>
-    <div class="player-addr">监控地址：<code>play.simpfun.cn:40494因为端口拉取原因，你看到的人数是两分钟前的</code></div>
+    <div class="player-addr">监控地址：<code>play.simpfun.cn:40494</code></div>
   </div>
   <div class="section-title">服务器图片</div>
   <div class="images">
@@ -446,7 +446,7 @@ $("cancelMail").onclick=()=>hideModal($("emailModal"));
     var old = b.textContent;
     b.textContent = '拉取中...如果还是是那么多人，请点击网页上方的重新加载按钮';
     if(window.fetchPlayerCount) window.fetchPlayerCount();
-    setTimeout(function(){ b.disabled = false; b.textContent = old; }, 10000);
+    setTimeout(function(){ b.disabled = false; b.textContent = old; }, 1200);
   });
 })();
 
