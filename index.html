@@ -172,14 +172,15 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
         <div class="player-stat"><small>服务器状态</small><strong id="liveStatus">--</strong></div>
       </div>
     </div>
+    <div style="margin:2px 0 10px"><button id="refreshPlayers" class="open-btn" title="重新获取服务器内的玩家数量">重新拉取玩家人数</button></div>
     <div class="chart-wrap"><canvas id="playerChart"></canvas></div>
-    <div class="player-addr">监控地址：<code>play.simpfun.cn:40494</code></div>
+    <div class="player-addr">监控地址：<code>play.simpfun.cn:40494因为端口原因你看到的是两分钟前的人数</code></div>
   </div>
   <div class="section-title">服务器图片</div>
   <div class="images">
     <figure class="image-card"><img src="chinasmp/1.png" alt="服务器图片 1" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 1.png'"><figcaption>优秀的bot</figcaption></figure>
-    <figure class="image-card"><img src="chinasmp/2.png" alt="服务器图片 2" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 2.png'"><figcaption>WatchThemAC反作弊团伙</figcaption></figure>
-    <figure class="image-card"><img src="chinasmp/3.png" alt="服务器图片 3" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 3.png'"><figcaption>令人激动的笨且完美的场地</figcaption></figure>
+    <figure class="image-card"><img src="chinasmp/2.png" alt="服务器图片 2" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 2.png'"><figcaption>WatchThemAC反作弊团支持本服</figcaption></figure>
+    <figure class="image-card"><img src="chinasmp/3.png" alt="服务器图片 3" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 3.png'"><figcaption>无比激动的场地</figcaption></figure>
   </div>
 </section>
 <section id="dataPage" class="page">
@@ -188,7 +189,7 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
     <h2>服务器资料</h2>
     <p>会展示一些资料</p>
     <div class="facts">
-      <div class="fact"><small>责任划分</small><strong>一些资料可能出错请谨慎辨认不承担责任</strong></div>
+      <div class="fact"><small>责任</small><strong>一些资料可能出错请谨慎辨认</strong></div>
       <div class="fact"><small>已发现文件</small><strong id="dataCount">0</strong></div>
       <div class="fact"><small>扫描范围</small><strong>全部的库</strong></div>
     </div>
@@ -279,7 +280,7 @@ async function openText(file,name){
     if(head.includes("<!doctype html")||head.includes("<html")) throw new Error("服务端返回了网页而非文件");
     const pre=document.createElement("pre");pre.textContent=text;
     $("modalContent").replaceChildren(pre);
-  }catch(e){$("modalContent").textContent="无法读取该 TXT 文件"}
+  }catch(e){$("modalContent").textContent="无法读取该 TXT 文件。"}
 }
 $("closeFile").onclick=()=>hideModal(fileModal);
 [fileModal,$("settingsModal"),$("emailModal")].forEach(el=>el.addEventListener("click",e=>{if(e.target===el)hideModal(el)}));
@@ -306,7 +307,7 @@ let pendingMailText="";
 $("submitBtn").addEventListener("click",async()=>{
   const name=$("author").value.trim(),qq=$("qq").value.trim(),reason=$("reason").value.trim();
   if(!name||!qq||!reason){toast("请填写名字、QQ 号和投稿内容");return}
-  if(!/^\d{5,12}$/.test(qq)){toast("请检查 QQ 号码格式（不是邮箱！）");return}
+  if(!/^\d{5,12}$/.test(qq)){toast("请检查 QQ 号码格式（不是邮箱！！！）");return}
   pendingMailText=`Z服务器投稿\n投稿人：${name}\nQQ：${qq}\n投稿原因 / 内容：\n${reason}`;
   const btn=$("submitBtn");btn.disabled=true;btn.classList.remove("success");btn.classList.add("loading");btn.textContent="";
   await new Promise(r=>setTimeout(r,200));
@@ -328,7 +329,7 @@ $("cancelMail").onclick=()=>hideModal($("emailModal"));
   var SERVER_ADDR = 'play.simpfun.cn:40494';
   var API_URL = 'https://api.mcsrvstat.us/3/' + encodeURIComponent(SERVER_ADDR);
   var MAX_POINTS = 60;
-  var INTERVAL = 10000;
+  var INTERVAL = 15000;
 
   var timeLabels = [];
   var onlineData = [];
@@ -428,9 +429,24 @@ $("cancelMail").onclick=()=>hideModal($("emailModal"));
       });
   }
 
+  window.fetchPlayerCount = fetchPlayerCount;
   initChart();
   fetchPlayerCount();
   setInterval(fetchPlayerCount, INTERVAL);
+})();
+
+/* 新增：重新拉取玩家人数按钮事件 */
+(function(){
+  var b = document.getElementById('refreshPlayers');
+  if(!b) return;
+  b.addEventListener('click', function(){
+    if(b.disabled) return;
+    b.disabled = true;
+    var old = b.textContent;
+    b.textContent = '拉取中...如果结果仍然，直接点击网页上方的重新加载按钮加载';
+    if(window.fetchPlayerCount) window.fetchPlayerCount();
+    setTimeout(function(){ b.disabled = false; b.textContent = old; }, 1200);
+  });
 })();
 
 loadFiles();
