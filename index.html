@@ -89,10 +89,30 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
 
 /* PC端：服务器图片整体左移40px，与上方标题横线左侧对齐；手机端不偏移，避免超出屏幕 */
 @media(min-width:651px){.images{margin-left:-40px}}
+
+/* ========== 实时在线人数面板 ========== */
+.player-panel{background:var(--panel);border:1px solid var(--line);padding:24px;margin-bottom:18px}
+.player-panel .panel-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.player-panel .panel-title{display:flex;align-items:center;gap:10px}
+.player-panel .panel-title h3{margin:0;font-size:17px}
+.live-dot{width:8px;height:8px;background:var(--green);display:inline-block;animation:livePulse 1.5s ease infinite}
+@keyframes livePulse{0%,100%{opacity:1}50%{opacity:.3}}
+.player-stats{display:flex;gap:1px;background:var(--line);border:1px solid var(--line)}
+.player-stat{background:var(--panel2);padding:12px 18px;text-align:center;min-width:100px}
+.player-stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:2px}
+.player-stat strong{font-size:20px}
+.player-stat strong.online{color:var(--green)}
+.player-stat strong.offline{color:var(--red)}
+.chart-wrap{position:relative;width:100%;height:260px;margin-top:8px}
+.chart-wrap canvas{width:100%!important;height:100%!important}
+.player-addr{font-size:12px;color:var(--muted);margin-top:6px;text-align:right}
+.player-addr code{font-family:ui-monospace,monospace;color:var(--red)}
+@media(max-width:650px){.player-panel{padding:16px}.player-stats{flex-direction:column}.player-stat{min-width:0}.chart-wrap{height:200px}.player-panel .panel-head{flex-direction:column;align-items:flex-start}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
 <body>
-<header class="top-wrap"><div class="brand"><h1>Z服务器权威官网</h1><p>Z SERVER · OFFICIAL WEBSITE</p></div></header>
+<header class="top-wrap"><div class="brand"><h1>Z服务器权威官网</h1><p>Z SERVER OFFICIAL WEBSITE</p></div></header>
 <main>
 <section id="homePage" class="page active">
   <div class="hero">
@@ -105,11 +125,27 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
       <div class="fact"><small>客户端兼容</small><strong>1.7 – 26.4</strong></div>
     </div>
   </div>
-  <div class="section-title">服务器图片</div>
+  <div class="section-title">5s在线人数</div>
+  <div class="player-panel">
+    <div class="panel-head">
+      <div class="panel-title">
+        <span class="live-dot"></span>
+        <h3>服务器在线监控</h3>
+      </div>
+      <div class="player-stats">
+        <div class="player-stat"><small>当前在线</small><strong id="liveOnline" class="online">--</strong></div>
+        <div class="player-stat"><small>最大人数</small><strong id="liveMax">--</strong></div>
+        <div class="player-stat"><small>服务器状态</small><strong id="liveStatus">--</strong></div>
+      </div>
+    </div>
+    <div class="chart-wrap"><canvas id="playerChart"></canvas></div>
+    <div class="player-addr">监控地址：<code>play.simpfun.cn:40494</code></div>
+  </div>
+  <div class="section-title">图册</div>
   <div class="images">
-    <figure class="image-card"><img src="chinasmp/1.png" alt="服务器图片 1" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 1.png'"><figcaption>SERVER / 01</figcaption></figure>
-    <figure class="image-card"><img src="chinasmp/2.png" alt="服务器图片 2" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 2.png'"><figcaption>SERVER / 02</figcaption></figure>
-    <figure class="image-card"><img src="chinasmp/3.png" alt="服务器图片 3" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 3.png'"><figcaption>SERVER / 03</figcaption></figure>
+    <figure class="image-card"><img src="chinasmp/1.png" alt="服务器图片" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 1.png'"><figcaption>优秀的bot</figcaption></figure>
+    <figure class="image-card"><img src="chinasmp/2.png" alt="服务器图片" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 2.png'"><figcaption>WatchThemAC反作弊团</figcaption></figure>
+    <figure class="image-card"><img src="chinasmp/3.png" alt="服务器图片" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 3.png'"><figcaption>极受欢迎的决斗场</figcaption></figure>
   </div>
 </section>
 <section id="dataPage" class="page">
@@ -137,7 +173,7 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
   </div>
 </section>
 </main>
-<footer><span class="footer-secret" id="copyrightSecret">© 2026 Z SERVER · ALL RIGHTS RESERVED</span><span>　|　</span><span class="footer-secret" id="groupSecret">交流群：请填写群号</span></footer>
+<footer><span class="footer-secret" id="copyrightSecret">© 2026 Z SERVER · ALL RIGHTS RESERVED</span><span>　|　</span><span class="footer-secret" id="groupSecret">交流群：1135250594</span></footer>
 <nav class="bottom-nav"><button id="homeTab" class="active">首页</button><button id="dataTab">服务器资料</button><button id="submitTab">投稿箱</button></nav>
 <div class="modal-backdrop" id="fileModal"><div class="modal" id="fileModalBox" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3 id="modalTitle">资料内容</h3><span style="font-size:11px;color:var(--muted)">TXT VIEWER</span></div><div class="modal-body" id="modalContent"></div><div class="dialog-actions"><button id="closeFile">关闭</button></div></div></div>
 <div class="modal-backdrop" id="settingsModal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3>网站设置</h3><span style="font-size:11px;color:var(--muted)">SETTINGS</span></div><div class="modal-body"><div class="settings-row"><strong>外观模式</strong><button id="themeToggle" class="open-btn">切换深 / 浅色</button></div><p style="color:var(--muted);font-size:12px">外观设置仅保存在当前页面会话中。</p></div><div class="dialog-actions"><button id="closeSettings">完成</button></div></div></div>
@@ -156,6 +192,9 @@ function showModal(el){el.classList.add("show")}
 function hideModal(el){el.classList.remove("show")}
 async function fileExists(file){
   const url = DATA_BASE + encodeURIComponent(file);
+  // GitHub Pages 等静态托管对"不存在的路径"会返回 200 + 网页本身(软404/兜底页)，
+  // 且其 Content-Type 未必可靠。改为真正 GET 取回内容，检查开头片段是否含 HTML 特征：
+  // 兜底页一定有 <!doctype html / <html，真实 TXT 资料不会有 -> 据此判定文件是否存在。
   try{
     const res = await fetch(url,{method:"GET",cache:"no-store"});
     if(!res.ok) return false;
@@ -196,7 +235,7 @@ async function openText(file,name){
     if(head.includes("<!doctype html")||head.includes("<html")) throw new Error("服务端返回了网页而非文件");
     const pre=document.createElement("pre");pre.textContent=text;
     $("modalContent").replaceChildren(pre);
-  }catch(e){$("modalContent").textContent="无法读取该 TXT 文件。请确认文件已提交到仓库 chinasmp 目录，且文件名一致。"}
+  }catch(e){$("modalContent").textContent="暂无法读取"}
 }
 $("closeFile").onclick=()=>hideModal(fileModal);
 [fileModal,$("settingsModal"),$("emailModal")].forEach(el=>el.addEventListener("click",e=>{if(e.target===el)hideModal(el)}));
@@ -239,6 +278,117 @@ $("submitBtn").addEventListener("click",async()=>{
 $("qqMail").onclick=()=>{window.open("https://mail.qq.com/","_blank","noopener");hideModal($("emailModal"))};
 $("163Mail").onclick=()=>{window.open("https://mail.163.com/","_blank","noopener");hideModal($("emailModal"))};
 $("cancelMail").onclick=()=>hideModal($("emailModal"));
+
+/* ========== 实时在线人数折线图 ========== */
+(function(){
+  var SERVER_ADDR = 'play.simpfun.cn:40494';
+  var API_URL = 'https://api.mcsrvstat.us/3/' + encodeURIComponent(SERVER_ADDR);
+  var MAX_POINTS = 60;
+  var INTERVAL = 10000;
+
+  var timeLabels = [];
+  var onlineData = [];
+  var chart = null;
+
+  function initChart(){
+    var ctx = document.getElementById('playerChart').getContext('2d');
+    chart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: timeLabels,
+        datasets: [{
+          label: '\u5728\u7ebf\u4eba\u6570',
+          data: onlineData,
+          borderColor: '#22a06b',
+          backgroundColor: 'rgba(34,160,107,0.08)',
+          borderWidth: 2,
+          pointRadius: 0,
+          pointHoverRadius: 4,
+          pointHoverBackgroundColor: '#22a06b',
+          tension: 0.3,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { intersect: false, mode: 'index' },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#252525',
+            borderColor: '#555',
+            borderWidth: 1,
+            titleFont: { size: 12 },
+            bodyFont: { size: 13 },
+            padding: 10,
+            displayColors: false,
+            callbacks: {
+              label: function(ctx){ return ctx.parsed.y + ' \u4eba\u5728\u7ebf'; }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: 'rgba(255,255,255,0.04)', drawBorder: false },
+            ticks: { color: '#aaa', font: { size: 10 }, maxTicksLimit: 10, maxRotation: 0 }
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: 'rgba(255,255,255,0.04)', drawBorder: false },
+            ticks: { color: '#aaa', font: { size: 11 }, precision: 0 }
+          }
+        },
+        animation: { duration: 400 }
+      }
+    });
+  }
+
+  function getTimeLabel(){
+    var now = new Date();
+    var h = String(now.getHours()).padStart(2,'0');
+    var m = String(now.getMinutes()).padStart(2,'0');
+    var s = String(now.getSeconds()).padStart(2,'0');
+    return h + ':' + m + ':' + s;
+  }
+
+  function fetchPlayerCount(){
+    fetch(API_URL, { cache: 'no-store' })
+      .then(function(res){ return res.json(); })
+      .then(function(json){
+        var online = (json.online && json.players) ? json.players.online : 0;
+        var max = (json.players && json.players.max) ? json.players.max : 0;
+
+        document.getElementById('liveOnline').textContent = online;
+        document.getElementById('liveMax').textContent = max || '--';
+        var statusEl = document.getElementById('liveStatus');
+        statusEl.textContent = json.online ? '\u8fd0\u884c\u4e2d' : '\u79bb\u7ebf';
+        statusEl.className = json.online ? 'online' : 'offline';
+
+        timeLabels.push(getTimeLabel());
+        onlineData.push(online);
+        if(timeLabels.length > MAX_POINTS){ timeLabels.shift(); onlineData.shift(); }
+        chart.update('none');
+      })
+      .catch(function(){
+        document.getElementById('liveOnline').textContent = '--';
+        document.getElementById('liveMax').textContent = '--';
+        var statusEl = document.getElementById('liveStatus');
+        statusEl.textContent = '\u67e5\u8be2\u5931\u8d25';
+        statusEl.className = 'offline';
+        var lastVal = onlineData.length > 0 ? onlineData[onlineData.length - 1] : 0;
+        timeLabels.push(getTimeLabel());
+        onlineData.push(lastVal);
+        if(timeLabels.length > MAX_POINTS){ timeLabels.shift(); onlineData.shift(); }
+        chart.update('none');
+      });
+  }
+
+  initChart();
+  fetchPlayerCount();
+  setInterval(fetchPlayerCount, INTERVAL);
+})();
+
 loadFiles();
 </script>
 </body>
