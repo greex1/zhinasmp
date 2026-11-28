@@ -162,7 +162,7 @@ html.fx-advanced #fxDock{background:rgba(255,255,255,.06);border-color:rgba(255,
 
 /* 背景图（高级动效开启时，页面底图换为 111.png，fixed 铺满） */
 html.fx-advanced body{
-  background-image:url("chinasmp/111.png");
+  background-image:url("chinasmp/111.webp");
   background-size:cover;background-position:center;background-repeat:no-repeat;
   background-attachment:fixed}
 
@@ -171,7 +171,6 @@ html.fx-advanced{--text:#c4c4c4;--muted:#9d9d9d;--line:rgba(255,255,255,.18)}
 html.fx-advanced body{color:#c4c4c4}
 
 /* 所有黑色/白色实心板块 -> 透明 + 强高斯模糊（约70%档：blur 24px），边框改半透明描边 */
-html.fx-advanced .brand,
 html.fx-advanced .hero,
 html.fx-advanced .player-panel,
 html.fx-advanced .info-card,
@@ -190,17 +189,21 @@ html.fx-advanced .modal-head,
 html.fx-advanced .modal-handle,
 html.fx-advanced .modal-body,
 html.fx-advanced .dialog-actions,
-html.fx-advanced .bottom-nav,
-html.fx-advanced .bottom-nav button,
 html.fx-advanced .open-btn,
 html.fx-advanced .toast,
 html.fx-advanced .dialog-actions button,
 html.fx-advanced .field input,
 html.fx-advanced .field textarea{
-  background:transparent !important;
-  border-color:rgba(255,255,255,.22) !important;
-  backdrop-filter:blur(10px) !important;
-  -webkit-backdrop-filter:blur(10px) !important}
+  background:rgba(0,0,0,.18) !important;
+  border-color:rgba(255,255,255,.18) !important;
+  backdrop-filter:blur(14px) !important;
+  -webkit-backdrop-filter:blur(14px) !important}
+
+/* 标题板块 & 底部 Tab 栏：高级动效下保持实心清晰（不透明磨砂） */
+html.fx-advanced .brand{background:#202020 !important;border-color:#444 !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html.fx-advanced .bottom-nav{background:#171717 !important;border-color:#444 !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html.fx-advanced .bottom-nav button{background:transparent !important;border-color:#555 !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+
 
 /* 容器外层的实心底线/facts 缝隙底色透明化，避免露白块 */
 html.fx-advanced .facts,
@@ -211,8 +214,8 @@ html.fx-advanced .brand h1{color:#e2e2e2 !important}
 html.fx-advanced .brand p{color:#b0b0b0 !important}
 html.fx-advanced .modal-handle:before{background:rgba(255,255,255,.45) !important}
 html.fx-advanced .eyebrow{color:#e07a7a !important}
-html.fx-advanced .bottom-nav button.active{background:rgba(227,38,54,.28) !important;color:#ffdadf !important;
-  border-color:rgba(227,38,54,.6) !important}
+html.fx-advanced .bottom-nav button.active{background:var(--red) !important;color:#fff !important;
+  border-color:var(--red) !important}
 html.fx-advanced footer{background:transparent}
 
 /* 在线人数栏：三个无杆箭头（仅三角，向上），自下而上排列，浅绿 <-> 亮绿 流动 */
