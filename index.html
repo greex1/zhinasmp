@@ -164,7 +164,7 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
     <div class="panel-head">
       <div class="panel-title">
         <span class="live-dot"></span>
-        <h3>LIVE</h3>
+        <h3>LIVE - 服务器在线监控</h3>
       </div>
       <div class="player-stats">
         <div class="player-stat"><small>当前在线</small><strong id="liveOnline" class="online">--</strong></div>
@@ -174,13 +174,13 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
     </div>
     <div style="margin:2px 0 10px"><button id="refreshPlayers" class="open-btn" title="重新获取服务器内的玩家数量">重新拉取玩家人数</button></div>
     <div class="chart-wrap"><canvas id="playerChart"></canvas></div>
-    <div class="player-addr">监控地址：<code>play.simpfun.cn:40494因为端口原因你看到的是两分钟前的人数</code></div>
+    <div class="player-addr">监控地址：<code>play.simpfun.cn:40494因为端口拉取原因，你看到的人数是两分钟前的</code></div>
   </div>
   <div class="section-title">服务器图片</div>
   <div class="images">
     <figure class="image-card"><img src="chinasmp/1.png" alt="服务器图片 1" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 1.png'"><figcaption>优秀的bot</figcaption></figure>
-    <figure class="image-card"><img src="chinasmp/2.png" alt="服务器图片 2" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 2.png'"><figcaption>WatchThemAC反作弊团支持本服</figcaption></figure>
-    <figure class="image-card"><img src="chinasmp/3.png" alt="服务器图片 3" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 3.png'"><figcaption>无比激动的场地</figcaption></figure>
+    <figure class="image-card"><img src="chinasmp/2.png" alt="服务器图片 2" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 2.png'"><figcaption>WatchThemAC反作弊</figcaption></figure>
+    <figure class="image-card"><img src="chinasmp/3.png" alt="服务器图片 3" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 3.png'"><figcaption>无比宽敞的场地</figcaption></figure>
   </div>
 </section>
 <section id="dataPage" class="page">
@@ -219,7 +219,7 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
  * 
  */
 const DATA_BASE = "chinasmp/";
-const DATA_FILES = ["0001.txt","0002.txt","0003.txt","0004.txt","0005.txt","0006.txt","0007.txt","0008.txt"];
+const DATA_FILES = ["0001.txt","0002.txt","0003.txt","0004.txt","0005.txt","0006.txt","0007.txt","0008.txt","0009.txt","0010.txt","0011.txt","0012.txt","0013.txt","0014.txt","0015.txt","0016.txt","0017.txt","0018.txt","0019.txt","0020.txt"];
 const $ = id => document.getElementById(id);
 const fileModal = $("fileModal"), fileModalBox = $("fileModalBox");
 function toast(message){const t=$("toast");t.textContent=message;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2600)}
@@ -255,8 +255,9 @@ async function loadFiles(){
     }catch(_){ return null; }
   }));
   let found=0;grid.innerHTML="";
-  items.forEach(it=>{
-    if(!it) return;            // 文件不存在→隐去
+  // 仅保留成功识别到的资料；不存在(软404/兜底页)已被置为 null→自动隐去。
+  // 按编号倒序排列：数字越大越新，实现“最新在上、最旧在下”。
+  items.filter(it=>it).sort((a,b)=>parseInt(b.file,10)-parseInt(a.file,10)).forEach(it=>{
     found++;
     const card=document.createElement("div");card.className="moment-card";
     const h=document.createElement("div");h.className="mh";h.textContent=it.file;
@@ -307,7 +308,7 @@ let pendingMailText="";
 $("submitBtn").addEventListener("click",async()=>{
   const name=$("author").value.trim(),qq=$("qq").value.trim(),reason=$("reason").value.trim();
   if(!name||!qq||!reason){toast("请填写名字、QQ 号和投稿内容");return}
-  if(!/^\d{5,12}$/.test(qq)){toast("请检查 QQ 号码格式（不是邮箱！！！）");return}
+  if(!/^\d{5,12}$/.test(qq)){toast("请检查 QQ 号码格式「非邮箱」");return}
   pendingMailText=`Z服务器投稿\n投稿人：${name}\nQQ：${qq}\n投稿原因 / 内容：\n${reason}`;
   const btn=$("submitBtn");btn.disabled=true;btn.classList.remove("success");btn.classList.add("loading");btn.textContent="";
   await new Promise(r=>setTimeout(r,200));
@@ -443,9 +444,9 @@ $("cancelMail").onclick=()=>hideModal($("emailModal"));
     if(b.disabled) return;
     b.disabled = true;
     var old = b.textContent;
-    b.textContent = '拉取中...如果结果仍然，直接点击网页上方的重新加载按钮加载';
+    b.textContent = '拉取中...如果还是是那么多人，请点击网页上方的重新加载按钮';
     if(window.fetchPlayerCount) window.fetchPlayerCount();
-    setTimeout(function(){ b.disabled = false; b.textContent = old; }, 1200);
+    setTimeout(function(){ b.disabled = false; b.textContent = old; }, 10000);
   });
 })();
 
