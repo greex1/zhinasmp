@@ -142,6 +142,95 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
 .player-addr{font-size:12px;color:var(--muted);margin-top:6px;text-align:right}
 .player-addr code{font-family:ui-monospace,monospace;color:var(--red)}
 @media(max-width:650px){.player-panel{padding:16px}.player-stats{flex-direction:column}.player-stat{min-width:0}.chart-wrap{height:200px}.player-panel .panel-head{flex-direction:column;align-items:flex-start}}
+
+/* =========================================================
+   高级动效（左上角勾选后启用）：背景换成 chinasmp/111.png；
+   所有黑/白板块变透明 + 高斯模糊(强档≈70%)；形状仍为锐利四边形(border-radius:0 已全局强制)；
+   文字变偏灰；在线人数栏显示三个由浅绿到亮绿、自下而上排列的无杆箭头。
+   ========================================================= */
+/* 左上角常驻开关（不藏进设置弹窗） */
+#fxDock{position:fixed;top:10px;left:10px;z-index:10;width:42px;height:42px;display:flex;align-items:center;justify-content:center;
+  background:rgba(22,22,22,.72);border:1px solid #555;color:#ddd;cursor:pointer;line-height:0;padding:0;
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#fxDock svg{width:23px;height:23px;display:block}
+#fxDock:hover{color:#fff;border-color:#777}
+@media(max-width:650px){#fxDock{top:8px;left:8px;width:38px;height:38px}#fxDock svg{width:21px;height:21px}}
+
+/* 齿轮按钮本身在高级动效下也变磨砂（算力已降低） */
+html.fx-advanced #fxDock{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22);color:#bdbdbd;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* 背景图（高级动效开启时，页面底图换为 111.png，fixed 铺满） */
+html.fx-advanced body{
+  background-image:url("chinasmp/111.png");
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  background-attachment:fixed}
+
+/* 文字整体偏灰 */
+html.fx-advanced{--text:#c4c4c4;--muted:#9d9d9d;--line:rgba(255,255,255,.18)}
+html.fx-advanced body{color:#c4c4c4}
+
+/* 所有黑色/白色实心板块 -> 透明 + 强高斯模糊（约70%档：blur 24px），边框改半透明描边 */
+html.fx-advanced .brand,
+html.fx-advanced .hero,
+html.fx-advanced .player-panel,
+html.fx-advanced .info-card,
+html.fx-advanced .files-card,
+html.fx-advanced .image-card,
+html.fx-advanced .submission,
+html.fx-advanced .moment-card,
+html.fx-advanced .data-tile,
+html.fx-advanced .file-row,
+html.fx-advanced .empty,
+html.fx-advanced .fact,
+html.fx-advanced .player-stat,
+html.fx-advanced .player-stats,
+html.fx-advanced .modal,
+html.fx-advanced .modal-head,
+html.fx-advanced .modal-handle,
+html.fx-advanced .modal-body,
+html.fx-advanced .dialog-actions,
+html.fx-advanced .bottom-nav,
+html.fx-advanced .bottom-nav button,
+html.fx-advanced .open-btn,
+html.fx-advanced .toast,
+html.fx-advanced .dialog-actions button,
+html.fx-advanced .field input,
+html.fx-advanced .field textarea{
+  background:transparent !important;
+  border-color:rgba(255,255,255,.22) !important;
+  backdrop-filter:blur(10px) !important;
+  -webkit-backdrop-filter:blur(10px) !important}
+
+/* 容器外层的实心底线/facts 缝隙底色透明化，避免露白块 */
+html.fx-advanced .facts,
+html.fx-advanced .image-card img,
+html.fx-advanced .data-tile:hover{background:rgba(255,255,255,.04) !important;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html.fx-advanced .brand h1{color:#e2e2e2 !important}
+html.fx-advanced .brand p{color:#b0b0b0 !important}
+html.fx-advanced .modal-handle:before{background:rgba(255,255,255,.45) !important}
+html.fx-advanced .eyebrow{color:#e07a7a !important}
+html.fx-advanced .bottom-nav button.active{background:rgba(227,38,54,.28) !important;color:#ffdadf !important;
+  border-color:rgba(227,38,54,.6) !important}
+html.fx-advanced footer{background:transparent}
+
+/* 在线人数栏：三个无杆箭头（仅三角，向上），自下而上排列，浅绿 <-> 亮绿 流动 */
+html.fx-advanced .player-stat{position:relative}
+.live-arrows{display:none;position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  flex-direction:column;align-items:center;gap:5px}
+html.fx-advanced .live-arrows{display:flex}
+.live-arrows i{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;
+  border-bottom:11px solid #22a06b;opacity:.4;
+  animation:arrowGlow 1.5s ease-in-out infinite;
+  filter:drop-shadow(0 0 2px rgba(63,240,138,.0))}
+.live-arrows i:nth-child(1){animation-delay:0s}
+.live-arrows i:nth-child(2){animation-delay:.22s}
+.live-arrows i:nth-child(3){animation-delay:.44s}
+@keyframes arrowGlow{
+  0%,100%{border-bottom-color:#3f7a5c;opacity:.35;filter:drop-shadow(0 0 0 rgba(63,240,138,0))}
+  50%{border-bottom-color:#3ff08a;opacity:1;filter:drop-shadow(0 0 4px rgba(63,240,138,.85))}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
@@ -201,12 +290,13 @@ html.z-skip-intro #zIntro{display:none !important}
 </div>
 
 <header class="top-wrap"><div class="brand"><h1>Z服务器权威官网</h1><p>Z SERVER · OFFICIAL WEBSITE</p></div></header>
+<div id="fxDock" role="button" tabindex="0" aria-label="打开网站设置" title="设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
 <main>
 <section id="homePage" class="page active">
   <div class="hero">
     <div class="eyebrow">MINECRAFT · JAVA EDITION</div>
     <h2>欢迎来到 Z 服务器</h2>
-    <p>简洁、稳定、自由探索。这里是服务器信息与社区投稿的官方入口。可惜你不用电脑要不然你就能看到网页的高级动效了...</p>
+    <p>简洁、稳定、自由探索。这里是服务器信息与社区投稿的官方入口。</p>
     <div class="facts">
       <div class="fact"><small>服务端核心</small><strong>Paper</strong></div>
       <div class="fact"><small>服务器版本</small><strong>1.21.11</strong></div>
@@ -221,7 +311,7 @@ html.z-skip-intro #zIntro{display:none !important}
         <h3>LIVE - 服务器在线监控</h3>
       </div>
       <div class="player-stats">
-        <div class="player-stat"><small>当前在线</small><strong id="liveOnline" class="online">--</strong></div>
+        <div class="player-stat"><small>当前在线</small><strong id="liveOnline" class="online">--</strong><div class="live-arrows" aria-hidden="true"><i></i><i></i><i></i></div></div>
         <div class="player-stat"><small>最大人数</small><strong id="liveMax">--</strong></div>
         <div class="player-stat"><small>服务器状态</small><strong id="liveStatus">--</strong></div>
       </div>
@@ -265,7 +355,7 @@ html.z-skip-intro #zIntro{display:none !important}
 <footer><span class="footer-secret" id="copyrightSecret">© 2026 Z SERVER · ALL RIGHTS RESERVED</span><span>　|　</span><span class="footer-secret" id="groupSecret">交流群：1135250594</span></footer>
 <nav class="bottom-nav"><button id="homeTab" class="active">首页</button><button id="dataTab">服务器资料</button><button id="submitTab">投稿箱</button></nav>
 <div class="modal-backdrop" id="fileModal"><div class="modal" id="fileModalBox" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3 id="modalTitle">资料内容</h3><span style="font-size:11px;color:var(--muted)">TXT VIEWER</span></div><div class="modal-body" id="modalContent"></div><div class="dialog-actions"><button id="closeFile">关闭</button></div></div></div>
-<div class="modal-backdrop" id="settingsModal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3>网站设置</h3><span style="font-size:11px;color:var(--muted)">SETTINGS</span></div><div class="modal-body"><div class="settings-row"><strong>外观模式</strong><button id="themeToggle" class="open-btn">切换深 / 浅色</button></div><p style="color:var(--muted);font-size:12px">外观设置仅保存在当前页面会话中。</p></div><div class="dialog-actions"><button id="closeSettings">完成</button></div></div></div>
+<div class="modal-backdrop" id="settingsModal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3>网站设置</h3><span style="font-size:11px;color:var(--muted)">SETTINGS</span></div><div class="modal-body"><div class="settings-row"><strong>外观模式</strong><button id="themeToggle" class="open-btn">切换深 / 浅色</button></div><div class="settings-row"><strong>高级动效</strong><label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" id="fxAdvanced" style="width:18px;height:18px;margin:0;accent-color:var(--red);cursor:pointer"><span>开启</span></label></div><p style="color:#f2c94c;font-size:12px;margin:2px 0 10px">低配置手机建议无需开启</p><p style="color:var(--muted);font-size:12px">高级动效：所有板块变透明磨砂 + 背景图 chinasmp/111.png。外观设置仅保存在当前页面会话中。</p></div><div class="dialog-actions"><button id="closeSettings">完成</button></div></div></div>
 <div class="modal-backdrop" id="emailModal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3>投稿内容已复制</h3><span style="font-size:11px;color:var(--muted)">CHOOSE MAIL</span></div><div class="modal-body">请在打开的邮箱页面中新建邮件，然后将已复制的投稿内容粘贴到正文并发送。</div><div class="dialog-actions"><button id="qqMail">打开 QQ 邮箱</button><button id="163Mail">打开 163 邮箱</button><button id="cancelMail">稍后</button></div></div></div>
 <div class="modal-backdrop" id="riskModal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3>即将离开本站</h3><span style="font-size:11px;color:var(--muted)">EXTERNAL LINK</span></div><div class="modal-body">你正在跳转至 <strong id="riskTargetName">第三方网页</strong>。该页面不受本站控制，可能含有风险（如钓鱼、虚假信息等）。如你愿意跳转，本站概不负责，请自行注意安全。</div><div class="dialog-actions"><button id="riskCancel">取消</button><button id="riskConfirm">确定</button></div></div></div>
 <div class="toast" id="toast"></div>
@@ -510,6 +600,31 @@ $("riskCancel").onclick=()=>hideModal($("riskModal"));
 })();
 
 loadFiles();
+
+
+/* ===== 左上角齿轮图标：点击直接打开「网站设置」弹窗 ===== */
+(function fxGearOpenSettings(){
+  var dock = document.getElementById('fxDock');
+  if(!dock) return;
+  function open(){ showModal(document.getElementById('settingsModal')); }
+  dock.addEventListener('click', open);
+  dock.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
+})();
+
+/* ===== 高级动效开关（现位于设置弹窗内）：勾选后给 <html> 加 .fx-advanced 类，由 CSS 接管全部效果 ===== */
+(function fxAdvancedToggle(){
+  var cb = document.getElementById('fxAdvanced');
+  if(!cb) return;
+  cb.addEventListener('change', function(){
+    if(cb.checked){
+      document.documentElement.classList.add('fx-advanced');
+      toast('已开启高级动效：透明磨砂 + 背景图 chinasmp/111.png');
+    }else{
+      document.documentElement.classList.remove('fx-advanced');
+      toast('已关闭高级动效');
+    }
+  });
+})();
 
 /* ===== 开场动画 —— 电脑系统（Windows/Linux/macOS）：Z 先单独居中；斜向高光扫过（先慢后快 t³）；扫完 Z 向左挪一点点；右侧「服务器官网」逐字打出；最后 Z+五字整体精确居中；随后出现「进入首页」按钮，点击后遮罩淡出显示首页。安卓/iOS：开场层在渲染前即被隐藏，此处直接移除节点，进入即见首页 ===== */
 (function zIntroAnimation(){
