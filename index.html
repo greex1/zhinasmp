@@ -213,6 +213,7 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
 <div class="modal-backdrop" id="fileModal"><div class="modal" id="fileModalBox" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3 id="modalTitle">资料内容</h3><span style="font-size:11px;color:var(--muted)">TXT VIEWER</span></div><div class="modal-body" id="modalContent"></div><div class="dialog-actions"><button id="closeFile">关闭</button></div></div></div>
 <div class="modal-backdrop" id="settingsModal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3>网站设置</h3><span style="font-size:11px;color:var(--muted)">SETTINGS</span></div><div class="modal-body"><div class="settings-row"><strong>外观模式</strong><button id="themeToggle" class="open-btn">切换深 / 浅色</button></div><p style="color:var(--muted);font-size:12px">外观设置仅保存在当前页面会话中。</p></div><div class="dialog-actions"><button id="closeSettings">完成</button></div></div></div>
 <div class="modal-backdrop" id="emailModal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3>投稿内容已复制</h3><span style="font-size:11px;color:var(--muted)">CHOOSE MAIL</span></div><div class="modal-body">请在打开的邮箱页面中新建邮件，然后将已复制的投稿内容粘贴到正文并发送。</div><div class="dialog-actions"><button id="qqMail">打开 QQ 邮箱</button><button id="163Mail">打开 163 邮箱</button><button id="cancelMail">稍后</button></div></div></div>
+<div class="modal-backdrop" id="riskModal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3>即将离开本站</h3><span style="font-size:11px;color:var(--muted)">EXTERNAL LINK</span></div><div class="modal-body">你正在跳转至 <strong id="riskTargetName">第三方网页</strong>。该页面不受本站控制，可能含有风险（如钓鱼、虚假信息等）。如你愿意跳转，本站概不负责，请自行注意安全。</div><div class="dialog-actions"><button id="riskCancel">取消</button><button id="riskConfirm">确定</button></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
 /*
@@ -281,10 +282,10 @@ async function openText(file,name){
     if(head.includes("<!doctype html")||head.includes("<html")) throw new Error("服务端返回了网页而非文件");
     const pre=document.createElement("pre");pre.textContent=text;
     $("modalContent").replaceChildren(pre);
-  }catch(e){$("modalContent").textContent="无法读取该 TXT 文件。"}
+  }catch(e){$("modalContent").textContent="无法读取该 TXT 文件。请确认文件已提交到仓库 chinasmp 目录，且文件名一致。"}
 }
 $("closeFile").onclick=()=>hideModal(fileModal);
-[fileModal,$("settingsModal"),$("emailModal")].forEach(el=>el.addEventListener("click",e=>{if(e.target===el)hideModal(el)}));
+[fileModal,$("settingsModal"),$("emailModal"),$("riskModal")].forEach(el=>el.addEventListener("click",e=>{if(e.target===el)hideModal(el)}));
 fileModal.querySelector(".modal-body").addEventListener("scroll",e=>fileModalBox.classList.toggle("scrolled",e.target.scrollTop>8));
 function switchPage(page){
   const home=page==="home",data=page==="data",submit=page==="submit";
@@ -308,7 +309,7 @@ let pendingMailText="";
 $("submitBtn").addEventListener("click",async()=>{
   const name=$("author").value.trim(),qq=$("qq").value.trim(),reason=$("reason").value.trim();
   if(!name||!qq||!reason){toast("请填写名字、QQ 号和投稿内容");return}
-  if(!/^\d{5,12}$/.test(qq)){toast("请检查 QQ 号码格式「非邮箱」");return}
+  if(!/^\d{5,12}$/.test(qq)){toast("请检查 QQ 号码格式");return}
   pendingMailText=`Z服务器投稿\n投稿人：${name}\nQQ：${qq}\n投稿原因 / 内容：\n${reason}`;
   const btn=$("submitBtn");btn.disabled=true;btn.classList.remove("success");btn.classList.add("loading");btn.textContent="";
   await new Promise(r=>setTimeout(r,200));
@@ -321,9 +322,13 @@ $("submitBtn").addEventListener("click",async()=>{
   }
   showModal($("emailModal"));
 });
-$("qqMail").onclick=()=>{window.open("https://mail.qq.com/","_blank","noopener");hideModal($("emailModal"))};
-$("163Mail").onclick=()=>{window.open("https://mail.163.com/","_blank","noopener");hideModal($("emailModal"))};
+let pendingMailUrl="",pendingMailName="";
+function askJumpMail(url,name){pendingMailUrl=url;pendingMailName=name;$("riskTargetName").textContent=name;hideModal($("emailModal"));showModal($("riskModal"));}
+$("qqMail").onclick=()=>askJumpMail("https://mail.qq.com/","QQ 邮箱");
+$("163Mail").onclick=()=>askJumpMail("https://mail.163.com/","163 邮箱");
 $("cancelMail").onclick=()=>hideModal($("emailModal"));
+$("riskConfirm").onclick=()=>{window.open(pendingMailUrl,"_blank","noopener");hideModal($("riskModal"));};
+$("riskCancel").onclick=()=>hideModal($("riskModal"));
 
 /* ========== 实时在线人数折线图 ========== */
 (function(){
@@ -444,7 +449,7 @@ $("cancelMail").onclick=()=>hideModal($("emailModal"));
     if(b.disabled) return;
     b.disabled = true;
     var old = b.textContent;
-    b.textContent = '拉取中...如果还是是那么多人，请点击网页上方的重新加载按钮';
+    b.textContent = '拉取中...';
     if(window.fetchPlayerCount) window.fetchPlayerCount();
     setTimeout(function(){ b.disabled = false; b.textContent = old; }, 1200);
   });
