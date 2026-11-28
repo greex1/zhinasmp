@@ -147,7 +147,7 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
 </head>
 <body>
 <style>
-/* ===== 开场动画层：Z 先单独居中 -> 斜向高光扫过（先慢后快）-> Z 向左移一点 -> 右侧「服务器官网」逐字打出 -> 整体居中 -> 进入首页按钮 ===== */
+/* ===== 开场动画层（仅电脑系统播放）：Z 先单独居中 -> 斜向高光扫过（先慢后快）-> Z 向左移一点 -> 右侧「服务器官网」逐字打出 -> 整体居中 -> 进入首页按钮；安卓/iOS 由 html.z-skip-intro 直接隐藏整层 ===== */
 #zIntro{position:fixed;left:0;top:0;right:0;bottom:0;width:100%;height:100vh;height:100dvh;z-index:2147483000;background:#0d0d0d;display:block;overflow:hidden}
 #zStage{--ox:0px;--oy:0px;position:absolute;left:50%;top:40%;display:inline-flex;flex-direction:row-reverse;align-items:center;justify-content:center;gap:min(4vw,44px);max-width:96vw;
   transform:translate(calc(-50% + var(--ox)),calc(-50% + var(--oy)));
@@ -168,6 +168,8 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
 #zCopyright{position:absolute;left:50%;top:88%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;transition:opacity .7s ease;color:#8f8f8f;font-size:13px;letter-spacing:1px;white-space:nowrap;}
 #zCopyright.show{opacity:1;}
 #zIntro.fadeout{transition:opacity .55s ease;opacity:0;}
+/* 手机端系统（安卓/iOS）：整个开场层直接不显示，进入即见首页，无需点击 */
+html.z-skip-intro #zIntro{display:none !important}
 @media(max-width:650px){
   #zStage{flex-direction:column-reverse;gap:16px;top:42%}
   #zZ{font-size:clamp(96px,30vw,150px)}
@@ -176,7 +178,19 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
   #zCopyright{top:90%;font-size:11px;letter-spacing:.5px;max-width:88%;white-space:normal;text-align:center;line-height:1.5}
 }
 </style>
-<!-- ===== 开场动画层：Z 高光扫过 -> Z 向左移 + 右侧「服务器官网」-> 「进入首页」按钮（点击后显示首页） ===== -->
+<!-- ===== 开场动画层：仅电脑系统（Windows/Linux/macOS）播放；安卓/iOS 直接跳过整个开场层，进入即显示首页 ===== -->
+<script>
+(function zIntroGate(){
+  var ua = navigator.userAgent || '';
+  var isIOSDevice = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android|HarmonyOS|MIUI|Mobile\b|Silk|Kindle|BlackBerry|Windows Phone|IEMobile/i.test(ua);
+  var isPhoneUA = /Windows Phone|IEMobile|BlackBerry|Opera Mini/i.test(ua);
+  var isDesktopOS = (/Windows NT|Windows\b|Macintosh|Mac OS X|Linux|x11|FreeBSD|OpenBSD|CrOS/i.test(ua)) && !isIOSDevice && !/Android/i.test(ua) && !isPhoneUA;
+  var isMobileOS = (isAndroid || isIOSDevice || isPhoneUA) && !isDesktopOS;
+  if(isMobileOS){ document.documentElement.className += ' z-skip-intro'; }
+  window.__zIntroMobileOS = isMobileOS;
+})();
+</script>
 <div id="zIntro">
   <div id="zStage">
     <div id="zText" aria-label="服务器官网"><span>服</span><span>务</span><span>器</span><span>官</span><span>网</span></div>
@@ -192,7 +206,7 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
   <div class="hero">
     <div class="eyebrow">MINECRAFT · JAVA EDITION</div>
     <h2>欢迎来到 Z 服务器</h2>
-    <p>简洁、稳定、自由探索。这里是服务器信息与社区投稿的官方入口。</p>
+    <p>简洁、稳定、自由探索。这里是服务器信息与社区投稿的官方入口。可惜你不用电脑要不然你就能看到网页的高级动效了...</p>
     <div class="facts">
       <div class="fact"><small>服务端核心</small><strong>Paper</strong></div>
       <div class="fact"><small>服务器版本</small><strong>1.21.11</strong></div>
@@ -497,7 +511,7 @@ $("riskCancel").onclick=()=>hideModal($("riskModal"));
 
 loadFiles();
 
-/* ===== 开场动画 —— Z 先单独居中；斜向高光扫过（先慢后快 t³）；扫完 Z 向左挪一点点；右侧「服务器官网」逐字打出；最后 Z+五字整体精确居中；随后出现「进入首页」按钮，点击后遮罩淡出显示首页。纯 DOM/CSS，性能友好，已适配手机端 ===== */
+/* ===== 开场动画 —— 电脑系统（Windows/Linux/macOS）：Z 先单独居中；斜向高光扫过（先慢后快 t³）；扫完 Z 向左挪一点点；右侧「服务器官网」逐字打出；最后 Z+五字整体精确居中；随后出现「进入首页」按钮，点击后遮罩淡出显示首页。安卓/iOS：开场层在渲染前即被隐藏，此处直接移除节点，进入即见首页 ===== */
 (function zIntroAnimation(){
   var overlay  = document.getElementById('zIntro');
   var stage    = document.getElementById('zStage');
@@ -506,6 +520,13 @@ loadFiles();
   var btn      = document.getElementById('zEnterBtn');
   var copyright= document.getElementById('zCopyright');
   if(!overlay || !stage || !zZ || !btn) return;
+
+  // 按系统分流：安卓 / iOS 直接跳过整个开场（连「进入首页」按钮都不出现，露出首页）；
+  // Windows / Linux / macOS（及无法识别的系统）正常播放高光动效。
+  if(window.__zIntroMobileOS){
+    if(overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    return;
+  }
 
   var IS_MOBILE = (window.innerWidth < 650) || (window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
   var chars = zText ? zText.querySelectorAll('span') : [];
