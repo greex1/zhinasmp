@@ -156,9 +156,6 @@ function showModal(el){el.classList.add("show")}
 function hideModal(el){el.classList.remove("show")}
 async function fileExists(file){
   const url = DATA_BASE + encodeURIComponent(file);
-  // GitHub Pages 等静态托管对"不存在的路径"会返回 200 + 网页本身(软404/兜底页)，
-  // 且其 Content-Type 未必可靠。改为真正 GET 取回内容，检查开头片段是否含 HTML 特征：
-  // 兜底页一定有 <!doctype html / <html，真实 TXT 资料不会有 -> 据此判定文件是否存在。
   try{
     const res = await fetch(url,{method:"GET",cache:"no-store"});
     if(!res.ok) return false;
