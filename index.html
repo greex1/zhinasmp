@@ -147,21 +147,41 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
 </head>
 <body>
 <style>
-/* ===== 新增：开场粒子汇聚成 Z 的动画层样式 ===== */
-#zIntro{position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;background:#0d0d0d;display:block;}
-#zIntro canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;}
-#zEnterBtn{position:absolute;left:50%;top:84%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;
-  transition:opacity .7s ease, background .3s ease, transform .3s ease;
+/* ===== 开场动画层：Z 先单独居中 -> 斜向高光扫过（先慢后快）-> Z 向左移一点 -> 右侧「服务器官网」逐字打出 -> 整体居中 -> 进入首页按钮 ===== */
+#zIntro{position:fixed;left:0;top:0;right:0;bottom:0;width:100%;height:100vh;height:100dvh;z-index:2147483000;background:#0d0d0d;display:block;overflow:hidden}
+#zStage{--ox:0px;--oy:0px;position:absolute;left:50%;top:40%;display:inline-flex;flex-direction:row-reverse;align-items:center;justify-content:center;gap:min(4vw,44px);max-width:96vw;
+  transform:translate(calc(-50% + var(--ox)),calc(-50% + var(--oy)));
+  transition:transform .9s cubic-bezier(.22,.74,.28,1);}
+#zZ{font-weight:900;font-size:clamp(120px,22vw,220px);line-height:1;letter-spacing:0;white-space:nowrap;color:transparent;
+  background:linear-gradient(63deg,#232323 0%,#232323 40%,#ff5a5a 47%,#ffffff 50%,#ff5a5a 53%,#232323 60%,#232323 100%);
+  background-size:260% 100%;background-position:108% 0;-webkit-background-clip:text;background-clip:text;}
+#zZ.lit{color:#fff;background:none;-webkit-text-fill-color:#fff}
+#zText{display:flex;font-weight:800;font-size:clamp(26px,6vw,56px);letter-spacing:clamp(2px,.8vw,8px);color:#fff;white-space:nowrap}
+#zText span{opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .4s ease}
+#zText span.on{opacity:1;transform:none}
+#zEnterBtn{position:absolute;left:50%;top:78%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;
+  transition:opacity .7s ease, background .3s ease;
   padding:12px 40px;font-size:15px;letter-spacing:3px;font-weight:600;cursor:pointer;
   color:#fff;background:rgba(255,77,77,.12);border:1px solid #ff4d4d;border-radius:4px;}
 #zEnterBtn.show{opacity:1;pointer-events:auto;}
 #zEnterBtn.show:hover{background:#ff4d4d;}
-#zCopyright{position:absolute;left:50%;top:92.5%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;transition:opacity .7s ease;color:#8f8f8f;font-size:13px;letter-spacing:1px;white-space:nowrap;}#zCopyright.show{opacity:1;}
-#zIntro.fadeout{transition:opacity .5s ease;opacity:0;}
+#zCopyright{position:absolute;left:50%;top:88%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;transition:opacity .7s ease;color:#8f8f8f;font-size:13px;letter-spacing:1px;white-space:nowrap;}
+#zCopyright.show{opacity:1;}
+#zIntro.fadeout{transition:opacity .55s ease;opacity:0;}
+@media(max-width:650px){
+  #zStage{flex-direction:column-reverse;gap:16px;top:42%}
+  #zZ{font-size:clamp(96px,30vw,150px)}
+  #zText{font-size:clamp(22px,7.5vw,34px)}
+  #zEnterBtn{top:80%;padding:10px 30px;font-size:14px;letter-spacing:2px;border-radius:3px}
+  #zCopyright{top:90%;font-size:11px;letter-spacing:.5px;max-width:88%;white-space:normal;text-align:center;line-height:1.5}
+}
 </style>
-<!-- ===== 新增：开场粒子汇聚成 Z 的动画层（点「进入首页」后粒子向四周扩散并显示首页） ===== -->
+<!-- ===== 开场动画层：Z 高光扫过 -> Z 向左移 + 右侧「服务器官网」-> 「进入首页」按钮（点击后显示首页） ===== -->
 <div id="zIntro">
-  <canvas id="zCanvas"></canvas>
+  <div id="zStage">
+    <div id="zText" aria-label="服务器官网"><span>服</span><span>务</span><span>器</span><span>官</span><span>网</span></div>
+    <div id="zZ">Z</div>
+  </div>
   <button id="zEnterBtn" type="button">进入首页</button>
   <div id="zCopyright">© 2026 Z服务器 · 保留所有权利</div>
 </div>
@@ -198,9 +218,9 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
   </div>
   <div class="section-title">服务器图片</div>
   <div class="images">
-    <figure class="image-card"><img src="chinasmp/1.png" alt="服务器图片 1" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 1.png'"><figcaption>优秀的bot</figcaption></figure>
-    <figure class="image-card"><img src="chinasmp/2.png" alt="服务器图片 2" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 2.png'"><figcaption>WatchThemAC反作弊</figcaption></figure>
-    <figure class="image-card"><img src="chinasmp/3.png" alt="服务器图片 3" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 3.png'"><figcaption>无比宽敞的场地</figcaption></figure>
+    <figure class="image-card"><img src="chinasmp/1.png" alt="服务器图片 1" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 1.png'"><figcaption>SERVER / 01</figcaption></figure>
+    <figure class="image-card"><img src="chinasmp/2.png" alt="服务器图片 2" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 2.png'"><figcaption>SERVER / 02</figcaption></figure>
+    <figure class="image-card"><img src="chinasmp/3.png" alt="服务器图片 3" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 3.png'"><figcaption>SERVER / 03</figcaption></figure>
   </div>
 </section>
 <section id="dataPage" class="page">
@@ -477,178 +497,101 @@ $("riskCancel").onclick=()=>hideModal($("riskModal"));
 
 loadFiles();
 
-/* ===== 新增：开场动画 —— 1000 个粒子从四周向中间汇聚，摆成大写字母 Z；全部汇拢后在 Z 下方出现「进入首页」按钮；点击后所有粒子向四周扩散，随后显示首页。只新增，不改动原有逻辑 ===== */
+/* ===== 开场动画 —— Z 先单独居中；斜向高光扫过（先慢后快 t³）；扫完 Z 向左挪一点点；右侧「服务器官网」逐字打出；最后 Z+五字整体精确居中；随后出现「进入首页」按钮，点击后遮罩淡出显示首页。纯 DOM/CSS，性能友好，已适配手机端 ===== */
 (function zIntroAnimation(){
-  var overlay = document.getElementById('zIntro');
-  var canvas  = document.getElementById('zCanvas');
-  var btn     = document.getElementById('zEnterBtn');
-  var copyright = document.getElementById('zCopyright');
-  if(!overlay || !canvas || !btn) return;
-  var ctx = canvas.getContext('2d');
+  var overlay  = document.getElementById('zIntro');
+  var stage    = document.getElementById('zStage');
+  var zZ       = document.getElementById('zZ');
+  var zText    = document.getElementById('zText');
+  var btn      = document.getElementById('zEnterBtn');
+  var copyright= document.getElementById('zCopyright');
+  if(!overlay || !stage || !zZ || !btn) return;
 
-  var N = 1000;
-  var W = 0, H = 0, dpr = 1;
-  var parts = [];
-  var targets = [];
-  var phase = 'gather';
-  var fade = 1;
-  var convergeAt = 0;
-  var explodeAt = 0;
+  var IS_MOBILE = (window.innerWidth < 650) || (window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+  var chars = zText ? zText.querySelectorAll('span') : [];
 
-  function buildTargets(){
-    var ow = Math.max(120, Math.floor(W * 0.82));
-    var oh = Math.max(120, Math.floor(H * 0.70));
-    var off = document.createElement('canvas');
-    off.width = ow; off.height = oh;
-    var o = off.getContext('2d');
-    o.fillStyle = '#ffffff';
-    o.font = 'bold ' + Math.floor(Math.min(ow, oh) * 0.92) + 'px Arial, Helvetica, sans-serif';
-    o.textAlign = 'center'; o.textBaseline = 'middle';
-    o.fillText('Z', ow / 2, oh / 2);
-    var data = o.getImageData(0, 0, ow, oh).data;
-    var step = ow > 700 ? 4 : 3;
-    var pts = [];
-    var ox = (W - ow) / 2, oy = (H - oh) / 2 - H * 0.03;
-    for(var y = 0; y < oh; y += step){
-      for(var x = 0; x < ow; x += step){
-        if(data[(y * ow + x) * 4 + 3] > 128) pts.push([x + ox, y + oy]);
-      }
+  function getOx(){ var v=parseFloat(stage.style.getPropertyValue('--ox')); return isNaN(v)?0:v; }
+
+  // 第一步：把整组平移，使 Z 单独落在屏幕正中（文字此时透明，不影响可见性）
+  function centerZ(){
+    stage.style.transition='none';
+    if(IS_MOBILE){
+      stage.style.setProperty('--ox','0px');
+      stage.style.setProperty('--oy','0px');
+    }else{
+      var cx = window.innerWidth/2;
+      var r  = zZ.getBoundingClientRect();
+      var zCenter = r.left + r.width/2;
+      var dx = cx - zCenter;            // 负值：整组左移，使靠右的 Z 回到正中
+      stage.style.setProperty('--ox', dx.toFixed(1)+'px');
+      stage.style.setProperty('--oy','0px');
     }
-    targets = [];
-    if(pts.length === 0){
-      for(var k = 0; k < N; k++) targets.push([W/2 + (Math.random()-0.5)*40, H/2 + (Math.random()-0.5)*40]);
-      return;
+    void stage.offsetWidth;             // 立即套用初始偏移，不带动画
+    stage.style.transition='';          // 恢复后续过渡
+  }
+
+  function runSweep(){
+    var DUR = IS_MOBILE ? 1400 : 1650;
+    var t0 = performance.now();
+    function frame(now){
+      var t = Math.min(1,(now-t0)/DUR);
+      var eased = Math.pow(t,3);
+      var pos = 108 - eased*116;
+      zZ.style.backgroundPosition = pos.toFixed(1)+'% 0';
+      if(t<1){ requestAnimationFrame(frame); }
+      else { zZ.classList.add('lit'); afterSweep(); }
     }
-    for(var i = 0; i < N; i++){
-      var p = pts[Math.floor(i * pts.length / N)];
-      targets.push([p[0] + (Math.random()-0.5)*1.6, p[1] + (Math.random()-0.5)*1.6]);
+    requestAnimationFrame(frame);
+  }
+
+  function revealText(cb){
+    for(var i=0;i<chars.length;i++){ (function(idx){ setTimeout(function(){ chars[idx].classList.add('on'); }, 40+idx*110); })(i); }
+    setTimeout(cb, 40 + chars.length*110 + 460);
+  }
+
+  function afterSweep(){
+    if(IS_MOBILE){
+      stage.style.setProperty('--oy','-14px');   // Z 略微上移，文字在下方出现
+      revealText(centerGroup);
+    }else{
+      var nudge = Math.min(window.innerWidth*0.06, 70);   // 整组（Z）向左挪一点点，让出右侧空位
+      stage.style.setProperty('--ox', (getOx()-nudge).toFixed(1)+'px');
+      revealText(centerGroup);
     }
   }
 
-  function size(){
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = overlay.clientWidth || window.innerWidth;
-    H = overlay.clientHeight || window.innerHeight;
-    canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    buildTargets();
-    for(var i = 0; i < parts.length; i++){
-      if(targets[i]){ parts[i].tx = targets[i][0]; parts[i].ty = targets[i][1]; }
-    }
+  // 最后一步：Z + 五个大字 作为整体，精确回到屏幕正中（--ox/--oy 归零即居中基准位）
+  function centerGroup(){
+    stage.style.setProperty('--ox','0px');
+    stage.style.setProperty('--oy','0px');
+    setTimeout(showEnter, 340);
   }
 
-  function init(){
-    size();
-    parts = [];
-    for(var i = 0; i < N; i++){
-      var t = targets[i] || [W/2, H/2];
-      var ang = Math.random() * Math.PI * 2;
-      var rad = Math.max(W, H) * (0.55 + Math.random() * 0.6);
-      parts.push({
-        x: W/2 + Math.cos(ang) * rad,
-        y: H/2 + Math.sin(ang) * rad,
-        tx: t[0], ty: t[1],
-        vx: 0, vy: 0,
-        r: 0.9 + Math.random() * 1.7,
-        c: Math.random() < 0.72 ? '255,77,77' : '245,245,245',
-        ease: 0.045 + Math.random() * 0.05
-      });
-    }
-    convergeAt = performance.now();
-    requestAnimationFrame(loop);
-  }
-
-  function loop(now){
-    if(phase === 'gone') return;
-    ctx.clearRect(0, 0, W, H);
-
-    if(phase === 'gather'){
-      for(var i = 0; i < N; i++){
-        var p = parts[i];
-        p.vx += (p.tx - p.x) * p.ease * 0.35;
-        p.vy += (p.ty - p.y) * p.ease * 0.35;
-        p.vx *= 0.84; p.vy *= 0.84;
-        p.x += p.vx; p.y += p.vy;
-      }
-      var dt = now - convergeAt, settled = 0;
-      for(var s = 0; s < N; s++){
-        var sp = parts[s];
-        if(Math.abs(sp.tx - sp.x) < 6 && Math.abs(sp.ty - sp.y) < 6) settled++;
-      }
-      if((dt > 900 && settled > N * 0.97) || dt > 3200){
-        phase = 'ready';
-        btn.classList.add('show');
-        if(copyright) copyright.classList.add('show');
-      }
-    } else if(phase === 'ready'){
-      for(var j = 0; j < N; j++){
-        var q = parts[j];
-        q.x += (q.tx - q.x) * 0.2 + (Math.random() - 0.5) * 0.5;
-        q.y += (q.ty - q.y) * 0.2 + (Math.random() - 0.5) * 0.5;
-      }
-    } else if(phase === 'explode'){
-      var et = now - explodeAt;
-      for(var k = 0; k < N; k++){
-        var e = parts[k];
-        e.x += e.vx; e.y += e.vy;
-        e.vx *= 0.982; e.vy *= 0.982;
-      }
-      fade = Math.max(0, 1 - et / 1200);
-      if(et > 1250){ phase = 'gone'; removeOverlay(); return; }
-    }
-
-    var glow = (phase === 'gather') ? 0.6 : 0.95;
-    for(var d = 0; d < N; d++){
-      var pt = parts[d];
-      ctx.beginPath();
-      ctx.fillStyle = 'rgba(' + pt.c + ',' + (glow * fade) + ')';
-      ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    requestAnimationFrame(loop);
+  function showEnter(){
+    btn.classList.add('show');
+    if(copyright) copyright.classList.add('show');
   }
 
   function removeOverlay(){
     overlay.classList.add('fadeout');
-    setTimeout(function(){
-      if(overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
-    }, 520);
+    setTimeout(function(){ if(overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay); }, 560);
   }
 
   btn.addEventListener('click', function(){
-    if(phase !== 'ready') return;
     btn.classList.remove('show');
     if(copyright) copyright.classList.remove('show');
-    btn.style.pointerEvents = 'none';
-    phase = 'explode';
-    explodeAt = performance.now();
-    for(var i = 0; i < N; i++){
-      var p = parts[i];
-      var ang = Math.random() * Math.PI * 2;
-      var sp = 5 + Math.random() * 14;
-      p.vx = Math.cos(ang) * sp;
-      p.vy = Math.sin(ang) * sp;
-    }
+    btn.style.pointerEvents='none';
+    removeOverlay();
   });
 
-  /* 兜底：汇聚超时也放行按钮，绝不卡住首页 */
-  setTimeout(function(){
-    if(phase === 'gather'){ phase = 'ready'; btn.classList.add('show'); }
-  }, 6000);
+  function boot(){ try{ centerZ(); requestAnimationFrame(function(){ runSweep(); }); } catch(e){ removeOverlay(); } }
 
-  var rt;
-  window.addEventListener('resize', function(){
-    clearTimeout(rt);
-    rt = setTimeout(function(){ if(phase !== 'gone') size(); }, 200);
-  });
+  setTimeout(function(){ if(!zZ.classList.contains('lit')){ zZ.classList.add('lit'); afterSweep(); } }, 3000);
+  setTimeout(function(){ if(document.getElementById('zIntro')) removeOverlay(); }, 12000);
 
-  /* 保护：若浏览器不支持 Canvas 采样或初始化异常，直接放行首页，不留遮罩 */
-  try { init(); } catch(err){ removeOverlay(); }
-  setTimeout(function(){
-    if(document.getElementById('zIntro')) removeOverlay();
-  }, 25000);
+  if(document.readyState==='complete'){ requestAnimationFrame(function(){ requestAnimationFrame(boot); }); }
+  else { window.addEventListener('load', function(){ requestAnimationFrame(boot); }); }
 })();
-
 </script>
 </body>
 </html>
