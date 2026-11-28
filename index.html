@@ -115,6 +115,12 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
 .toast.show{display:block}
 @media(max-width:650px){main{width:calc(100% - 22px);margin-top:18px}.top-wrap{padding:14px 11px 0}.brand{padding:14px}.facts{grid-template-columns:1fr}.info-layout{grid-template-columns:1fr}.images{grid-template-columns:1fr}.image-card{width:100%}.image-card img{aspect-ratio:16/9}.submission{width:100%;margin-left:0}.hero{padding:18px}.data-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom-nav{gap:10px}.bottom-nav button{font-size:13px;min-width:80px;max-width:120px;padding:10px 8px}.modal-backdrop{padding:0;align-items:flex-end}.modal{width:100%;max-height:84vh;border-bottom:0}}
 
+/* ===== 服务器资料：动态流式直接显示（仅作用于资料页 #dataGrid） ===== */
+#dataGrid{display:flex;flex-direction:column;gap:18px;margin-top:14px;width:100%}
+.moment-card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--red);padding:18px 20px;width:100%;box-sizing:border-box}
+.moment-card .mh{font-weight:700;color:var(--text);font-size:15px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line);word-break:break-all}
+.moment-card .mc{color:#cfcfcf;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+
 /* PC端：服务器图片整体左移40px，与上方标题横线左侧对齐；手机端不偏移，避免超出屏幕 */
 @media(min-width:651px){.images{margin-left:-40px}}
 
@@ -235,17 +241,27 @@ async function fileExists(file){
 async function loadFiles(){
   const grid=$("dataGrid");
   grid.innerHTML='<div class="empty">正在扫描</div>';
-  const results=await Promise.all(DATA_FILES.map(async f=>({file:f,ok:await fileExists(f)})));
+  // 直接 GET 每个 txt：保留软404/兜底页拦截，存在则取回正文
+  const items=await Promise.all(DATA_FILES.map(async f=>{
+    const url=DATA_BASE+encodeURIComponent(f);
+    try{
+      const res=await fetch(url,{method:"GET",cache:"no-store"});
+      if(!res.ok) return null;
+      const text=await res.text();
+      const head=text.slice(0,500).toLowerCase();
+      if(head.includes("<!doctype html")||head.includes("<html")) return null; // 兜底页→视为不存在
+      return {file:f,text};
+    }catch(_){ return null; }
+  }));
   let found=0;grid.innerHTML="";
-  results.forEach(({file,ok})=>{
-    if(!ok) return;            // 文件不存在 → 直接隐去，不占位置
+  items.forEach(it=>{
+    if(!it) return;            // 文件不存在→隐去
     found++;
-    const tile=document.createElement("div");tile.className="data-tile";
-    const name=document.createElement("span");name.className="tname";name.textContent=file;
-    const hint=document.createElement("span");hint.className="thint";hint.textContent="TXT · 点击查看";
-    tile.append(name,hint);
-    tile.addEventListener("click",()=>openText(file,file));
-    grid.append(tile);
+    const card=document.createElement("div");card.className="moment-card";
+    const h=document.createElement("div");h.className="mh";h.textContent=it.file;
+    const b=document.createElement("div");b.className="mc";b.textContent=it.text; // 直接铺文本，保留换行
+    card.append(h,b);
+    grid.append(card);
   });
   $("dataCount").textContent=found;
   if(!found){grid.innerHTML='<div class="empty">暂无</div>';}
