@@ -2,6 +2,34 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<script>
+/* ===== 强制清除缓存（页面最早期执行） ===== */
+(function clearCacheOnLoad(){
+  // 1. 注销所有 Service Worker，避免 SW 拦截返回旧版本
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(regs){
+      regs.forEach(function(r){ r.unregister(); });
+    }).catch(function(){});
+  }
+  // 2. 清空 Cache Storage 中所有缓存副本
+  if ('caches' in window) {
+    caches.keys().then(function(names){
+      names.forEach(function(n){ caches.delete(n); });
+    }).catch(function(){});
+  }
+  // 3. 一次性破缓存重载：本会话首次打开时带时间戳参数强制重新拉取 index.html 本身，
+  //    绕开浏览器/CDN 对首页文件的缓存；用 sessionStorage 标记确保只重载一次，不会死循环。
+  var RELOAD_KEY = 'zsrv_cache_bust_v1';
+  if (!sessionStorage.getItem(RELOAD_KEY)) {
+    sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
+    var base = location.href.split('#')[0].split('?')[0];
+    location.replace(base + '?_=' + Date.now());
+  }
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#171717">
 <title>Z服务器权威官网</title>
@@ -112,7 +140,7 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
 <body>
-<header class="top-wrap"><div class="brand"><h1>Z服务器权威官网</h1><p>Z SERVER OFFICIAL WEBSITE</p></div></header>
+<header class="top-wrap"><div class="brand"><h1>Z服务器权威官网</h1><p>Z SERVER · OFFICIAL WEBSITE</p></div></header>
 <main>
 <section id="homePage" class="page active">
   <div class="hero">
@@ -125,12 +153,12 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
       <div class="fact"><small>客户端兼容</small><strong>1.7 – 26.4</strong></div>
     </div>
   </div>
-  <div class="section-title">5s在线人数</div>
+  <div class="section-title">实时在线人数</div>
   <div class="player-panel">
     <div class="panel-head">
       <div class="panel-title">
         <span class="live-dot"></span>
-        <h3>服务器在线监控</h3>
+        <h3>LIVE - 服务器在线监控</h3>
       </div>
       <div class="player-stats">
         <div class="player-stat"><small>当前在线</small><strong id="liveOnline" class="online">--</strong></div>
@@ -141,11 +169,11 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
     <div class="chart-wrap"><canvas id="playerChart"></canvas></div>
     <div class="player-addr">监控地址：<code>play.simpfun.cn:40494</code></div>
   </div>
-  <div class="section-title">图册</div>
+  <div class="section-title">服务器图片</div>
   <div class="images">
-    <figure class="image-card"><img src="chinasmp/1.png" alt="服务器图片" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 1.png'"><figcaption>优秀的bot</figcaption></figure>
-    <figure class="image-card"><img src="chinasmp/2.png" alt="服务器图片" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 2.png'"><figcaption>WatchThemAC反作弊团</figcaption></figure>
-    <figure class="image-card"><img src="chinasmp/3.png" alt="服务器图片" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 3.png'"><figcaption>极受欢迎的决斗场</figcaption></figure>
+    <figure class="image-card"><img src="chinasmp/1.png" alt="服务器图片 1" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 1.png'"><figcaption>SERVER / 01</figcaption></figure>
+    <figure class="image-card"><img src="chinasmp/2.png" alt="服务器图片 2" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 2.png'"><figcaption>SERVER / 02</figcaption></figure>
+    <figure class="image-card"><img src="chinasmp/3.png" alt="服务器图片 3" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 3.png'"><figcaption>SERVER / 03</figcaption></figure>
   </div>
 </section>
 <section id="dataPage" class="page">
@@ -235,7 +263,7 @@ async function openText(file,name){
     if(head.includes("<!doctype html")||head.includes("<html")) throw new Error("服务端返回了网页而非文件");
     const pre=document.createElement("pre");pre.textContent=text;
     $("modalContent").replaceChildren(pre);
-  }catch(e){$("modalContent").textContent="暂无法读取"}
+  }catch(e){$("modalContent").textContent="无法读取该 TXT 文件。请确认文件已提交到仓库 chinasmp 目录，且文件名一致。"}
 }
 $("closeFile").onclick=()=>hideModal(fileModal);
 [fileModal,$("settingsModal"),$("emailModal")].forEach(el=>el.addEventListener("click",e=>{if(e.target===el)hideModal(el)}));
@@ -284,7 +312,7 @@ $("cancelMail").onclick=()=>hideModal($("emailModal"));
   var SERVER_ADDR = 'play.simpfun.cn:40494';
   var API_URL = 'https://api.mcsrvstat.us/3/' + encodeURIComponent(SERVER_ADDR);
   var MAX_POINTS = 60;
-  var INTERVAL = 10000;
+  var INTERVAL = 15000;
 
   var timeLabels = [];
   var onlineData = [];
