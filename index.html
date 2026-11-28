@@ -156,16 +156,19 @@ function showModal(el){el.classList.add("show")}
 function hideModal(el){el.classList.remove("show")}
 async function fileExists(file){
   const url = DATA_BASE + encodeURIComponent(file);
+  // GitHub Pages 等静态托管对"不存在的路径"会返回 200 + 网页本身(兜底页/404.html)，
+  // 仅判断 response.ok 会把网页误当成 TXT 存在。追加 Content-Type 校验：
+  // 只要响应是 text/html，就判定该 TXT 实际不存在 -> 不生成方块。
+  const isHtml = ct => (ct||"").toLowerCase().includes("text/html");
   try{
     const head = await fetch(url,{method:"HEAD",cache:"no-store"});
-    if(!head.ok){
-      const get = await fetch(url,{method:"GET",cache:"no-store"});
-      return get.ok;
-    }
-    return true;
-  }catch(e){
-    try{const get=await fetch(url,{method:"GET",cache:"no-store"});return get.ok;}catch(_){return false;}
-  }
+    if(head.ok) return !isHtml(head.headers.get("content-type"));
+  }catch(e){}
+  try{
+    const get = await fetch(url,{method:"GET",cache:"no-store"});
+    if(!get.ok) return false;
+    return !isHtml(get.headers.get("content-type"));
+  }catch(_){return false;}
 }
 async function loadFiles(){
   const grid=$("dataGrid");
@@ -192,6 +195,9 @@ async function openText(file,name){
   try{
     const response=await fetch(DATA_BASE+encodeURIComponent(file),{cache:"no-store"});
     if(!response.ok) throw new Error("文件读取失败");
+    // 防兜底页：若服务端把网页(index.html)当文件返回，绝不显示网页源码
+    const ct=(response.headers.get("content-type")||"").toLowerCase();
+    if(ct.includes("text/html")) throw new Error("服务端返回了网页而非文件");
     const text=await response.text();
     const pre=document.createElement("pre");pre.textContent=text;
     $("modalContent").replaceChildren(pre);
