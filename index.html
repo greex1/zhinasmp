@@ -107,9 +107,9 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
   </div>
   <div class="section-title">服务器图片</div>
   <div class="images">
-    <figure class="image-card"><img src="zhinasmp/1.png" alt="服务器图片 1" onerror="this.style.objectFit='contain';this.alt='请在仓库 zhinasmp 文件夹放置 1.png'"><figcaption>SERVER / 01</figcaption></figure>
-    <figure class="image-card"><img src="zhinasmp/2.png" alt="服务器图片 2" onerror="this.style.objectFit='contain';this.alt='请在仓库 zhinasmp 文件夹放置 2.png'"><figcaption>SERVER / 02</figcaption></figure>
-    <figure class="image-card"><img src="zhinasmp/3.png" alt="服务器图片 3" onerror="this.style.objectFit='contain';this.alt='请在仓库 zhinasmp 文件夹放置 3.png'"><figcaption>SERVER / 03</figcaption></figure>
+    <figure class="image-card"><img src="chinasmp/1.png" alt="服务器图片 1" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 1.png'"><figcaption>SERVER / 01</figcaption></figure>
+    <figure class="image-card"><img src="chinasmp/2.png" alt="服务器图片 2" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 2.png'"><figcaption>SERVER / 02</figcaption></figure>
+    <figure class="image-card"><img src="chinasmp/3.png" alt="服务器图片 3" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 3.png'"><figcaption>SERVER / 03</figcaption></figure>
   </div>
 </section>
 <section id="dataPage" class="page">
@@ -147,7 +147,7 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
 /*
  * 
  */
-const DATA_BASE = "zhinasmp/";
+const DATA_BASE = "chinasmp/";
 const DATA_FILES = ["0001.txt","0002.txt","0003.txt","0004.txt","0005.txt","0006.txt","0007.txt","0008.txt"];
 const $ = id => document.getElementById(id);
 const fileModal = $("fileModal"), fileModalBox = $("fileModalBox");
@@ -199,7 +199,7 @@ async function openText(file,name){
     if(head.includes("<!doctype html")||head.includes("<html")) throw new Error("服务端返回了网页而非文件");
     const pre=document.createElement("pre");pre.textContent=text;
     $("modalContent").replaceChildren(pre);
-  }catch(e){$("modalContent").textContent="无法读取该 TXT 文件。请确认文件已提交到仓库 zhinasmp 目录，且文件名一致。"}
+  }catch(e){$("modalContent").textContent="无法读取该 TXT 文件。请确认文件已提交到仓库 chinasmp 目录，且文件名一致。"}
 }
 $("closeFile").onclick=()=>hideModal(fileModal);
 [fileModal,$("settingsModal"),$("emailModal")].forEach(el=>el.addEventListener("click",e=>{if(e.target===el)hideModal(el)}));
