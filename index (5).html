@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171717">
+<title>Z服务器权威官网</title>
+<style>
+:root{--bg:#111;--panel:#1b1b1b;--panel2:#242424;--text:#eee;--muted:#aaa;--line:#3b3b3b;--red:#e32636;--green:#22a06b;--shadow:0 18px 60px #0009}
+*{box-sizing:border-box;border-radius:0!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .2s,color .2s}
+body.light{--bg:#e8e8e8;--panel:#f6f6f6;--panel2:#ddd;--text:#171717;--muted:#555;--line:#bcbcbc;--shadow:0 18px 60px #0003}
+button,input,textarea{font:inherit;border-radius:0}
+button{cursor:pointer}
+a{color:inherit}
+.top-wrap{padding:28px 18px 0;display:flex;justify-content:center}
+.brand{width:min(620px,100%);background:#202020;border:1px solid #444;border-top:4px solid var(--red);padding:19px 22px;text-align:center}
+.brand h1{margin:0;font-size:clamp(22px,4vw,32px);letter-spacing:2px;color:#fff}
+.brand p{margin:5px 0 0;color:#c9c9c9;font-size:12px;letter-spacing:2px}
+main{width:min(1080px,calc(100% - 32px));margin:28px auto 100px}
+.hero{background:var(--panel);border:1px solid var(--line);padding:24px;margin-bottom:18px}
+.eyebrow{font-size:11px;color:var(--red);letter-spacing:2px;font-weight:800}
+.hero h2{font-size:clamp(22px,4vw,34px);margin:6px 0 8px}
+.hero p{margin:0;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px}
+.fact{background:var(--panel2);padding:13px}
+.fact small{display:block;color:var(--muted);font-size:11px}
+.fact strong{font-size:15px}
+.section-title{display:flex;align-items:center;gap:12px;margin:28px 0 12px;font-size:17px}
+.section-title:after{content:"";height:1px;background:var(--line);flex:1}
+.info-layout{display:grid;grid-template-columns:1fr 1.5fr;gap:14px}
+.info-card,.files-card,.image-card,.submission{background:var(--panel);border:1px solid var(--line);padding:18px}
+.info-card h3,.files-card h3{margin:0 0 8px;font-size:16px}
+.path{font-family:ui-monospace,monospace;color:var(--red);overflow-wrap:anywhere;font-size:13px}
+.file-list{display:grid;gap:8px;margin-top:12px}
+.file-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--panel2);padding:10px 12px;border-left:2px solid var(--red)}
+.file-row span{min-width:0;overflow-wrap:anywhere}
+.open-btn{background:transparent;border:1px solid var(--line);color:var(--text);padding:6px 14px;white-space:nowrap}
+.open-btn:hover{background:var(--red);border-color:var(--red);color:white}
+.empty{color:var(--muted);font-size:13px;padding:12px;background:var(--panel2)}
+.images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+.image-card{width:100%;min-width:0;padding:0;overflow:hidden}
+.image-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--panel2)}
+.image-card figcaption{padding:9px 12px;color:var(--muted);font-size:12px}
+.submission{width:100%;max-width:none;margin-left:0}
+.field{display:grid;gap:5px;margin:12px 0}
+.field label{font-size:13px;color:var(--muted)}
+.field input,.field textarea{width:100%;padding:11px 12px;background:var(--bg);border:1px solid var(--line);color:var(--text);outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--red)}
+.field textarea{min-height:120px;resize:vertical}
+.submit-wrap{display:flex;justify-content:center;margin-top:18px}
+.submit-btn{height:46px;min-width:180px;padding:0 24px;border:0;background:var(--green);color:#fff;font-weight:800;transition:width .2s,min-width .2s,border-radius .2s,padding .2s}
+.submit-btn.loading{width:46px;min-width:46px;padding:0;border-radius:50%!important;color:transparent;position:relative}
+.submit-btn.loading:after{content:"";position:absolute;inset:13px;border:2px solid #ffffff66;border-top-color:white;border-radius:50%!important;animation:spin .7s linear infinite}
+.submit-btn.success{width:46px;min-width:46px;padding:0;border-radius:50%!important;font-size:20px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bottom-nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#171717;border-top:1px solid #444;display:flex;justify-content:center;align-items:center;padding:9px 12px calc(9px + env(safe-area-inset-bottom));gap:16px}
+.bottom-nav button{flex:0 1 auto;max-width:170px;min-width:96px;padding:10px 16px;border:1px solid #555;background:transparent;color:#ddd;font-weight:700;white-space:nowrap}
+/* Tab 之间已留出间隙，不再需要合并相邻边框 */
+.bottom-nav button.active{background:var(--red);border-color:var(--red);color:white}
+.data-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;margin-top:14px;width:100%}
+.data-tile{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--red);padding:16px 14px;cursor:pointer;display:flex;flex-direction:column;gap:7px;transition:background .15s,border-color .15s}
+.data-tile:hover{background:var(--line);border-left-color:var(--red)}
+.data-tile .tname{font-family:ui-monospace,monospace;font-size:16px;color:var(--text);font-weight:700;word-break:break-all}
+.data-tile .thint{font-size:11px;color:var(--muted);letter-spacing:1.5px;font-weight:700}
+.page{display:none;animation:slideIn .28s ease both}
+.page.active{display:block}
+@keyframes slideIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:center;color:var(--muted);font-size:12px}
+.footer-secret{cursor:pointer;display:inline-block;padding:4px 8px}
+.footer-secret:hover{color:var(--red)}
+.modal-backdrop{position:fixed;inset:0;background:#000a;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.show{display:flex}
+.modal{width:min(620px,100%);max-height:min(78vh,760px);background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.modal-handle{height:26px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--panel2);transition:transform .2s}
+.modal-handle:before{content:"";width:54px;height:4px;background:var(--muted)}
+.modal.scrolled .modal-handle:before{transform:translateY(7px)}
+.modal-head{padding:12px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.modal-head h3{margin:0;font-size:16px}
+.modal-body{padding:18px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.modal-body pre{font:13px/1.7 ui-monospace,monospace;white-space:pre-wrap;margin:0}
+.dialog-actions{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line)}
+.dialog-actions button{padding:8px 14px;background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.settings-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.toast{position:fixed;z-index:40;left:50%;bottom:82px;transform:translateX(-50%);background:#252525;color:white;padding:10px 16px;border:1px solid #555;display:none;max-width:calc(100% - 24px);text-align:center}
+.toast.show{display:block}
+@media(max-width:650px){main{width:calc(100% - 22px);margin-top:18px}.top-wrap{padding:14px 11px 0}.brand{padding:14px}.facts{grid-template-columns:1fr}.info-layout{grid-template-columns:1fr}.images{grid-template-columns:1fr}.image-card{width:100%}.image-card img{aspect-ratio:16/9}.submission{width:100%;margin-left:0}.hero{padding:18px}.data-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom-nav{gap:10px}.bottom-nav button{font-size:13px;min-width:80px;max-width:120px;padding:10px 8px}.modal-backdrop{padding:0;align-items:flex-end}.modal{width:100%;max-height:84vh;border-bottom:0}}
+
+/* PC端：服务器图片整体左移40px，与上方标题横线左侧对齐；手机端不偏移，避免超出屏幕 */
+@media(min-width:651px){.images{margin-left:-40px}}
+</style>
+</head>
+<body>
+<header class="top-wrap"><div class="brand"><h1>Z服务器权威官网</h1><p>Z SERVER · OFFICIAL WEBSITE</p></div></header>
+<main>
+<section id="homePage" class="page active">
+  <div class="hero">
+    <div class="eyebrow">MINECRAFT · JAVA EDITION</div>
+    <h2>欢迎来到 Z 服务器</h2>
+    <p>简洁、稳定、自由探索。这里是服务器信息与社区投稿的官方入口。</p>
+    <div class="facts">
+      <div class="fact"><small>服务端核心</small><strong>Paper</strong></div>
+      <div class="fact"><small>服务器版本</small><strong>1.21.11</strong></div>
+      <div class="fact"><small>客户端兼容</small><strong>1.7 – 26.4</strong></div>
+    </div>
+  </div>
+  <div class="section-title">服务器图片</div>
+  <div class="images">
+    <figure class="image-card"><img src="1.png" alt="服务器图片 1" onerror="this.style.objectFit='contain';this.alt='请在仓库根目录放置 1.png'"><figcaption>SERVER / 01</figcaption></figure>
+    <figure class="image-card"><img src="2.png" alt="服务器图片 2" onerror="this.style.objectFit='contain';this.alt='请在仓库根目录放置 2.png'"><figcaption>SERVER / 02</figcaption></figure>
+    <figure class="image-card"><img src="3.png" alt="服务器图片 3" onerror="this.style.objectFit='contain';this.alt='请在仓库根目录放置 3.png'"><figcaption>SERVER / 03</figcaption></figure>
+  </div>
+</section>
+<section id="dataPage" class="page">
+  <div class="hero">
+    <div class="eyebrow">SERVER · DOCS</div>
+    <h2>服务器资料</h2>
+    <p>会展示一些资料</p>
+    <div class="facts">
+      <div class="fact"><small>责任</small><strong>一些资料可能出错请谨慎辨认</strong></div>
+      <div class="fact"><small>已发现文件</small><strong id="dataCount">0</strong></div>
+      <div class="fact"><small>扫描范围</small><strong>全部的库</strong></div>
+    </div>
+  </div>
+  <div class="section-title">资料文件清单</div>
+  <div id="dataGrid" class="data-grid"><div class="empty">正在扫描</div></div>
+</section>
+<section id="submitPage" class="page">
+  <div class="hero"><div class="eyebrow">COMMUNITY · CONTRIBUTE</div><h2>投稿箱</h2><p>分享你的建议、作品或想法。提交后会自动复制投稿内容，再选择常用邮箱发送。</p></div>
+  <div class="submission">
+    <div class="field"><label for="author">投稿人名字</label><input id="author" maxlength="60" placeholder="请输入你的名字"></div>
+    <div class="field"><label for="qq">QQ 号码</label><input id="qq" inputmode="numeric" maxlength="20" placeholder="请输入 QQ 号"></div>
+    <div class="field"><label for="reason">投稿原因 / 投稿内容</label><textarea id="reason" maxlength="3000" placeholder="写下你的投稿原因或具体内容…"></textarea></div>
+    <div class="submit-wrap"><button id="submitBtn" class="submit-btn">提交投稿</button></div>
+    <p style="text-align:center;color:var(--muted);font-size:12px;margin:12px 0 0">本页面为静态网站，不会把投稿自动上传到服务器；请在邮箱中粘贴并发送。</p>
+  </div>
+</section>
+</main>
+<footer><span class="footer-secret" id="copyrightSecret">© 2026 Z SERVER · ALL RIGHTS RESERVED</span><span>　|　</span><span class="footer-secret" id="groupSecret">交流群：请填写群号</span></footer>
+<nav class="bottom-nav"><button id="homeTab" class="active">首页</button><button id="dataTab">服务器资料</button><button id="submitTab">投稿箱</button></nav>
+<div class="modal-backdrop" id="fileModal"><div class="modal" id="fileModalBox" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3 id="modalTitle">资料内容</h3><span style="font-size:11px;color:var(--muted)">TXT VIEWER</span></div><div class="modal-body" id="modalContent"></div><div class="dialog-actions"><button id="closeFile">关闭</button></div></div></div>
+<div class="modal-backdrop" id="settingsModal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3>网站设置</h3><span style="font-size:11px;color:var(--muted)">SETTINGS</span></div><div class="modal-body"><div class="settings-row"><strong>外观模式</strong><button id="themeToggle" class="open-btn">切换深 / 浅色</button></div><p style="color:var(--muted);font-size:12px">外观设置仅保存在当前页面会话中。</p></div><div class="dialog-actions"><button id="closeSettings">完成</button></div></div></div>
+<div class="modal-backdrop" id="emailModal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3>投稿内容已复制</h3><span style="font-size:11px;color:var(--muted)">CHOOSE MAIL</span></div><div class="modal-body">请在打开的邮箱页面中新建邮件，然后将已复制的投稿内容粘贴到正文并发送。</div><div class="dialog-actions"><button id="qqMail">打开 QQ 邮箱</button><button id="163Mail">打开 163 邮箱</button><button id="cancelMail">稍后</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+/*
+ * 
+ */
+const DATA_BASE = "Hello/";
+const DATA_FILES = ["0001.txt","0002.txt","0003.txt","0004.txt","0005.txt","0006.txt","0007.txt","0008.txt"];
+const $ = id => document.getElementById(id);
+const fileModal = $("fileModal"), fileModalBox = $("fileModalBox");
+function toast(message){const t=$("toast");t.textContent=message;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2600)}
+function showModal(el){el.classList.add("show")}
+function hideModal(el){el.classList.remove("show")}
+async function fileExists(file){
+  const url = DATA_BASE + encodeURIComponent(file);
+  try{
+    const head = await fetch(url,{method:"HEAD",cache:"no-store"});
+    if(!head.ok){
+      const get = await fetch(url,{method:"GET",cache:"no-store"});
+      return get.ok;
+    }
+    return true;
+  }catch(e){
+    try{const get=await fetch(url,{method:"GET",cache:"no-store"});return get.ok;}catch(_){return false;}
+  }
+}
+async function loadFiles(){
+  const grid=$("dataGrid");
+  grid.innerHTML='<div class="empty">正在扫描</div>';
+  const results=await Promise.all(DATA_FILES.map(async f=>({file:f,ok:await fileExists(f)})));
+  let found=0;grid.innerHTML="";
+  results.forEach(({file,ok})=>{
+    if(!ok) return;            // 文件不存在 → 直接隐去，不占位置
+    found++;
+    const tile=document.createElement("div");tile.className="data-tile";
+    const name=document.createElement("span");name.className="tname";name.textContent=file;
+    const hint=document.createElement("span");hint.className="thint";hint.textContent="TXT · 点击查看";
+    tile.append(name,hint);
+    tile.addEventListener("click",()=>openText(file,file));
+    grid.append(tile);
+  });
+  $("dataCount").textContent=found;
+  if(!found){grid.innerHTML='<div class="empty">暂无</div>';}
+}
+async function openText(file,name){
+  $("modalTitle").textContent=name;
+  $("modalContent").textContent="正在读取…";
+  showModal(fileModal);
+  try{
+    const response=await fetch(DATA_BASE+encodeURIComponent(file),{cache:"no-store"});
+    if(!response.ok) throw new Error("文件读取失败");
+    const text=await response.text();
+    const pre=document.createElement("pre");pre.textContent=text;
+    $("modalContent").replaceChildren(pre);
+  }catch(e){$("modalContent").textContent="无法读取该 TXT 文件。请确认文件已提交到仓库 Hello 目录，且文件名一致。"}
+}
+$("closeFile").onclick=()=>hideModal(fileModal);
+[fileModal,$("settingsModal"),$("emailModal")].forEach(el=>el.addEventListener("click",e=>{if(e.target===el)hideModal(el)}));
+fileModal.querySelector(".modal-body").addEventListener("scroll",e=>fileModalBox.classList.toggle("scrolled",e.target.scrollTop>8));
+function switchPage(page){
+  const home=page==="home",data=page==="data",submit=page==="submit";
+  $("homePage").classList.toggle("active",home);
+  $("dataPage").classList.toggle("active",data);
+  $("submitPage").classList.toggle("active",submit);
+  $("homeTab").classList.toggle("active",home);
+  $("dataTab").classList.toggle("active",data);
+  $("submitTab").classList.toggle("active",submit);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("homeTab").onclick=()=>switchPage("home");
+$("dataTab").onclick=()=>switchPage("data");
+$("submitTab").onclick=()=>switchPage("submit");
+let secretClicks=0,secretTimer;
+function secretClick(){secretClicks++;clearTimeout(secretTimer);secretTimer=setTimeout(()=>secretClicks=0,1800);if(secretClicks>=7){secretClicks=0;showModal($("settingsModal"))}}
+$("copyrightSecret").onclick=secretClick;$("groupSecret").onclick=secretClick;
+$("closeSettings").onclick=()=>hideModal($("settingsModal"));
+$("themeToggle").onclick=()=>{document.body.classList.toggle("light");toast(document.body.classList.contains("light")?"已切换浅色模式":"已切换深色模式")};
+let pendingMailText="";
+$("submitBtn").addEventListener("click",async()=>{
+  const name=$("author").value.trim(),qq=$("qq").value.trim(),reason=$("reason").value.trim();
+  if(!name||!qq||!reason){toast("请填写名字、QQ 号和投稿内容");return}
+  if(!/^\d{5,12}$/.test(qq)){toast("请检查 QQ 号码格式");return}
+  pendingMailText=`Z服务器投稿\n投稿人：${name}\nQQ：${qq}\n投稿原因 / 内容：\n${reason}`;
+  const btn=$("submitBtn");btn.disabled=true;btn.classList.remove("success");btn.classList.add("loading");btn.textContent="";
+  await new Promise(r=>setTimeout(r,200));
+  btn.classList.remove("loading");btn.classList.add("success");btn.textContent="✓";
+  await new Promise(r=>setTimeout(r,200));
+  btn.classList.remove("success");btn.textContent="提交投稿";btn.disabled=false;
+  try{await navigator.clipboard.writeText(pendingMailText)}catch(e){
+    const temp=document.createElement("textarea");temp.value=pendingMailText;document.body.append(temp);temp.select();
+    try{document.execCommand("copy")}catch(_){}temp.remove();
+  }
+  showModal($("emailModal"));
+});
+$("qqMail").onclick=()=>{window.open("https://mail.qq.com/","_blank","noopener");hideModal($("emailModal"))};
+$("163Mail").onclick=()=>{window.open("https://mail.163.com/","_blank","noopener");hideModal($("emailModal"))};
+$("cancelMail").onclick=()=>hideModal($("emailModal"));
+loadFiles();
+</script>
+</body>
+</html>
