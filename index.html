@@ -229,6 +229,59 @@ html.fx-advanced .bottom-nav button.active{background:var(--red) !important;colo
   border-color:var(--red) !important}
 html.fx-advanced footer{background:transparent}
 
+/* ============ 磨砂兜底层（本轮新增）：不再依赖 backdrop-filter 向外取样 ============
+   原因：祖先容器构成 Backdrop Root 时，内部板块的 backdrop-filter 取不到页面背景，
+   表现为「全透明但没有模糊」。这里改为每个板块自带一张同源背景图的模糊层：
+   板块本体仍然完全透明（无任何黑底/其它色底），模糊由板块自己的 ::before 伪元素承担，
+   用 background-attachment:fixed 与页面底图像素对齐，再施加 blur(21px) saturate(120%)。 */
+html.fx-advanced .hero,
+html.fx-advanced .player-panel,
+html.fx-advanced .info-card,
+html.fx-advanced .files-card,
+html.fx-advanced .image-card,
+html.fx-advanced .submission,
+html.fx-advanced .brand,
+html.fx-advanced .modal,
+html.fx-advanced .open-btn,
+html.fx-advanced .empty{
+  position:relative; isolation:isolate; overflow:hidden;
+  background:transparent !important; border-color:rgba(255,255,255,.5) !important}
+html.fx-advanced .bottom-nav,
+html.fx-advanced .toast{
+  isolation:isolate; overflow:hidden;
+  background:transparent !important; border-color:rgba(255,255,255,.5) !important}
+html.fx-advanced .hero::before,
+html.fx-advanced .player-panel::before,
+html.fx-advanced .info-card::before,
+html.fx-advanced .files-card::before,
+html.fx-advanced .image-card::before,
+html.fx-advanced .submission::before,
+html.fx-advanced .brand::before,
+html.fx-advanced .modal::before,
+html.fx-advanced .open-btn::before,
+html.fx-advanced .empty::before,
+html.fx-advanced .bottom-nav::before,
+html.fx-advanced .toast::before{
+  content:""; position:absolute; left:-30px; right:-30px; top:-30px; bottom:-30px;
+  z-index:-1; pointer-events:none;
+  background-image:url("chinasmp/111.png");
+  background-size:cover; background-position:center; background-repeat:no-repeat;
+  background-attachment:fixed;
+  -webkit-filter:blur(21px) saturate(120%); filter:blur(21px) saturate(120%)}
+html.fx-advanced .modal-head,
+html.fx-advanced .modal-body,
+html.fx-advanced .modal-handle,
+html.fx-advanced .dialog-actions,
+html.fx-advanced .facts,
+html.fx-advanced .moment-card,
+html.fx-advanced .data-tile,
+html.fx-advanced .file-row,
+html.fx-advanced .player-stats,
+html.fx-advanced .player-stat,
+html.fx-advanced .fact{
+  background:transparent !important; border-color:rgba(255,255,255,.5) !important}
+
+
 /* 在线人数栏：三个无杆箭头（仅三角，向上），自下而上排列，浅绿 <-> 亮绿 流动 */
 html.fx-advanced .player-stat{position:relative}
 .live-arrows{display:none;position:absolute;right:10px;top:50%;transform:translateY(-50%);
@@ -310,11 +363,11 @@ html.z-skip-intro #zIntro{display:none !important}
   <div class="hero">
     <div class="eyebrow">MINECRAFT · JAVA EDITION</div>
     <h2>欢迎来到 Z 服务器</h2>
-    <p>Z的官方资料网站一些不会当面公布的资料全在里面</p>
+    <p>简洁、稳定、自由探索。这里是服务器信息与社区投稿的官方入口。</p>
     <div class="facts">
-      <div class="fact"><small>服务端核心</small><strong>Paper+Geyser</strong></div>
-      <div class="fact"><small>服务器版本</small><strong>Java1.21.11</strong></div>
-      <div class="fact"><small>客户端兼容</small><strong>Java1.7 – 26.4</strong></div>
+      <div class="fact"><small>服务端核心</small><strong>Paper</strong></div>
+      <div class="fact"><small>服务器版本</small><strong>1.21.11</strong></div>
+      <div class="fact"><small>客户端兼容</small><strong>1.7 – 26.4</strong></div>
     </div>
   </div>
   <div class="section-title">实时在线人数</div>
@@ -440,7 +493,7 @@ async function openText(file,name){
     if(head.includes("<!doctype html")||head.includes("<html")) throw new Error("服务端返回了网页而非文件");
     const pre=document.createElement("pre");pre.textContent=text;
     $("modalContent").replaceChildren(pre);
-  }catch(e){$("modalContent").textContent="无法读取该 TXT 文件。"}
+  }catch(e){$("modalContent").textContent="无法读取该文件。"}
 }
 $("closeFile").onclick=()=>hideModal(fileModal);
 [fileModal,$("settingsModal"),$("emailModal"),$("riskModal")].forEach(el=>el.addEventListener("click",e=>{if(e.target===el)hideModal(el)}));
@@ -607,7 +660,7 @@ $("riskCancel").onclick=()=>hideModal($("riskModal"));
     if(b.disabled) return;
     b.disabled = true;
     var old = b.textContent;
-    b.textContent = '因为端口有缓存所以你看到的是两分钟前的数据，拉取中...';
+    b.textContent = '拉取中...';
     if(window.fetchPlayerCount) window.fetchPlayerCount();
     setTimeout(function(){ b.disabled = false; b.textContent = old; }, 1200);
   });
@@ -632,7 +685,7 @@ loadFiles();
   cb.addEventListener('change', function(){
     if(cb.checked){
       document.documentElement.classList.add('fx-advanced');
-      toast('已开启高级动效：透明磨砂 + 背景图壁纸取至Github仓库中的111.webp文件');
+      toast('已开启高级动效：透明磨砂 + 背景图 chinasmp/111.png');
     }else{
       document.documentElement.classList.remove('fx-advanced');
       toast('已关闭高级动效');
