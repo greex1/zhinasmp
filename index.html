@@ -113,7 +113,7 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
 .settings-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
 .toast{position:fixed;z-index:40;left:50%;bottom:82px;transform:translateX(-50%);background:#252525;color:white;padding:10px 16px;border:1px solid #555;display:none;max-width:calc(100% - 24px);text-align:center}
 .toast.show{display:block}
-@media(max-width:650px){main{width:calc(100% - 22px);margin-top:18px}.top-wrap{padding:14px 11px 0}.brand{padding:14px;width:calc(100% - 22px)}.facts{grid-template-columns:1fr}.info-layout{grid-template-columns:1fr}.images{grid-template-columns:1fr}.image-card{width:100%}.image-card img{aspect-ratio:16/9}.submission{width:100%;margin-left:0}.hero{padding:18px}.data-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom-nav{gap:10px}.bottom-nav button{font-size:13px;min-width:80px;max-width:120px;padding:10px 8px}.modal-backdrop{padding:0;align-items:flex-end}.modal{width:100%;max-height:84vh;border-bottom:0}}
+@media(max-width:650px){main{width:calc(100% - 22px);margin-top:18px}.top-wrap{padding:14px 11px 0}.brand{padding:14px;width:calc(100% - 22px)}.facts{grid-template-columns:1fr}.info-layout{grid-template-columns:1fr}.images{grid-template-columns:1fr}.image-card{width:100%}.image-card img{aspect-ratio:16/9}.submission{width:100%;margin-left:0}.hero{padding:18px}.data-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom-nav{gap:10px}.bottom-nav button{font-size:13px;min-width:80px;max-width:120px;padding:10px 8px}.modal-backdrop{padding:0;align-items:flex-end}.modal{width:100%;max-height:84vh;border-bottom:0}.images{margin-left:0!important;padding-left:0!important;width:100%!important}.image-card{margin:0!important;width:100%!important}.section-title{margin-left:0!important}}
 
 /* ===== 服务器资料：动态流式直接显示（仅作用于资料页 #dataGrid） ===== */
 #dataGrid{display:flex;flex-direction:column;gap:18px;margin-top:14px;width:100%}
@@ -162,7 +162,7 @@ html.fx-advanced #fxDock{background:transparent;border-color:rgba(255,255,255,.5
 
 /* 背景图（高级动效开启时，页面底图换为 111.png，fixed 铺满） */
 html.fx-advanced body{
-  background-image:url("chinasmp/111.webp");
+  background-image:url("chinasmp/111.png");
   background-size:cover;background-position:center;background-repeat:no-repeat;
   background-attachment:fixed}
 
@@ -310,11 +310,11 @@ html.z-skip-intro #zIntro{display:none !important}
   <div class="hero">
     <div class="eyebrow">MINECRAFT · JAVA EDITION</div>
     <h2>欢迎来到 Z 服务器</h2>
-    <p>简洁、稳定、自由探索。这里是服务器信息与社区投稿的官方入口。</p>
+    <p>Z的官方资料网站一些不会当面公布的资料全在里面</p>
     <div class="facts">
-      <div class="fact"><small>服务端核心</small><strong>Paper</strong></div>
-      <div class="fact"><small>服务器版本</small><strong>1.21.11</strong></div>
-      <div class="fact"><small>客户端兼容</small><strong>1.7 – 26.4</strong></div>
+      <div class="fact"><small>服务端核心</small><strong>Paper+Geyser</strong></div>
+      <div class="fact"><small>服务器版本</small><strong>Java1.21.11</strong></div>
+      <div class="fact"><small>客户端兼容</small><strong>Java1.7 – 26.4</strong></div>
     </div>
   </div>
   <div class="section-title">实时在线人数</div>
@@ -362,7 +362,7 @@ html.z-skip-intro #zIntro{display:none !important}
     <div class="field"><label for="qq">QQ 号码</label><input id="qq" inputmode="numeric" maxlength="20" placeholder="请输入 QQ 号"></div>
     <div class="field"><label for="reason">投稿原因 / 投稿内容</label><textarea id="reason" maxlength="3000" placeholder="写下你的投稿原因或具体内容…"></textarea></div>
     <div class="submit-wrap"><button id="submitBtn" class="submit-btn">提交投稿</button></div>
-    <p style="text-align:center;color:var(--muted);font-size:12px;margin:12px 0 0">本页面为静态网站，不会把投稿自动上传到服务器；请在邮箱中粘贴并发送。</p>
+    <p style="text-align:center;color:var(--muted);font-size:12px;margin:12px 0 0">对我们来说你的数据简直就是九牛一毛！提交后会复制然后弹出邮箱后复制粘粘</p>
   </div>
 </section>
 </main>
@@ -440,7 +440,7 @@ async function openText(file,name){
     if(head.includes("<!doctype html")||head.includes("<html")) throw new Error("服务端返回了网页而非文件");
     const pre=document.createElement("pre");pre.textContent=text;
     $("modalContent").replaceChildren(pre);
-  }catch(e){$("modalContent").textContent="无法读取该 TXT 文件。请确认文件已提交到仓库 chinasmp 目录，且文件名一致。"}
+  }catch(e){$("modalContent").textContent="无法读取该 TXT 文件。"}
 }
 $("closeFile").onclick=()=>hideModal(fileModal);
 [fileModal,$("settingsModal"),$("emailModal"),$("riskModal")].forEach(el=>el.addEventListener("click",e=>{if(e.target===el)hideModal(el)}));
@@ -607,7 +607,7 @@ $("riskCancel").onclick=()=>hideModal($("riskModal"));
     if(b.disabled) return;
     b.disabled = true;
     var old = b.textContent;
-    b.textContent = '拉取中...';
+    b.textContent = '因为端口有缓存所以你看到的是两分钟前的数据，拉取中...';
     if(window.fetchPlayerCount) window.fetchPlayerCount();
     setTimeout(function(){ b.disabled = false; b.textContent = old; }, 1200);
   });
@@ -632,7 +632,7 @@ loadFiles();
   cb.addEventListener('change', function(){
     if(cb.checked){
       document.documentElement.classList.add('fx-advanced');
-      toast('已开启高级动效：透明磨砂 + 背景图 chinasmp/111.png');
+      toast('已开启高级动效：透明磨砂 + 背景图壁纸取至Github仓库中的111.webp文件');
     }else{
       document.documentElement.classList.remove('fx-advanced');
       toast('已关闭高级动效');
