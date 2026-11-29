@@ -439,7 +439,7 @@ html.z-skip-intro #zIntro{display:none !important}
 <footer><span class="footer-secret" id="copyrightSecret">© 2026 Z SERVER · ALL RIGHTS RESERVED</span><span>　|　</span><span class="footer-secret" id="groupSecret">交流群：1135250594</span></footer>
 <nav class="bottom-nav"><button id="homeTab" class="active">首页</button><button id="dataTab">服务器资料</button><button id="submitTab">投稿箱</button></nav>
 <div class="modal-backdrop" id="fileModal"><div class="modal" id="fileModalBox" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3 id="modalTitle">资料内容</h3><span style="font-size:11px;color:var(--muted)">TXT VIEWER</span></div><div class="modal-body" id="modalContent"></div><div class="dialog-actions"><button id="closeFile">关闭</button></div></div></div>
-<div class="modal-backdrop" id="settingsModal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3>网站设置</h3><span style="font-size:11px;color:var(--muted)">SETTINGS</span></div><div class="modal-body"><div class="settings-row"><strong>外观模式</strong><button id="themeToggle" class="open-btn">切换深 / 浅色</button></div><div class="settings-row"><strong>高级动效</strong><label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" id="fxAdvanced" style="width:18px;height:18px;margin:0;accent-color:var(--red);cursor:pointer"><span>开启</span></label></div><div class="settings-row"><strong>实时高斯模糊</strong><label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" id="fxRealtimeBlur" disabled style="width:18px;height:18px;margin:0;accent-color:var(--red);cursor:pointer"><span>开启</span></label></div><p style="color:var(--muted);font-size:12px;margin:2px 0 10px" id="rtTip">开启后模糊将随页面实时重算，低配设备可能掉帧；需先开启高级动效。</p><p style="color:#f2c94c;font-size:12px;margin:2px 0 10px">低配置手机建议无需开启</p><p style="color:var(--muted);font-size:12px">高级动效：所有板块全透明（无黑色与其它底色）+ 50% 通透 + 70% 高斯模糊磨砂，背景图 chinasmp/111.png。外观设置仅保存在当前页面会话中。</p></div><div class="dialog-actions"><button id="closeSettings">完成</button></div></div></div>
+<div class="modal-backdrop" id="settingsModal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3>网站设置</h3><span style="font-size:11px;color:var(--muted)">SETTINGS</span></div><div class="modal-body"><div class="settings-row"><strong>外观模式</strong><button id="themeToggle" class="open-btn">切换深 / 浅色</button></div><p style="color:var(--muted);font-size:12px">磨砂与背景图（高级动效）已默认关闭，页面为朴素实心底，设置中不再提供切换入口。外观设置仅保存在当前页面会话中。</p></div><div class="dialog-actions"><button id="closeSettings">完成</button></div></div></div>
 <div class="modal-backdrop" id="emailModal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3>投稿内容已复制</h3><span style="font-size:11px;color:var(--muted)">CHOOSE MAIL</span></div><div class="modal-body">请在打开的邮箱页面中新建邮件，然后将已复制的投稿内容粘贴到正文并发送。</div><div class="dialog-actions"><button id="qqMail">打开 QQ 邮箱</button><button id="163Mail">打开 163 邮箱</button><button id="cancelMail">稍后</button></div></div></div>
 <div class="modal-backdrop" id="riskModal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3>即将离开本站</h3><span style="font-size:11px;color:var(--muted)">EXTERNAL LINK</span></div><div class="modal-body">你正在跳转至 <strong id="riskTargetName">第三方网页</strong>。该页面不受本站控制，可能含有风险（如钓鱼、虚假信息等）。如你愿意跳转，本站概不负责，请自行注意安全。</div><div class="dialog-actions"><button id="riskCancel">取消</button><button id="riskConfirm">确定</button></div></div></div>
 <div class="toast" id="toast"></div>
@@ -695,56 +695,7 @@ loadFiles();
   dock.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
 })();
 
-/* ===== 高级动效 + 实时高斯模糊 双开关联动（设置弹窗内）=====
-   - 高级动效：勾选给 <html> 加 .fx-advanced，由 CSS 接管磨砂/背景图；状态存 localStorage。
-   - 实时高斯模糊：仅当高级动效开启时才可勾选；勾选给 <html> 加 .fx-realtime，
-     把磨砂从「伪元素预渲染缓存」切换为「backdrop-filter 每帧实时重算」；状态存 localStorage。
-   - 关闭高级动效时，实时开关自动取消勾选并置灰。 */
-(function fxDualToggle(){
-  var adv = document.getElementById('fxAdvanced');
-  var rt  = document.getElementById('fxRealtimeBlur');
-  if(!adv || !rt) return;
-  var K_ADV = 'z_fx_advanced', K_RT = 'z_fx_realtime';
 
-  function applyRt(on){
-    document.documentElement.classList.toggle('fx-realtime', !!(on && adv.checked));
-  }
-  function applyAdv(on){
-    document.documentElement.classList.toggle('fx-advanced', !!on);
-    rt.disabled = !on;
-    if(!on){
-      rt.checked = false;
-      applyRt(false);
-      try{ localStorage.removeItem(K_RT); }catch(_){}
-    }
-  }
-
-  // 恢复上次选择
-  var advOn = false, rtOn = false;
-  try{ advOn = localStorage.getItem(K_ADV) === '1'; rtOn = localStorage.getItem(K_RT) === '1'; }catch(_){}
-  adv.checked = advOn;
-  applyAdv(advOn);
-  rt.checked = (advOn && rtOn);
-  applyRt(rt.checked);
-
-  adv.addEventListener('change', function(){
-    applyAdv(adv.checked);
-    try{
-      if(adv.checked){ localStorage.setItem(K_ADV, '1'); }
-      else { localStorage.removeItem(K_ADV); }
-    }catch(_){}
-    toast(adv.checked ? '已开启高级动效：透明磨砂 + 背景图 chinasmp/111.png' : '已关闭高级动效');
-  });
-
-  rt.addEventListener('change', function(){
-    applyRt(rt.checked);
-    try{
-      if(rt.checked){ localStorage.setItem(K_RT, '1'); }
-      else { localStorage.removeItem(K_RT); }
-    }catch(_){}
-    toast(rt.checked ? '已切换为实时高斯模糊：磨砂随页面每帧重算' : '已切回缓存磨砂：性能优先');
-  });
-})();
 
 /* ===== 开场动画 —— 电脑系统（Windows/Linux/macOS）：Z 先单独居中；斜向高光扫过（先慢后快 t³）；扫完 Z 向左挪一点点；右侧「服务器官网」逐字打出；最后 Z+五字整体精确居中；随后出现「进入首页」按钮，点击后遮罩淡出显示首页。安卓/iOS：开场层在渲染前即被隐藏，此处直接移除节点，进入即见首页 ===== */
 (function zIntroAnimation(){
