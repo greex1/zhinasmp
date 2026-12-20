@@ -1088,7 +1088,7 @@ body.horn-on{padding-top:42px}
     <div class="piggy-amount"><span id="piggyAmount">0</span><span class="unit">元</span></div>
   </div>
   <div class="donate-card">
-    <img class="donate-img" src="chinasmp/donate.webp" alt="捐助二维码" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 donate.png'">
+    <img class="donate-img" src="chinasmp/donate.png" alt="捐助二维码" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 donate.png'">
     <p class="donate-text">服务器长期免费开放、稳定运营以及后续插件的持续开发，都离不开大家的资助。
 
 如果您喜欢这里的游戏环境，欢迎扫描上方二维码进行赞助。所得款项将全部用于服务器续费、带宽扩容与日常维护。每一份支持，都是 Z 服务器能够一直走下去的动力，感谢您的信任与陪伴。</p>
@@ -1294,13 +1294,19 @@ function switchPage(page){
   document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
   window.scrollTo({top:0,behavior:"smooth"});
 }
+const PVP_EXTERNAL_URL="http://play.simpfun.cn:27895"; // PVP 排行点击后跳转的外部地址
+function goNav(p){
+  closeDrawer();
+  if(p.id==="pvp"){ askJumpExternal(PVP_EXTERNAL_URL,"PVP 排行榜"); return; }
+  switchPage(p.id);
+}
 function buildNav(){
   PAGES.forEach(p=>{
     var b1=document.createElement("button"); b1.dataset.page=p.id; b1.textContent=p.label;
-    b1.onclick=()=>{switchPage(p.id);closeDrawer();};
+    b1.onclick=()=>goNav(p);
     $("navButtons").appendChild(b1);
     var b2=document.createElement("button"); b2.dataset.page=p.id; b2.textContent=p.label;
-    b2.onclick=()=>{switchPage(p.id);closeDrawer();};
+    b2.onclick=()=>goNav(p);
     $("drawerButtons").appendChild(b2);
   });
 }
@@ -1342,6 +1348,7 @@ $("submitBtn").addEventListener("click",async()=>{
   showModal($("emailModal"));
 });
 let pendingMailUrl="",pendingMailName="";
+function askJumpExternal(url,name){ pendingMailUrl=url; pendingMailName=name; $("riskTargetName").textContent=name; $("riskTargetUrl").textContent=url; showModal($("riskModal")); }
 function askJumpMail(url,name){pendingMailUrl=url;pendingMailName=name;$("riskTargetName").textContent=name;$("riskTargetUrl").textContent=url;hideModal($("emailModal"));showModal($("riskModal"));}
 $("qqMail").onclick=()=>askJumpMail("https://mail.qq.com/","QQ 邮箱");
 $("163Mail").onclick=()=>askJumpMail("https://mail.163.com/","163 邮箱");
