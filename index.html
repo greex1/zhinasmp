@@ -1050,7 +1050,7 @@ body.horn-on{padding-top:42px}
     </div>
   </div>
 
-  <!-- 服务器图片 / 横幅轮播：读取 chinasmp/banner.txt（一行一张图，最多 5 张）；缺失时回退 1/2/3.png，左右滑动、每 2 秒自动滚动，长按 5 秒展开竖屏 -->
+  <!-- 服务器图片 / 横幅轮播：读取 chinasmp/banner.txt（一行一张图，最多 5 张）；缺失时回退 banner1~5.webp，左右滑动、每 2 秒自动滚动，长按 5 秒展开竖屏 -->
   <div class="section-title">服务器图片 · 横幅</div>
   <div class="banner-wrap" id="bannerWrap" hidden>
     <div class="banner-track" id="bannerTrack"></div>
@@ -1693,7 +1693,7 @@ loadFiles();
     wrap.addEventListener(ev,function(){ clearTimeout(holdTimer); holdTimer=null; resume(); });
   });
   overlay.addEventListener("click",closeZoom);
-  var DEFAULTS=["1.png","2.png","3.png"]; // banner.txt 为空 / 缺失时的默认服务器图片
+  var DEFAULTS=["banner1.webp","banner2.webp","banner3.webp","banner4.webp","banner5.webp"]; // banner.txt 为空 / 缺失时的默认横幅图（5 张 webp）
   function activate(list){
     imgs=(list&&list.length)?list:DEFAULTS.slice();
     wrap.hidden=false; build(); start();
@@ -1703,9 +1703,12 @@ loadFiles();
     .then(function(txt){
       var head=txt.slice(0,500).toLowerCase();
       if(head.includes("<!doctype html")||head.includes("<html")) throw new Error("兜底页");
-      activate(txt.split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean).slice(0,5));
+      var list=txt.split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean)
+        .map(function(line){ return line.split("|")[0].trim(); }) // 取竖线前的图片文件名，忽略链接/标题
+        .filter(Boolean).slice(0,5);
+      activate(list);
     })
-    .catch(function(){ activate([]); }); // 文件不存在：回退到默认 1/2/3.png
+    .catch(function(){ activate([]); }); // 文件不存在：回退到默认 banner1~5.webp
 })();
 
 /* ===== 封禁榜：读取 bans.txt，每行 玩家ID | 封禁时间 | 违规原因 | 状态；手机端左右滑动 ===== */
