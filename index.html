@@ -86,23 +86,31 @@ main{width:min(1080px,calc(100% - 32px));margin:28px auto 100px}
 .submit-btn.loading:after{content:"";position:absolute;inset:13px;border:2px solid #ffffff66;border-top-color:white;border-radius:50%!important;animation:spin .7s linear infinite}
 .submit-btn.success{width:46px;min-width:46px;padding:0;border-radius:50%!important;font-size:20px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.bottom-nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:rgba(19,24,35,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;align-items:center;gap:12px;padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
+.bottom-nav{display:none}
 .nav-buttons{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
 .bottom-nav button{flex:0 1 auto;max-width:170px;min-width:96px;padding:10px 16px;border:1px solid var(--line);background:transparent;color:#ddd;font-weight:700;white-space:nowrap;border-radius:var(--radius-sm)}
 .bottom-nav button.active{background:var(--gold);border-color:var(--gold);color:#111}
 /* 手机端：右上角汉堡按钮 + 左侧滑出抽屉 */
-.nav-burger{display:none;position:fixed;z-index:15;top:14px;right:14px;width:42px;height:42px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+.nav-burger{display:flex;position:fixed;z-index:15;top:14px;right:14px;width:42px;height:42px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+.nav-burger.side-left{left:14px;right:auto}
+.nav-burger.side-right{right:14px;left:auto}
 .nav-burger span{width:18px;height:2px;background:#ddd;border-radius:2px}
 .nav-drawer-mask{position:fixed;inset:0;z-index:15;background:#000a;display:none}
 .nav-drawer-mask.show{display:block}
 .nav-drawer{position:fixed;z-index:16;top:0;bottom:0;left:0;width:min(280px,78vw);background:var(--panel);border-right:1px solid var(--line);transform:translateX(-100%);transition:transform .25s ease;display:flex;flex-direction:column;padding:16px 14px}
 .nav-drawer.open{transform:translateX(0)}
+.nav-drawer.side-left{left:0;right:auto;border-right:1px solid var(--line);border-left:0;transform:translateX(-100%)}
+.nav-drawer.side-left.open{transform:translateX(0)}
+.nav-drawer.side-right{left:auto;right:0;border-left:1px solid var(--line);border-right:0;transform:translateX(100%)}
+.nav-drawer.side-right.open{transform:translateX(0)}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .drawer-head h3{margin:0;font-size:16px;color:#fff}
 .drawer-head button{background:var(--panel2);border:1px solid var(--line);color:#ddd;border-radius:var(--radius-sm);width:34px;height:34px;cursor:pointer}
 .drawer-buttons{display:flex;flex-direction:column;gap:10px;overflow:auto}
-.drawer-buttons button{padding:13px 16px;border:1px solid var(--line);background:transparent;color:#ddd;font-weight:700;border-radius:var(--radius-sm);text-align:left;cursor:pointer}
+.drawer-buttons button{padding:13px 16px;border:1px solid var(--line);background:transparent;color:#ddd;font-weight:700;border-radius:var(--radius-sm);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px}
 .drawer-buttons button.active{background:var(--gold);border-color:var(--gold);color:#111}
+.drawer-buttons .nav-warn{color:var(--gold);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.drawer-buttons button.active .nav-warn{color:#111}
 /* 管理员团队：每人独占一整块大长方形 */
 .staff-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
 .staff-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:flex;flex-direction:row;align-items:center;gap:14px;text-align:left}
@@ -1088,7 +1096,7 @@ body.horn-on{padding-top:42px}
     <div class="piggy-amount"><span id="piggyAmount">0</span><span class="unit">元</span></div>
   </div>
   <div class="donate-card">
-    <img class="donate-img" src="chinasmp/donate.webp" alt="捐助二维码" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 donate.png'">
+    <img class="donate-img" src="chinasmp/donate.webp" alt="捐助二维码" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 donate.webp'">
     <p class="donate-text">服务器长期免费开放、稳定运营以及后续插件的持续开发，都离不开大家的资助。
 
 如果您喜欢这里的游戏环境，欢迎扫描上方二维码进行赞助。所得款项将全部用于服务器续费、带宽扩容与日常维护。每一份支持，都是 Z 服务器能够一直走下去的动力，感谢您的信任与陪伴。</p>
@@ -1305,13 +1313,39 @@ function buildNav(){
     var b1=document.createElement("button"); b1.dataset.page=p.id; b1.textContent=p.label;
     b1.onclick=()=>goNav(p);
     $("navButtons").appendChild(b1);
-    var b2=document.createElement("button"); b2.dataset.page=p.id; b2.textContent=p.label;
+    var b2=document.createElement("button"); b2.dataset.page=p.id;
+    b2.innerHTML='<span class="nav-label">'+escapeHtml(p.label)+'</span>'+(p.id==="pvp"?'<span class="nav-warn">⚠ 其他网站</span>':'');
     b2.onclick=()=>goNav(p);
     $("drawerButtons").appendChild(b2);
   });
 }
-function openDrawer(){ $("navDrawer").classList.add("open"); $("navMask").classList.add("show"); }
+let drawerSide="left"; // 默认左侧（触屏无指针时保持手机从左滑出）
+function setBurgerSide(side){
+  $("navBurger").classList.toggle("side-left",side==="left");
+  $("navBurger").classList.toggle("side-right",side==="right");
+}
+function setDrawerSide(side){
+  $("navDrawer").classList.toggle("side-left",side==="left");
+  $("navDrawer").classList.toggle("side-right",side==="right");
+}
+function sideFromEvent(e){ return (e.clientX!=null && e.clientX < window.innerWidth/2) ? "left" : "right"; }
+function openDrawer(side){
+  var d=$("navDrawer");
+  if(side){
+    drawerSide=side;
+    setBurgerSide(side);
+    // 切换侧别时先关掉过渡，避免抽屉从另一侧屏外滑过来造成抽搐
+    var other=side==="left"?"right":"left";
+    if(d.classList.contains("side-"+other)){ d.style.transition="none"; setDrawerSide(side); void d.offsetWidth; d.style.transition=""; }
+    else setDrawerSide(side);
+  }
+  d.classList.add("open"); $("navMask").classList.add("show");
+}
 function closeDrawer(){ $("navDrawer").classList.remove("open"); $("navMask").classList.remove("show"); }
+// 指针位于左半边：按钮在左侧；右半边：按钮在右侧。抽屉关闭期间不切换抽屉侧别，只记录位置，避免抽屉在屏外来回滑动
+document.addEventListener("mousemove",function(e){
+  if(!$("navDrawer").classList.contains("open")){ drawerSide=sideFromEvent(e); setBurgerSide(drawerSide); }
+});
 function navStep(dir){
   var idx=PAGES.findIndex(p=>p.id===currentPage);
   if(idx<0) idx=0;
@@ -1319,14 +1353,21 @@ function navStep(dir){
   switchPage(PAGES[n].id);
 }
 buildNav();
+setBurgerSide("left"); setDrawerSide("left");
 document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===currentPage));
-$("navBurger").onclick=openDrawer;
+$("navBurger").onclick=()=>openDrawer(drawerSide);
 $("navMask").onclick=closeDrawer;
 $("navDrawerClose").onclick=closeDrawer;
-// 键盘左右方向键切换页面（输入框内不拦截）
+// 键盘左右方向键切换页面（输入框内不拦截）；ESC 展开/收起导航抽屉（展开侧别跟随指针所在半边）
 document.addEventListener("keydown",function(e){
   var t=e.target;
   if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable)) return;
+  if(e.key==="Escape"){
+    if($("navDrawer").classList.contains("open")){ closeDrawer(); }
+    else{ openDrawer(drawerSide); }
+    e.preventDefault();
+    return;
+  }
   if(e.key==="ArrowLeft"){ e.preventDefault(); navStep(-1); }
   else if(e.key==="ArrowRight"){ e.preventDefault(); navStep(1); }
 });
