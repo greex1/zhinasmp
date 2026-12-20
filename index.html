@@ -832,16 +832,13 @@ body.horn-on{padding-top:42px}
 .announce-dot{width:6px;height:6px;border-radius:50%;background:var(--line)}
 .announce-dot.active{background:var(--gold)}
 
-/* ===== 图片横幅轮播（读取 banner.txt，最多 5 张） ===== */
-.banner-wrap{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.banner-track{display:flex;overflow:hidden}
-.banner-slide{flex:0 0 100%;min-width:100%;position:relative}
-.banner-slide img{display:block;width:100%;aspect-ratio:16/9;min-height:220px;object-fit:cover;background:var(--panel2);pointer-events:none}
-.banner-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;gap:6px;justify-content:center}
-.banner-dot{width:7px;height:7px;border-radius:50%;background:#ffffff66;cursor:pointer}
-.banner-dot.active{background:var(--gold)}
-.banner-overlay{position:fixed;inset:0;z-index:2147483603;background:rgba(0,0,0,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;padding:20px}
-.banner-overlay img{max-width:92%;max-height:86vh;object-fit:contain;border-radius:var(--radius);box-shadow:0 20px 60px #000}
+/* ===== 服务器横幅：独立小板块，图片横向从左到右排列，可鼠标拖动滑动 ===== */
+.banner-wrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 12px;overflow:hidden}
+.banner-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;cursor:grab;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.banner-track::-webkit-scrollbar{display:none}
+.banner-track.dragging{cursor:grabbing;scroll-snap-type:none}
+.banner-slide{flex:0 0 auto;width:min(72%,380px);scroll-snap-align:start}
+.banner-slide img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--panel2);border-radius:var(--radius-sm)}
 
 /* ===== 封禁榜（读取 bans.txt） ===== */
 .ban-scroll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -855,7 +852,6 @@ body.horn-on{padding-top:42px}
   .horn-bar{padding:8px 12px 8px 50px}
   .ban-scroll{display:flex;overflow-x:auto;gap:12px;padding-bottom:6px}
   .ban-card{min-width:250px;flex:none}
-  .banner-slide img{aspect-ratio:16/10}
 }
 </style>
 <!-- ===== 开场动画层：仅电脑系统（Windows/Linux/macOS）播放；安卓/iOS 直接跳过整个开场层，进入即显示首页 ===== -->
@@ -1050,13 +1046,11 @@ body.horn-on{padding-top:42px}
     </div>
   </div>
 
-  <!-- 服务器图片 / 横幅轮播：读取 chinasmp/banner.txt（一行一张图，最多 5 张）；缺失时回退 banner1~5.webp，左右滑动、每 2 秒自动滚动，长按 5 秒展开竖屏 -->
+  <!-- 服务器横幅：独立小板块，图片从左到右横向排列，可鼠标/手指拖动滑动 -->
   <div class="section-title">服务器图片 · 横幅</div>
   <div class="banner-wrap" id="bannerWrap" hidden>
     <div class="banner-track" id="bannerTrack"></div>
-    <div class="banner-dots" id="bannerDots"></div>
   </div>
-  <div class="banner-overlay" id="bannerOverlay" hidden><img id="bannerZoomImg" alt="横幅大图"></div>
 </section>
 <section id="dataPage" class="page">
   <div class="hero">
@@ -1656,59 +1650,39 @@ loadFiles();
     .catch(function(){ /* 文件不存在 / 为空：不显示 */ });
 })();
 
-/* ===== 图片横幅轮播：读取 banner.txt（一行一张，最多 5 张），左右滑动 / 每 2 秒自动滚动 / 长按 5 秒展开竖屏 ===== */
+/* ===== 服务器横幅：独立小板块，5 张 webp 从左到右横向排列，鼠标/手指拖动滑动 ===== */
 (function bannerCarousel(){
-  var wrap=$("bannerWrap"), track=$("bannerTrack"), dots=$("bannerDots"), overlay=$("bannerOverlay"), zoom=$("bannerZoomImg");
+  var wrap=$("bannerWrap"), track=$("bannerTrack");
   if(!wrap) return;
-  var imgs=[], idx=0, timer=null, holdTimer=null;
+  var IMAGES=["banner1.webp","banner2.webp","banner3.webp","banner4.webp","banner5.webp"];
   function src(p){
     if(/^https?:\/\//i.test(p)) return p;
     p=p.replace(/^chinasmp\//i,""); // 兼容写 chinasmp/xxx 或只写文件名
     return DATA_BASE+p;
   }
-  function build(){
-    imgs.forEach(function(p,i){
-      var s=document.createElement("div"); s.className="banner-slide";
-      var img=document.createElement("img"); img.src=src(p); img.alt="服务器横幅";
-      img.onerror=function(){ s.style.display="none"; };
-      s.append(img); track.append(s);
-      var d=document.createElement("span"); d.className="banner-dot";
-      d.onclick=function(){ go(i); };
-      dots.append(d);
-    });
-  }
-  function go(i){
-    idx=(i+imgs.length)%imgs.length;
-    track.style.transform="translateX(-"+(idx*100)+"%)";
-    Array.prototype.forEach.call(dots.children,function(d,k){ d.classList.toggle("active",k===idx); });
-  }
-  function next(){ go(idx+1); }
-  function pause(){ if(timer){ clearInterval(timer); timer=null; } }
-  function resume(){ if(timer===null && imgs.length>1) timer=setInterval(next,2000); }
-  function start(){ go(0); if(imgs.length>1) timer=setInterval(next,2000); }
-  function openZoom(){ if(!imgs[idx]) return; zoom.src=src(imgs[idx]); overlay.hidden=false; }
-  function closeZoom(){ overlay.hidden=true; zoom.src=""; }
-  wrap.addEventListener("pointerdown",function(){ holdTimer=setTimeout(openZoom,5000); pause(); });
-  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
-    wrap.addEventListener(ev,function(){ clearTimeout(holdTimer); holdTimer=null; resume(); });
+  IMAGES.forEach(function(p){
+    var s=document.createElement("div"); s.className="banner-slide";
+    var img=document.createElement("img"); img.src=src(p); img.alt="服务器横幅";
+    img.draggable=false;
+    img.onerror=function(){ s.style.background="var(--panel2)"; img.style.display="none"; };
+    s.append(img); track.append(s);
   });
-  overlay.addEventListener("click",closeZoom);
-  var DEFAULTS=["banner1.webp","banner2.webp","banner3.webp","banner4.webp","banner5.webp"]; // banner.txt 为空 / 缺失时的默认横幅图（5 张 webp）
-  function activate(list){
-    imgs=(list&&list.length)?list:DEFAULTS.slice();
-    wrap.hidden=false; build(); start();
-  }
-  fetch(DATA_BASE+"banner.txt",{method:"GET",cache:"no-store"})
-    .then(function(res){ if(!res.ok) throw new Error("404"); return res.text(); })
-    .then(function(txt){
-      var head=txt.slice(0,500).toLowerCase();
-      if(head.includes("<!doctype html")||head.includes("<html")) throw new Error("兜底页");
-      var list=txt.split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean)
-        .map(function(line){ return line.split("|")[0].trim(); }) // 取竖线前的图片文件名，忽略链接/标题
-        .filter(Boolean).slice(0,5);
-      activate(list);
-    })
-    .catch(function(){ activate([]); }); // 文件不存在：回退到默认 banner1~5.webp
+  wrap.hidden=false;
+
+  // 鼠标 / 手指拖动横向滑动
+  var down=false, startX=0, startScroll=0;
+  track.addEventListener("pointerdown",function(e){
+    down=true; startX=e.clientX; startScroll=track.scrollLeft;
+    track.classList.add("dragging");
+    try{ track.setPointerCapture(e.pointerId); }catch(_){}
+  });
+  track.addEventListener("pointermove",function(e){
+    if(!down) return;
+    track.scrollLeft=startScroll-(e.clientX-startX);
+  });
+  function endDrag(){ down=false; track.classList.remove("dragging"); }
+  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){ track.addEventListener(ev,endDrag); });
+  track.addEventListener("dragstart",function(e){ e.preventDefault(); });
 })();
 
 /* ===== 封禁榜：读取 bans.txt，每行 玩家ID | 封禁时间 | 违规原因 | 状态；手机端左右滑动 ===== */
