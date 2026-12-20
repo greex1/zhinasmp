@@ -37,11 +37,12 @@
 :root{--bg:#0b0e14;--panel:#131823;--panel2:#192130;--text:#f3f4f6;--muted:#9ca3af;--line:#1f2937;--red:#f87171;--green:#34d399;--gold:#eab308;--gold-soft:#f5c518;--hover:#192130;--radius:16px;--radius-sm:12px;--shadow:0 18px 60px #0009}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scrollbar-gutter:stable}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .2s,color .2s;
-  background-image:radial-gradient(circle at 15% 0%,rgba(234,179,8,.06),transparent 35%),radial-gradient(circle at 85% 0%,rgba(56,189,248,.06),transparent 35%)}
-body.light{--bg:#e8e8e8;--panel:#f6f6f6;--panel2:#ddd;--text:#171717;--muted:#555;--line:#bcbcbc;--hover:#eee;--shadow:0 18px 60px #0003}
+body{margin:0;background:var(--bg) url("chinasmp/helloz.webp") center/cover fixed no-repeat;color:var(--text);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .2s,color .2s}
+body::before{content:"";position:fixed;inset:0;background:rgba(11,14,20,.82);z-index:-1;pointer-events:none}
 button,input,textarea{font:inherit;border-radius:var(--radius-sm)}
 button{cursor:pointer}
+/* hidden 属性必须生效：任何类里的显式 display 都不能覆盖 [hidden]，否则空面板/大图遮罩会一直盖在页面上 */
+[hidden]{display:none !important}
 a{color:inherit}
 .top-wrap{padding:28px 16px 0;display:flex;justify-content:center}
 .brand{width:min(1080px,calc(100% - 32px));background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;text-align:center}
@@ -85,9 +86,31 @@ main{width:min(1080px,calc(100% - 32px));margin:28px auto 100px}
 .submit-btn.loading:after{content:"";position:absolute;inset:13px;border:2px solid #ffffff66;border-top-color:white;border-radius:50%!important;animation:spin .7s linear infinite}
 .submit-btn.success{width:46px;min-width:46px;padding:0;border-radius:50%!important;font-size:20px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.bottom-nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:rgba(19,24,35,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;align-items:center;padding:9px 12px calc(9px + env(safe-area-inset-bottom));gap:10px}
+.bottom-nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:rgba(19,24,35,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;align-items:center;gap:12px;padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
+.nav-buttons{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
 .bottom-nav button{flex:0 1 auto;max-width:170px;min-width:96px;padding:10px 16px;border:1px solid var(--line);background:transparent;color:#ddd;font-weight:700;white-space:nowrap;border-radius:var(--radius-sm)}
 .bottom-nav button.active{background:var(--gold);border-color:var(--gold);color:#111}
+/* 手机端：右上角汉堡按钮 + 左侧滑出抽屉 */
+.nav-burger{display:none;position:fixed;z-index:15;top:14px;right:14px;width:42px;height:42px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+.nav-burger span{width:18px;height:2px;background:#ddd;border-radius:2px}
+.nav-drawer-mask{position:fixed;inset:0;z-index:15;background:#000a;display:none}
+.nav-drawer-mask.show{display:block}
+.nav-drawer{position:fixed;z-index:16;top:0;bottom:0;left:0;width:min(280px,78vw);background:var(--panel);border-right:1px solid var(--line);transform:translateX(-100%);transition:transform .25s ease;display:flex;flex-direction:column;padding:16px 14px}
+.nav-drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.drawer-head h3{margin:0;font-size:16px;color:#fff}
+.drawer-head button{background:var(--panel2);border:1px solid var(--line);color:#ddd;border-radius:var(--radius-sm);width:34px;height:34px;cursor:pointer}
+.drawer-buttons{display:flex;flex-direction:column;gap:10px;overflow:auto}
+.drawer-buttons button{padding:13px 16px;border:1px solid var(--line);background:transparent;color:#ddd;font-weight:700;border-radius:var(--radius-sm);text-align:left;cursor:pointer}
+.drawer-buttons button.active{background:var(--gold);border-color:var(--gold);color:#111}
+/* 管理员团队：每人独占一整块大长方形 */
+.staff-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+.staff-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:flex;flex-direction:row;align-items:center;gap:14px;text-align:left}
+.staff-card .staff-avatar{width:60px;height:60px;flex:none;border-radius:var(--radius-sm);object-fit:cover;background:var(--panel2);border:1px solid var(--line)}
+.staff-card .staff-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
+.staff-card .staff-name{font-weight:800;color:#fff;font-size:15px}
+.staff-card .staff-role{font-size:12px;font-weight:700;color:var(--gold-soft)}
+.staff-card .staff-desc{font-size:12.5px;color:var(--muted);line-height:1.7}
 .data-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;margin-top:14px;width:100%}
 .data-tile{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px 14px;cursor:pointer;display:flex;flex-direction:column;gap:7px;transition:background .15s,border-color .15s}
 .data-tile:hover{background:var(--hover);border-color:var(--gold)}
@@ -97,8 +120,6 @@ main{width:min(1080px,calc(100% - 32px));margin:28px auto 100px}
 .page.active{display:block}
 @keyframes slideIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
 footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:center;color:var(--muted);font-size:12px}
-.footer-secret{cursor:pointer;display:inline-block;padding:4px 8px}
-.footer-secret:hover{color:var(--gold-soft)}
 .modal-backdrop{position:fixed;inset:0;background:#000a;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}
 .modal-backdrop.show{display:flex}
 .modal{width:min(620px,100%);max-height:min(78vh,760px);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
@@ -111,10 +132,9 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
 .modal-body pre{font:13px/1.7 ui-monospace,monospace;white-space:pre-wrap;margin:0}
 .dialog-actions{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line)}
 .dialog-actions button{padding:8px 14px;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:var(--radius-sm);font-weight:700}
-.settings-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
 .toast{position:fixed;z-index:40;left:50%;bottom:82px;transform:translateX(-50%);background:var(--panel2);color:#fff;padding:10px 16px;border:1px solid var(--gold);border-radius:var(--radius-sm);display:none;max-width:calc(100% - 24px);text-align:center}
 .toast.show{display:block}
-@media(max-width:650px){main{width:calc(100% - 22px);margin-top:18px}.top-wrap{padding:14px 11px 0}.brand{padding:14px;width:calc(100% - 22px)}.facts{grid-template-columns:1fr}.info-layout{grid-template-columns:1fr}.images{grid-template-columns:1fr}.image-card{width:100%}.image-card img{aspect-ratio:16/9}.submission{width:100%;margin-left:0}.hero{padding:18px}.data-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom-nav{gap:10px}.bottom-nav button{font-size:13px;min-width:80px;max-width:120px;padding:10px 8px}.modal-backdrop{padding:0;align-items:flex-end}.modal{width:100%;max-height:84vh;border-bottom:0}.images{margin-left:0!important;padding-left:0!important;width:100%!important}.image-card{margin:0!important;width:100%!important}.section-title{margin-left:0!important}}
+@media(max-width:650px){main{width:calc(100% - 22px);margin-top:18px}.top-wrap{padding:14px 11px 0}.brand{padding:14px;width:calc(100% - 22px)}.facts{grid-template-columns:1fr}.info-layout{grid-template-columns:1fr}.images{grid-template-columns:1fr}.image-card{width:100%}.image-card img{aspect-ratio:16/9}.submission{width:100%;margin-left:0}.hero{padding:18px}.data-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom-nav{display:none}.nav-burger{display:flex}.staff-grid{grid-template-columns:1fr}.staff-card{padding:14px}.staff-card .staff-avatar{width:56px;height:56px}.modal-backdrop{padding:0;align-items:flex-end}.modal{width:100%;max-height:84vh;border-bottom:0}.images{margin-left:0!important;padding-left:0!important;width:100%!important}.image-card{margin:0!important;width:100%!important}.section-title{margin-left:0!important}}
 
 /* ===== 服务器资料：动态流式直接显示（仅作用于资料页 #dataGrid） ===== */
 #dataGrid{display:flex;flex-direction:column;gap:18px;margin-top:14px;width:100%}
@@ -149,18 +169,6 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
    所有黑/白板块变透明 + 高斯模糊(强档≈70%)；形状仍为锐利四边形(border-radius:0 已全局强制)；
    文字变偏灰；在线人数栏显示三个由浅绿到亮绿、自下而上排列的无杆箭头。
    ========================================================= */
-/* 左上角常驻开关（不藏进设置弹窗） */
-#fxDock{position:fixed;top:10px;left:10px;z-index:10;width:42px;height:42px;display:flex;align-items:center;justify-content:center;
-  background:rgba(19,24,35,.72);border:1px solid #1f2937;border-radius:var(--radius-sm);color:#ddd;cursor:pointer;line-height:0;padding:0;
-  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-#fxDock svg{width:23px;height:23px;display:block}
-#fxDock:hover{color:#fff;border-color:#777}
-@media(max-width:650px){#fxDock{top:8px;left:8px;width:38px;height:38px}#fxDock svg{width:21px;height:21px}}
-
-/* 齿轮按钮本身在高级动效下也变磨砂（算力已降低） */
-html.fx-advanced #fxDock{background:transparent;border-color:rgba(255,255,255,.5);color:#d6d6d6;
-  backdrop-filter:blur(21px) saturate(120%);-webkit-backdrop-filter:blur(21px) saturate(120%)}
-
 /* 背景图（高级动效开启时，页面底图换为 111.png，fixed 铺满） */
 html.fx-advanced body{
   background-image:url("chinasmp/111.png");
@@ -385,6 +393,14 @@ html.fx-advanced #riskModal{background:rgba(13,13,13,.96)}
 .donate-card .donate-img{display:block;max-width:280px;width:100%;margin:0 auto;background:var(--panel2);border-radius:var(--radius-sm);aspect-ratio:1/1;object-fit:contain}
 .donate-card .donate-text{margin:18px 0 0;color:var(--muted);line-height:1.85;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
 
+/* ===== 服务器存钱罐：读取 chinasmp/rmb.txt 纯数字，金色展示 ===== */
+.piggy-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-top:14px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.piggy-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.piggy-head span{font-weight:800;color:#fff;font-size:16px}
+.piggy-head small{color:var(--muted);font-size:12px;letter-spacing:1px}
+.piggy-amount{font-size:clamp(30px,6vw,40px);font-weight:900;color:var(--gold-soft);letter-spacing:1px;line-height:1.2}
+.piggy-amount .unit{font-size:16px;font-weight:700;color:var(--gold-soft);margin-left:4px;opacity:.85}
+
 /* ============ PVP 排行榜（沿用现有深色风格，只读榜单） ============ */
 .pvp-controls{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:18px;display:grid;gap:14px}
 .pvp-control-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
@@ -458,6 +474,215 @@ html.fx-advanced #riskModal{background:rgba(13,13,13,.96)}
 @media(max-width:650px){.pvp-control-top{flex-direction:column;align-items:stretch}.pvp-search{max-width:none}.pvp-tier-grid{grid-template-columns:1fr}}
 .pvp-facts{grid-template-columns:repeat(4,1fr)}
 @media(max-width:650px){.pvp-facts{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== 手机端补强适配（仅作用于 ≤650px；PC 端样式与布局不受影响） ===== */
+@media(max-width:650px){
+  /* 基础防横向溢出 */
+  html,body{overflow-x:hidden}
+  main{width:calc(100% - 24px);margin-top:16px}
+  .top-wrap{padding:12px 12px 0}
+  .brand{padding:16px 14px}
+  .brand h1{font-size:22px}
+  .hero{padding:18px 16px}
+  .hero h2{font-size:23px}
+  .section-title{margin:22px 0 10px;font-size:16px}
+
+  /* 统计卡间距收紧 */
+  .facts{gap:12px}
+  .fact{padding:14px}
+  .fact strong{font-size:17px}
+
+  /* 在线人数：三个统计改 3 列小卡 */
+  .player-panel{padding:16px 14px}
+  .player-stats{flex-direction:row;flex-wrap:wrap;gap:10px}
+  .player-stat{flex:1 1 calc(33% - 10px);min-width:0;padding:12px 8px}
+  .player-stat strong{font-size:18px}
+  .chart-wrap{height:200px}
+
+  /* 延迟测速行：允许换行，数值不被挤压 */
+  .lat-row{flex-wrap:wrap;gap:6px 12px;padding:12px 14px}
+  .lat-row .lat-name{flex:1 1 60%;min-width:0}
+  .lat-row .lat-tag{margin-left:0}
+
+  /* 图片网格 */
+  .images{gap:12px}
+  .image-card img{aspect-ratio:16/9}
+
+  /* 资料 / 投稿卡片 */
+  .moment-card{padding:16px 16px}
+  .field input,.field textarea{padding:12px}
+  .submit-btn{width:100%;min-width:0;min-height:46px}
+
+  /* 底部导航：按钮不挤压，空间不足时横向滑动，避免 7 个标签文字重叠 */
+  .bottom-nav{gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+  .bottom-nav::-webkit-scrollbar{display:none}
+  .bottom-nav button{flex:none;min-width:max-content;max-width:none;padding:10px 12px;font-size:12px;line-height:1.2}
+
+  /* 弹窗：底部抽屉，操作按钮全宽 */
+  .modal{border-radius:18px 18px 0 0}
+  .dialog-actions{flex-direction:column;gap:10px}
+  .dialog-actions button{width:100%;padding:12px}
+
+  /* PVP：筛选标签横向滚动，不换行 */
+  .pvp-controls{padding:14px 14px;gap:12px;min-width:0}
+  .pvp-control-top{min-width:0}
+  .pvp-search{min-width:0;max-width:100%}
+  .pvp-view-switch{max-width:100%}
+  .pvp-tabs,.pvp-pills{flex-wrap:nowrap;overflow-x:auto;min-width:0;max-width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .pvp-tabs::-webkit-scrollbar,.pvp-pills::-webkit-scrollbar{display:none}
+  .pvp-tab,.pvp-pill{flex:none}
+  .pvp-filter-row{flex-wrap:nowrap;align-items:center;min-width:0}
+
+  /* PVP 排行榜：表格转卡片列表 */
+  .pvp-table-wrap{overflow:visible}
+  .pvp-table{min-width:0;display:block}
+  .pvp-table thead{display:none}
+  .pvp-table tbody{display:block}
+  .pvp-table tbody tr{display:block;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+  .pvp-table tbody tr:last-child{margin-bottom:0}
+  .pvp-table td{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:9px 0;white-space:normal}
+  .pvp-table tbody tr:last-child td{border-bottom:0}
+  .pvp-table td::before{font-size:11px;color:var(--muted);letter-spacing:.5px;flex:none}
+  .pvp-table td:nth-child(1)::before{content:"排名"}
+  .pvp-table td:nth-child(2)::before{content:""}
+  .pvp-table td:nth-child(3)::before{content:"段位"}
+  .pvp-table td:nth-child(4)::before{content:"胜 / 负"}
+  .pvp-table td:nth-child(5)::before{content:"综合胜率"}
+  .pvp-table td:nth-child(6)::before{content:"连胜"}
+  .pvp-table td:nth-child(7)::before{content:"擅长模式"}
+  /* 玩家列作为卡片头部 */
+  .pvp-table td:nth-child(2){align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .pvp-player{flex:1;min-width:0}
+  .pvp-name{word-break:break-all}
+  .pvp-wr-bar{flex:1}
+  .pvp-wr-track{flex:1}
+
+  /* 段位天梯：单列堆叠 */
+  .pvp-tier-grid{gap:12px}
+
+  /* 性能 / 日志板块手机适配 */
+  .perf-panel,.log-panel{padding:16px 14px}
+  .perf-actions{flex-direction:column}
+  .perf-actions .submit-btn{width:100%}
+  .perf-grade{flex-direction:column;align-items:flex-start;gap:10px}
+  .reco-card{flex-wrap:wrap;align-items:center;gap:10px}
+  .reco-card .reco-link{margin-left:auto}
+  .ai-chat{max-height:240px}
+  .ai-msg{max-width:90%}
+  .ai-input-row{padding:10px 12px}
+  .tool-block+.tool-block{margin-top:14px}
+  .perf-actions .open-btn{width:100%;text-align:center}
+  .log-actions{flex-direction:column}
+  .log-actions .open-btn{width:100%;text-align:center}
+  .mod-item{flex-wrap:wrap;align-items:center;gap:10px}
+  .mod-item .mod-link{margin-left:auto}
+  .faq-quick{padding:12px 14px 0}
+}
+
+/* ===== 性能检测 / 日志检测 板块 ===== */
+.perf-panel,.log-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:18px}
+.perf-head{display:flex;flex-direction:column;gap:4px;margin-bottom:16px}
+.perf-head h3{margin:0;font-size:17px;color:#fff}
+.perf-head small{color:var(--muted);font-size:12px}
+.perf-mode-switch{display:inline-flex;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:3px;margin-bottom:16px}
+.perf-type-switch{display:flex;gap:10px;margin:6px 0 12px;flex-wrap:wrap}
+.perf-type{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius-sm);font-size:13px;color:var(--text);cursor:pointer}
+.perf-type input{accent-color:var(--gold)}
+.perf-fields{display:grid;gap:12px}
+.perf-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.perf-device{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px;color:var(--muted);font-size:13px;line-height:1.8}
+.perf-device strong{color:var(--text)}
+.perf-result{margin-top:16px;display:grid;gap:12px}
+.perf-grade{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px}
+.perf-grade .badge{flex:none;padding:5px 12px;border-radius:var(--radius-sm);font-weight:800;font-size:13px}
+.grade-smooth{background:rgba(52,211,153,.16);color:#34d399;border:1px solid rgba(52,211,153,.45)}
+.grade-good{background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(56,189,248,.4)}
+.grade-ok{background:rgba(234,179,8,.14);color:#f5c518;border:1px solid rgba(234,179,8,.4)}
+.grade-poor{background:rgba(255,176,32,.16);color:#ffb020;border:1px solid rgba(255,176,32,.45)}
+.grade-bad{background:rgba(248,113,113,.16);color:#f87171;border:1px solid rgba(248,113,113,.45)}
+.perf-grade .g-text{flex:1;min-width:0}
+.perf-grade .g-text .g-title{font-weight:700;color:#fff}
+.perf-grade .g-text .g-desc{font-size:12px;color:var(--muted);margin-top:2px}
+.perf-reco{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px}
+.perf-reco .reco-title{font-size:12px;color:var(--muted);letter-spacing:1px;font-weight:700;margin-bottom:10px}
+.reco-list{display:grid;gap:10px}
+.reco-card{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm);text-decoration:none;transition:border-color .15s}
+.reco-card:hover{border-color:var(--gold)}
+.reco-card .reco-name{font-weight:700;color:#fff;font-size:14px}
+.reco-card .reco-desc{font-size:12px;color:var(--muted);margin-top:2px}
+.reco-card .reco-thumb{width:56px;height:56px;flex:none;border-radius:var(--radius-sm);object-fit:cover;background:var(--panel2);border:1px solid var(--line)}
+.reco-card .reco-info{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.reco-card .reco-link{margin-left:auto;flex:none;color:var(--gold-soft);font-size:12px;font-weight:700;white-space:nowrap}
+.log-dropzone{border:1.5px dashed var(--line);border-radius:var(--radius);padding:28px 18px;text-align:center;display:grid;gap:6px;justify-items:center;cursor:pointer;transition:border-color .15s,background .15s}
+.log-dropzone:hover,.log-dropzone.dragover{border-color:var(--gold);background:var(--panel2)}
+.dz-icon{font-size:28px}
+.dz-title{font-weight:700;color:var(--text);font-size:14px}
+.dz-hint{font-size:12px;color:var(--muted)}
+.log-result{margin-top:16px;display:grid;gap:12px}
+.log-card{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px;display:grid;gap:8px}
+.log-card .lc-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--radius-sm);font-size:12px;font-weight:800;width:fit-content}
+.log-card .lc-row{display:grid;gap:3px}
+.log-card .lc-label{font-size:11px;color:var(--muted);letter-spacing:.5px}
+.log-card .lc-value{font-size:13px;color:var(--text);word-break:break-all}
+.log-card .lc-fix{font-size:13px;color:#cfcfcf;line-height:1.7;white-space:pre-wrap}
+.log-card pre{margin:0;font:12px/1.6 ui-monospace,monospace;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px;overflow:auto;white-space:pre-wrap}
+.log-card .lc-deps{display:grid;gap:6px}
+.log-card .dep-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;font-size:13px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px 10px}
+.log-card .dep-line .dep-owner{font-weight:700;color:var(--gold-soft)}
+.log-card .dep-line .dep-arrow{color:var(--muted)}
+.log-card .dep-line .dep-miss{font-weight:700;color:var(--red)}
+.log-card .dep-line .dep-range{font-size:12px;color:var(--muted)}
+.log-card .dep-line .dep-link{margin-left:auto;flex:none;color:var(--gold-soft);font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.log-card .dep-line .dep-link:hover{text-decoration:underline}
+.log-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+/* 游玩辅助工具：Java 推荐 + 内存计算器 */
+.tool-block{padding:16px 0;border-top:1px solid var(--line)}
+.tool-block:first-child{padding-top:0;border-top:0}
+.tool-block+.tool-block{margin-top:16px}
+.tool-check{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text);cursor:pointer}
+.tool-check input{accent-color:var(--gold)}
+.tool-result{margin-top:14px;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px;display:grid;gap:8px}
+.tool-result .tr-title{font-weight:700;color:#fff;font-size:14px}
+.tool-result .tr-desc{font-size:13px;color:#cfcfcf;line-height:1.7}
+.tool-result .tr-cmd{font-family:ui-monospace,monospace;font-size:13px;color:var(--gold-soft);background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px 10px;word-break:break-all}
+.tool-result .tr-link{font-size:13px;color:var(--gold-soft);text-decoration:none}
+.tool-result .tr-link:hover{text-decoration:underline}
+
+/* 推荐模组清单 */
+.mod-list{display:grid;gap:10px;margin-bottom:4px}
+.mod-item{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm)}
+.mod-item .mod-thumb{width:52px;height:52px;flex:none;border-radius:var(--radius-sm);object-fit:cover;background:var(--panel2);border:1px solid var(--line)}
+.mod-item .mod-info{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;min-width:0;gap:3px}
+.mod-item .mod-name{font-weight:700;color:#fff;font-size:14px}
+.mod-item .mod-ver{font-size:12px;color:var(--muted)}
+.mod-item .mod-link{margin-left:auto;flex:none;color:var(--gold-soft);font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.mod-item .mod-link:hover{text-decoration:underline}
+
+/* 常见问题 FAQ */
+.faq-quick{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 0}
+.faq-chip{flex:none;padding:7px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--text);font-size:12px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.faq-chip:hover{border-color:var(--gold);background:var(--hover)}
+.faq-q{font-weight:700;color:var(--gold-soft);margin-bottom:5px}
+.faq-ans{line-height:1.65}
+.faq-txt{display:flex;align-items:center;gap:8px;margin-top:10px}
+.faq-txt-label{font-size:12px;color:var(--muted)}
+.faq-txt-btn{flex:none;padding:6px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--gold-soft);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.faq-txt-btn:hover{border-color:var(--gold)}
+.faq-txt-btn:disabled{opacity:.6;cursor:default}
+.faq-txt-body{margin-top:10px;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm);font-size:12.5px;color:#cfcfcf;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.ai-box{margin-top:18px;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden}
+.ai-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.ai-head span{font-weight:700;color:#fff;font-size:14px}
+.ai-head small{font-size:11px;color:var(--muted)}
+.ai-chat{display:grid;gap:10px;padding:16px;max-height:300px;overflow:auto}
+.ai-msg{max-width:82%;padding:10px 13px;border-radius:var(--radius-sm);font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.ai-msg.user{justify-self:end;background:var(--gold);color:#111;font-weight:600}
+.ai-msg.bot{justify-self:start;background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.ai-input-row{display:flex;gap:10px;padding:12px 16px;border-top:1px solid var(--line)}
+.ai-input-row input{flex:1;min-width:0;padding:11px 12px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--text);outline:none}
+.ai-input-row input:focus{border-color:var(--gold)}
+.ai-input-row button{flex:none;padding:11px 18px;border:0;border-radius:var(--radius-sm);background:var(--gold);color:#111;font-weight:700}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
@@ -465,8 +690,8 @@ html.fx-advanced #riskModal{background:rgba(13,13,13,.96)}
 <!-- ===== 404 停运遮罩层：纯文字，进入网页即显示；下方“服务条款”点击弹出 chinasmp/4545.txt 内容 ===== -->
 <div id="z404Overlay">
   <div class="z404-inner">
-    <h1 class="z404-title">服务器已停运且服务器不再对外开放</h1>
-    <a class="z404-terms" id="zTermsLink" href="javascript:void(0)" role="button">服务条款</a>
+    <h1 class="z404-title">该网站将不再只对Z服务器而开放</h1>
+    <a class="z404-terms" id="zTermsLink" href="javascript:void(0)" role="button">双击背景进入-----服务条款</a>
   </div>
 </div>
 <!-- 服务条款弹窗：读取并展示 chinasmp/4545.txt -->
@@ -476,6 +701,15 @@ html.fx-advanced #riskModal{background:rgba(13,13,13,.96)}
     <div class="modal-head"><h3>服务条款</h3><span style="font-size:11px;color:var(--muted)">TERMS</span></div>
     <div class="modal-body" id="termsContent"></div>
     <div class="dialog-actions"><button id="closeTerms">关闭</button></div>
+  </div>
+</div>
+<!-- 首页公告弹窗：读取 chinasmp/notice.txt，文件不存在或为空则不弹出 -->
+<div class="modal-backdrop" id="noticeModal" style="z-index:2147483602">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-handle"></div>
+    <div class="modal-head"><h3>公告</h3><span style="font-size:11px;color:var(--muted)">NOTICE</span></div>
+    <div class="modal-body" id="noticeContent"></div>
+    <div class="dialog-actions"><button id="closeNotice">知道了</button></div>
   </div>
 </div>
 <style>
@@ -578,6 +812,51 @@ html.z-skip-intro #zIntro{display:none !important}
   #zEnterBtn{top:80%;padding:10px 30px;font-size:14px;letter-spacing:2px;border-radius:3px}
   #zCopyright{top:90%;font-size:11px;letter-spacing:.5px;max-width:88%;white-space:normal;text-align:center;line-height:1.5}
 }
+
+/* ===== 顶部悬挂小喇叭公告条（读取 importantmessages.txt，不随页面滚动） ===== */
+.horn-bar{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:10px;
+  background:rgba(19,24,35,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);padding:9px 14px 9px 56px}
+.horn-icon{flex:none;font-size:15px}
+.horn-track{flex:1;overflow:hidden;min-width:0}
+.horn-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);font-size:13px;animation:hornFade .4s ease}
+body.horn-on{padding-top:42px}
+@keyframes hornFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ===== 首页公告轮播（读取 announce.txt，一行一条） ===== */
+.announce-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;gap:12px;align-items:center}
+.announce-icon{flex:none;font-size:16px}
+.announce-track{flex:1;overflow:hidden;min-width:0}
+.announce-text{color:var(--text);font-size:14px;line-height:1.6}
+.announce-dots{display:flex;gap:6px;flex:none}
+.announce-dot{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.announce-dot.active{background:var(--gold)}
+
+/* ===== 图片横幅轮播（读取 banner.txt，最多 5 张） ===== */
+.banner-wrap{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.banner-track{display:flex;overflow:hidden}
+.banner-slide{flex:0 0 100%;min-width:100%;position:relative}
+.banner-slide img{display:block;width:100%;aspect-ratio:16/9;min-height:220px;object-fit:cover;background:var(--panel2);pointer-events:none}
+.banner-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;gap:6px;justify-content:center}
+.banner-dot{width:7px;height:7px;border-radius:50%;background:#ffffff66;cursor:pointer}
+.banner-dot.active{background:var(--gold)}
+.banner-overlay{position:fixed;inset:0;z-index:2147483603;background:rgba(0,0,0,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;padding:20px}
+.banner-overlay img{max-width:92%;max-height:86vh;object-fit:contain;border-radius:var(--radius);box-shadow:0 20px 60px #000}
+
+/* ===== 封禁榜（读取 bans.txt） ===== */
+.ban-scroll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ban-card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:var(--radius);padding:16px}
+.ban-name{font-weight:800;color:#fff;font-size:15px;margin-bottom:8px;word-break:break-all}
+.ban-row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);padding:4px 0}
+.ban-row strong{color:var(--text);font-weight:600;text-align:right;word-break:break-all}
+.ban-status{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:700;background:#f8717122;color:var(--red)}
+
+@media(max-width:650px){
+  .horn-bar{padding:8px 12px 8px 50px}
+  .ban-scroll{display:flex;overflow-x:auto;gap:12px;padding-bottom:6px}
+  .ban-card{min-width:250px;flex:none}
+  .banner-slide img{aspect-ratio:16/10}
+}
 </style>
 <!-- ===== 开场动画层：仅电脑系统（Windows/Linux/macOS）播放；安卓/iOS 直接跳过整个开场层，进入即显示首页 ===== -->
 <script>
@@ -601,8 +880,13 @@ html.z-skip-intro #zIntro{display:none !important}
   <div id="zCopyright">© 2026 Z服务器 · 保留所有权利</div>
 </div>
 
+<!-- 顶部悬挂小喇叭公告条：读取 chinasmp/importantmessages.txt，缺失/为空则隐藏 -->
+<div class="horn-bar" id="hornBar" hidden>
+  <span class="horn-icon">🔊</span>
+  <div class="horn-track"><div class="horn-text" id="hornText"></div></div>
+</div>
+
 <header class="top-wrap"><div class="brand"><h1>Z服务器权威官网</h1><p>Z SERVER · OFFICIAL WEBSITE</p></div></header>
-<div id="fxDock" role="button" tabindex="0" aria-label="打开网站设置" title="设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
 <main>
 <section id="homePage" class="page active">
   <div class="hero">
@@ -616,6 +900,12 @@ html.z-skip-intro #zIntro{display:none !important}
     </div>
   </div>
   <div class="section-title">在线人数</div>
+  <!-- 首页公告轮播：读取 chinasmp/announce.txt，一行一条，自动轮播；缺失隐藏 -->
+  <div class="announce-panel" id="announcePanel" hidden>
+    <span class="announce-icon">📢</span>
+    <div class="announce-track"><div class="announce-text" id="announceText"></div></div>
+    <div class="announce-dots" id="announceDots"></div>
+  </div>
   <div class="player-panel">
     <div class="panel-head">
       <div class="panel-title">
@@ -641,12 +931,132 @@ html.z-skip-intro #zIntro{display:none !important}
     <div class="lat-list" id="latencyList"></div>
     <div style="margin-top:14px"><button type="button" id="latencyReset" class="open-btn latency-reset">重新测速</button></div>
   </div>
-  <div class="section-title">服务器图片</div>
-  <div class="images">
-    <figure class="image-card"><img src="chinasmp/1.png" alt="服务器图片 1" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 1.png'"><figcaption></figcaption>us</figure>
-    <figure class="image-card"><img src="chinasmp/2.png" alt="服务器图片 2" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 2.png'"><figcaption></figcaption>us</figure>
-    <figure class="image-card"><img src="chinasmp/3.png" alt="服务器图片 3" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 3.png'"><figcaption></figcaption>us</figure>
+
+  <!-- ===== 性能检测工具：自动检测 / 手动填入，评级并在低配时推荐整合包 ===== -->
+  <div class="section-title">性能检测</div>
+  <div class="perf-panel" id="perfPanel">
+    <div class="perf-head">
+      <h3>设备性能检测</h3>
+      <small>检测当前配置运行 Minecraft 服务器是否达到流畅效果</small>
+    </div>
+
+    <div class="perf-mode-switch">
+      <button type="button" id="perfAutoBtn" class="pvp-view-btn active">自动检测</button>
+      <button type="button" id="perfManualBtn" class="pvp-view-btn">手动填入</button>
+    </div>
+
+    <div id="perfAutoView">
+      <div class="perf-device" id="perfAutoInfo">正在读取当前设备配置…</div>
+      <div class="perf-actions">
+        <button type="button" id="perfAutoRun" class="open-btn">重新自动检测</button>
+      </div>
+    </div>
+
+    <div id="perfManualView" style="display:none">
+      <div class="perf-type-switch">
+        <label class="perf-type"><input type="radio" name="perfType" value="pc" checked> 电脑</label>
+        <label class="perf-type"><input type="radio" name="perfType" value="phone"> 手机</label>
+      </div>
+      <div class="perf-fields" id="perfPcFields">
+        <div class="field"><label for="perfCpu">CPU 型号</label><input id="perfCpu" placeholder="例如 Intel i5-10400 / AMD R5 5600"></div>
+        <div class="field"><label for="perfRam">内存（GB）</label><input id="perfRam" type="number" min="1" placeholder="例如 16"></div>
+        <div class="field"><label for="perfGpu">GPU 型号</label><input id="perfGpu" placeholder="例如 GTX 1650 / RX 6600 / 核显"></div>
+      </div>
+      <div class="perf-fields" id="perfPhoneFields" style="display:none">
+        <div class="field"><label for="perfCpuM">处理器型号</label><input id="perfCpuM" placeholder="例如 骁龙 870 / 天玑 9000 / 麒麟 9000"></div>
+        <div class="field"><label for="perfRamM">内存（GB）</label><input id="perfRamM" type="number" min="1" placeholder="例如 12"></div>
+      </div>
+      <div class="perf-actions">
+        <button type="button" id="perfSubmit" class="submit-btn">检测并评级</button>
+      </div>
+    </div>
+
+    <div class="perf-result" id="perfResult" style="display:none"></div>
   </div>
+
+  <!-- ===== 游玩辅助工具：Java 版本推荐 + 内存分配计算器 ===== -->
+  <div class="section-title">游玩辅助工具</div>
+  <div class="perf-panel" id="toolsPanel">
+    <div class="tool-block">
+      <div class="perf-head">
+        <h3>Java 版本推荐</h3>
+        <small>按游戏版本判断需要安装 / 使用的 Java 版本</small>
+      </div>
+      <div class="perf-fields">
+        <div class="field"><label for="mcVersion">游戏版本</label><input id="mcVersion" placeholder="例如 1.20.1 / 1.21.1 / 26.1" autocomplete="off"></div>
+      </div>
+      <div class="perf-actions">
+        <button type="button" id="javaCheck" class="submit-btn">查询 Java 版本</button>
+      </div>
+      <div class="tool-result" id="javaResult" style="display:none"></div>
+    </div>
+
+    <div class="tool-block">
+      <div class="perf-head">
+        <h3>内存分配计算器</h3>
+        <small>根据电脑总内存与是否核显，给出推荐分配的内存与启动参数</small>
+      </div>
+      <div class="perf-fields">
+        <div class="field"><label for="totalRam">电脑总内存（GB）</label><input id="totalRam" type="number" min="1" placeholder="例如 16"></div>
+        <label class="tool-check"><input type="checkbox" id="isIgpu"> 是核显（无独立显卡）</label>
+      </div>
+      <div class="perf-actions">
+        <button type="button" id="ramCalc" class="submit-btn">计算推荐内存</button>
+      </div>
+      <div class="tool-result" id="ramResult" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- ===== Minecraft 运行时报错日志检测：拖拽上传 + 固定模板分析 + 本地规则 AI 分析 ===== -->
+  <div class="section-title">运行日志检测</div>
+  <div class="log-panel" id="logPanel">
+    <div class="perf-head">
+      <h3>Minecraft 报错日志分析</h3>
+      <small>拖入 .log / .txt 日志文件，自动识别报错类型与解决办法</small>
+    </div>
+    <div class="log-dropzone" id="logDropzone">
+      <input type="file" id="logFile" accept=".log,.txt" hidden>
+      <div class="dz-icon">📄</div>
+      <div class="dz-title">拖拽日志文件到此处，或点击选择</div>
+      <div class="dz-hint">支持 latest.log、崩溃报告等纯文本日志</div>
+    </div>
+    <div class="log-result" id="logResult" style="display:none"></div>
+    <div class="log-actions" id="logActions" style="display:none">
+      <button type="button" id="logCopyBtn" class="open-btn">复制分析报告</button>
+      <button type="button" id="logDownloadBtn" class="open-btn">下载报告 .txt</button>
+    </div>
+
+    <div class="ai-box">
+      <div class="ai-head"><span>AI 分析助手</span><small>本地规则解答，未接入在线模型</small></div>
+      <div class="ai-chat" id="aiChat"></div>
+      <div class="ai-input-row">
+        <input id="aiInput" type="text" placeholder="输入你的问题，例如：闪退、掉帧、模组崩溃…" autocomplete="off">
+        <button id="aiSend" type="button">发送</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 推荐模组清单：一键复制 / 下载 modlist.txt ===== -->
+  <div class="section-title">推荐模组清单</div>
+  <div class="perf-panel" id="modListPanel">
+    <div class="perf-head">
+      <h3>服务器推荐模组包</h3>
+      <small>进服前对照安装对应版本模组；清单文本可一键复制或下载保存</small>
+    </div>
+    <div class="mod-list" id="modList"></div>
+    <div class="perf-actions">
+      <button type="button" id="modCopyBtn" class="open-btn">复制清单文本</button>
+      <button type="button" id="modDownloadBtn" class="open-btn">下载 modlist.txt</button>
+    </div>
+  </div>
+
+  <!-- 服务器图片 / 横幅轮播：读取 chinasmp/banner.txt（一行一张图，最多 5 张）；缺失时回退 1/2/3.png，左右滑动、每 2 秒自动滚动，长按 5 秒展开竖屏 -->
+  <div class="section-title">服务器图片 · 横幅</div>
+  <div class="banner-wrap" id="bannerWrap" hidden>
+    <div class="banner-track" id="bannerTrack"></div>
+    <div class="banner-dots" id="bannerDots"></div>
+  </div>
+  <div class="banner-overlay" id="bannerOverlay" hidden><img id="bannerZoomImg" alt="横幅大图"></div>
 </section>
 <section id="dataPage" class="page">
   <div class="hero">
@@ -678,8 +1088,13 @@ html.z-skip-intro #zIntro{display:none !important}
     <h2>捐献与支持</h2>
     <p>本服务器的运营全靠玩家自发资助，你可以在此了解捐助方式。</p>
   </div>
+  <!-- 服务器存钱罐：自动读取 chinasmp/rmb.txt（纯数字），金色字体展示 -->
+  <div class="piggy-card" id="piggyCard">
+    <div class="piggy-head"><span>服务器小猪存钱罐</span><small>累计捐助（元）</small></div>
+    <div class="piggy-amount"><span id="piggyAmount">0</span><span class="unit">元</span></div>
+  </div>
   <div class="donate-card">
-    <img class="donate-img" src="chinasmp/donate.webp" alt="捐助二维码" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 donate.png'">
+    <img class="donate-img" src="chinasmp/donate.png" alt="捐助二维码" onerror="this.style.objectFit='contain';this.alt='请在仓库 chinasmp 文件夹放置 donate.png'">
     <p class="donate-text">服务器长期免费开放、稳定运营以及后续插件的持续开发，都离不开大家的资助。
 
 如果您喜欢这里的游戏环境，欢迎扫描上方二维码进行赞助。所得款项将全部用于服务器续费、带宽扩容与日常维护。每一份支持，都是 Z 服务器能够一直走下去的动力，感谢您的信任与陪伴。</p>
@@ -689,7 +1104,7 @@ html.z-skip-intro #zIntro{display:none !important}
   <div class="hero">
     <div class="eyebrow">PVP · LEADERBOARD</div>
     <h2>PVP 排行榜</h2>
-    <p>1v1 对战战绩与段位天梯，数据自动读取自 chinasmp/8989.json</p>
+    <p>1v1 对战战绩与段位天梯，数据自动读取自库.前往http://play.simpfun.cn:27895获取同步</p>
     <div class="facts pvp-facts">
       <div class="fact"><small>总上榜玩家</small><strong id="pvpTotal">0</strong></div>
       <div class="fact"><small>总对局场次</small><strong id="pvpMatches">0</strong></div>
@@ -740,13 +1155,57 @@ html.z-skip-intro #zIntro{display:none !important}
 
   <div class="pvp-tier-grid" id="pvpTierView" style="display:none"></div>
 </section>
+
+<!-- ===== 常见问题 FAQ：独立第 6 个 tab，聊天框形式，输入问题自动匹配解答 ===== -->
+<section id="faqPage" class="page">
+  <div class="perf-panel faq-chat-panel">
+    <div class="ai-head">
+      <span>常见问题 · 帮助助手</span>
+      <small>输入你的问题，自动匹配对应解答</small>
+    </div>
+    <div class="faq-quick" id="faqQuick"></div>
+    <div class="ai-chat" id="faqChat"></div>
+    <div class="ai-input-row">
+      <input id="faqInput" type="text" placeholder="输入问题，例如：闪退、连不上、模组缺失、卡顿、光影…" autocomplete="off">
+      <button id="faqSend" type="button">发送</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 封禁榜：独立第 7 个 tab，读取 chinasmp/bans.txt；手机端左右滑动列表 ===== -->
+<section id="banPage" class="page">
+  <div class="hero">
+    <div class="eyebrow">BAN · LIST</div>
+    <h2>封禁榜</h2>
+    <p>因违规被封禁的玩家名单，数据读取自库</p>
+  </div>
+  <div class="section-title">被封禁玩家</div>
+  <div class="ban-scroll" id="banList"></div>
+  <div class="empty" id="banEmpty" style="display:none;margin-top:14px">暂无封禁记录，或 bans.txt 尚未放置。</div>
+</section>
+<section id="staffPage" class="page">
+  <div class="hero">
+    <div class="eyebrow">STAFF · TEAM</div>
+    <h2>管理员团队</h2>
+    <p>负责服务器日常维护、规则执行与玩家协助的管理人员。</p>
+  </div>
+  <div class="staff-grid" id="staffList"></div>
+</section>
 </main>
-<footer><span class="footer-secret" id="copyrightSecret">© 2026 Z SERVER · 保留所有权利</span><span>　|　</span><span class="footer-secret" id="groupSecret">QQ交流群：1135250594</span></footer>
-<nav class="bottom-nav"><button id="homeTab" class="active">首页</button><button id="dataTab">服务器资料</button><button id="submitTab">投稿箱</button><button id="donateTab">捐献与支持</button><button id="pvpTab">PVP排行</button></nav>
+<footer><span>© 2026 Z SERVER · 保留所有权利</span><span>　|　</span><span>QQ交流群：1135250594</span></footer>
+<button class="nav-burger" id="navBurger" aria-label="菜单"><span></span><span></span><span></span></button>
+<div class="nav-drawer-mask" id="navMask"></div>
+<aside class="nav-drawer" id="navDrawer" aria-label="导航菜单">
+  <div class="drawer-head"><h3>菜单</h3><button id="navDrawerClose" aria-label="关闭">✕</button></div>
+  <div class="drawer-buttons" id="drawerButtons"></div>
+</aside>
+<nav class="bottom-nav" id="bottomNav">
+  <div class="nav-buttons" id="navButtons"></div>
+</nav>
 <div class="modal-backdrop" id="fileModal"><div class="modal" id="fileModalBox" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3 id="modalTitle">资料内容</h3><span style="font-size:11px;color:var(--muted)">TXT VIEWER</span></div><div class="modal-body" id="modalContent"></div><div class="dialog-actions"><button id="closeFile">关闭</button></div></div></div>
-<div class="modal-backdrop" id="settingsModal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3>网站设置</h3><span style="font-size:11px;color:var(--muted)">SETTINGS</span></div><div class="modal-body"><div class="settings-row"><strong>外观模式</strong><button id="themeToggle" class="open-btn">切换深 / 浅色</button></div><p style="color:var(--muted);font-size:12px">磨砂与背景图（高级动效）已默认关闭，页面为朴素实心底，设置中不再提供切换入口。外观设置仅保存在当前页面会话中。</p></div><div class="dialog-actions"><button id="closeSettings">完成</button></div></div></div>
 <div class="modal-backdrop" id="emailModal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3>投稿内容已复制</h3><span style="font-size:11px;color:var(--muted)">CHOOSE MAIL</span></div><div class="modal-body">请在打开的邮箱页面中新建邮件，然后将已复制的投稿内容粘贴到正文并发送。</div><div class="dialog-actions"><button id="qqMail">打开 QQ 邮箱</button><button id="163Mail">打开 163 邮箱</button><button id="cancelMail">稍后</button></div></div></div>
 <div class="modal-backdrop" id="pvpPlayerModal"><div class="modal" id="pvpPlayerBox" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3 id="pvpPlayerTitle">玩家详情</h3><span style="font-size:11px;color:var(--muted)">PVP</span></div><div class="modal-body" id="pvpPlayerContent"></div><div class="dialog-actions"><button id="closePvpPlayer">关闭</button></div></div></div>
+<div class="modal-backdrop" id="offlineModal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3>服务器暂时关闭</h3><span style="font-size:11px;color:var(--muted)">MAINTENANCE</span></div><div class="modal-body">服务器当前处于离线状态，属于<strong>正常维护 / 例行休整</strong>，并非永久关闭。<br>请稍后再尝试进入服务器，感谢你的理解与支持。</div><div class="dialog-actions"><button id="closeOffline">我知道了</button></div></div></div>
 <div id="riskModal" role="dialog" aria-modal="true"><svg class="risk-warn" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><p class="risk-text">你正在前往第三方网站，第三方网站不受本站控制，所以可能出现一些风险（钓鱼，病毒）请加以辨认是否是你要前往的网站</p><div class="risk-addr-label">前往地址</div><div class="risk-addr" id="riskTargetUrl">—</div><div class="risk-target-name" id="riskTargetName">第三方网页</div><div class="risk-btns"><button id="riskCancel">不前往</button><button id="riskConfirm">前往</button></div><div class="risk-copy">© 2026 Z服务器 · 保留所有权利</div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -760,6 +1219,7 @@ const fileModal = $("fileModal"), fileModalBox = $("fileModalBox");
 function toast(message){const t=$("toast");t.textContent=message;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2600)}
 function showModal(el){el.classList.add("show")}
 function hideModal(el){el.classList.remove("show")}
+function escapeHtml(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];})}
 async function fileExists(file){
   const url = DATA_BASE + encodeURIComponent(file);
   // GitHub Pages 等静态托管对"不存在的路径"会返回 200 + 网页本身(软404/兜底页)，
@@ -819,32 +1279,57 @@ async function openText(file,name){
   }catch(e){$("modalContent").textContent="无法读取该库中的文件"}
 }
 $("closeFile").onclick=()=>hideModal(fileModal);
-[fileModal,$("settingsModal"),$("emailModal"),$("riskModal")].forEach(el=>el.addEventListener("click",e=>{if(e.target===el)hideModal(el)}));
+$("closeOffline").onclick=()=>hideModal($("offlineModal"));
+[fileModal,$("emailModal"),$("riskModal"),$("offlineModal")].forEach(el=>el.addEventListener("click",e=>{if(e.target===el)hideModal(el)}));
 fileModal.querySelector(".modal-body").addEventListener("scroll",e=>fileModalBox.classList.toggle("scrolled",e.target.scrollTop>8));
+const PAGES=[
+  {id:"home",label:"首页"},
+  {id:"data",label:"服务器资料"},
+  {id:"submit",label:"投稿箱"},
+  {id:"donate",label:"捐献与支持"},
+  {id:"pvp",label:"PVP排行"},
+  {id:"faq",label:"常见问题"},
+  {id:"ban",label:"封禁榜"},
+  {id:"staff",label:"管理员团队"}
+];
+let currentPage="home";
 function switchPage(page){
-  const home=page==="home",data=page==="data",submit=page==="submit",donate=page==="donate",pvp=page==="pvp";
-  $("homePage").classList.toggle("active",home);
-  $("dataPage").classList.toggle("active",data);
-  $("submitPage").classList.toggle("active",submit);
-  $("donatePage").classList.toggle("active",donate);
-  $("pvpPage").classList.toggle("active",pvp);
-  $("homeTab").classList.toggle("active",home);
-  $("dataTab").classList.toggle("active",data);
-  $("submitTab").classList.toggle("active",submit);
-  $("donateTab").classList.toggle("active",donate);
-  $("pvpTab").classList.toggle("active",pvp);
+  if(!PAGES.some(p=>p.id===page)) page="home";
+  currentPage=page;
+  PAGES.forEach(p=>{ $(p.id+"Page").classList.toggle("active",p.id===page); });
+  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
   window.scrollTo({top:0,behavior:"smooth"});
 }
-$("homeTab").onclick=()=>switchPage("home");
-$("dataTab").onclick=()=>switchPage("data");
-$("submitTab").onclick=()=>switchPage("submit");
-$("donateTab").onclick=()=>switchPage("donate");
-$("pvpTab").onclick=()=>switchPage("pvp");
-let secretClicks=0,secretTimer;
-function secretClick(){secretClicks++;clearTimeout(secretTimer);secretTimer=setTimeout(()=>secretClicks=0,1800);if(secretClicks>=7){secretClicks=0;showModal($("settingsModal"))}}
-$("copyrightSecret").onclick=secretClick;$("groupSecret").onclick=secretClick;
-$("closeSettings").onclick=()=>hideModal($("settingsModal"));
-$("themeToggle").onclick=()=>{document.body.classList.toggle("light");toast(document.body.classList.contains("light")?"已切换浅色模式":"已切换深色模式")};
+function buildNav(){
+  PAGES.forEach(p=>{
+    var b1=document.createElement("button"); b1.dataset.page=p.id; b1.textContent=p.label;
+    b1.onclick=()=>{switchPage(p.id);closeDrawer();};
+    $("navButtons").appendChild(b1);
+    var b2=document.createElement("button"); b2.dataset.page=p.id; b2.textContent=p.label;
+    b2.onclick=()=>{switchPage(p.id);closeDrawer();};
+    $("drawerButtons").appendChild(b2);
+  });
+}
+function openDrawer(){ $("navDrawer").classList.add("open"); $("navMask").classList.add("show"); }
+function closeDrawer(){ $("navDrawer").classList.remove("open"); $("navMask").classList.remove("show"); }
+function navStep(dir){
+  var idx=PAGES.findIndex(p=>p.id===currentPage);
+  if(idx<0) idx=0;
+  var n=(idx+dir+PAGES.length)%PAGES.length;
+  switchPage(PAGES[n].id);
+}
+buildNav();
+document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===currentPage));
+$("navBurger").onclick=openDrawer;
+$("navMask").onclick=closeDrawer;
+$("navDrawerClose").onclick=closeDrawer;
+// 键盘左右方向键切换页面（输入框内不拦截）
+document.addEventListener("keydown",function(e){
+  var t=e.target;
+  if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable)) return;
+  if(e.key==="ArrowLeft"){ e.preventDefault(); navStep(-1); }
+  else if(e.key==="ArrowRight"){ e.preventDefault(); navStep(1); }
+});
 let pendingMailText="";
 $("submitBtn").addEventListener("click",async()=>{
   const name=$("author").value.trim(),qq=$("qq").value.trim(),reason=$("reason").value.trim();
@@ -880,6 +1365,7 @@ $("riskCancel").onclick=()=>hideModal($("riskModal"));
   var timeLabels = [];
   var onlineData = [];
   var chart = null;
+  var offlineNotified = false;
 
   function initChart(){
     var ctx = document.getElementById('playerChart').getContext('2d');
@@ -953,8 +1439,14 @@ $("riskCancel").onclick=()=>hideModal($("riskModal"));
         document.getElementById('liveOnline').textContent = online;
         document.getElementById('liveMax').textContent = max || '--';
         var statusEl = document.getElementById('liveStatus');
-        statusEl.textContent = json.online ? '\u8fd0\u884c\u4e2d' : '\u79bb\u7ebf';
+        statusEl.textContent = json.online ? '运行中' : '离线';
         statusEl.className = json.online ? 'online' : 'offline';
+
+        // 进入页面检测到服务器明确离线（非查询失败）：弹出正常维护提示，仅弹一次
+        if(json.online===false && !offlineNotified){
+          offlineNotified=true;
+          var om=$("offlineModal"); if(om) showModal(om);
+        }
 
         timeLabels.push(getTimeLabel());
         onlineData.push(online);
@@ -1087,6 +1579,739 @@ $("riskCancel").onclick=()=>hideModal($("riskModal"));
 })();
 
 loadFiles();
+
+/* ===== 首页公告：读取 chinasmp/notice.txt，存在且非空才弹窗，仅弹一次 ===== */
+(function noticeBoard(){
+  var modal=$("noticeModal"), content=$("noticeContent"), close=$("closeNotice");
+  if(!modal) return;
+  var shown=false;
+  function hide(){ modal.classList.remove("show"); }
+  function showNotice(text){
+    if(shown) return; shown=true;
+    var pre=document.createElement("pre"); pre.textContent=text;
+    content.replaceChildren(pre);
+    modal.classList.add("show");
+  }
+  function load(){
+    fetch(DATA_BASE+"notice.txt",{method:"GET",cache:"no-store"})
+      .then(function(res){ if(!res.ok) throw new Error("404"); return res.text(); })
+      .then(function(text){
+        var head=text.slice(0,500).toLowerCase();
+        if(head.includes("<!doctype html")||head.includes("<html")) throw new Error("兜底页");
+        if(!text || !text.trim()) return; // 空内容不弹
+        showNotice(text.trim());
+      })
+      .catch(function(){ /* 文件不存在 / 为空：不弹出 */ });
+  }
+  if(close) close.addEventListener("click",hide);
+  modal.addEventListener("click",function(e){ if(e.target===modal) hide(); });
+  if(document.readyState==="complete"){ load(); } else { window.addEventListener("load",load); }
+})();
+
+/* ===== 顶部悬挂小喇叭公告条：读取 importantmessages.txt，一行一条轮换，不随页面滚动 ===== */
+(function hornBar(){
+  var bar=$("hornBar"), text=$("hornText"); if(!bar) return;
+  var lines=[], idx=0, timer=null;
+  function render(){ text.textContent=lines[idx]; }
+  function tick(){ idx=(idx+1)%lines.length; render(); }
+  function start(){
+    render();
+    if(lines.length>1) timer=setInterval(tick,4000);
+  }
+  fetch(DATA_BASE+"importantmessages.txt",{method:"GET",cache:"no-store"})
+    .then(function(res){ if(!res.ok) throw new Error("404"); return res.text(); })
+    .then(function(txt){
+      var head=txt.slice(0,500).toLowerCase();
+      if(head.includes("<!doctype html")||head.includes("<html")) throw new Error("兜底页");
+      lines=txt.split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean);
+      if(!lines.length) return;
+      bar.hidden=false; document.body.classList.add("horn-on"); start();
+    })
+    .catch(function(){ /* 文件不存在 / 为空：不显示 */ });
+})();
+
+/* ===== 首页公告轮播：读取 announce.txt，一行一条，自动轮播 ===== */
+(function announceBoard(){
+  var panel=$("announcePanel"), text=$("announceText"), dots=$("announceDots"); if(!panel) return;
+  var lines=[], idx=0, timer=null;
+  function render(){
+    text.textContent=lines[idx];
+    Array.prototype.forEach.call(dots.children,function(d,i){ d.classList.toggle("active",i===idx); });
+  }
+  function tick(){ idx=(idx+1)%lines.length; render(); }
+  function start(){
+    lines.forEach(function(){ var d=document.createElement("span"); d.className="announce-dot"; dots.append(d); });
+    render();
+    if(lines.length>1) timer=setInterval(tick,4000);
+  }
+  fetch(DATA_BASE+"announce.txt",{method:"GET",cache:"no-store"})
+    .then(function(res){ if(!res.ok) throw new Error("404"); return res.text(); })
+    .then(function(txt){
+      var head=txt.slice(0,500).toLowerCase();
+      if(head.includes("<!doctype html")||head.includes("<html")) throw new Error("兜底页");
+      lines=txt.split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean);
+      if(!lines.length) return;
+      panel.hidden=false; start();
+    })
+    .catch(function(){ /* 文件不存在 / 为空：不显示 */ });
+})();
+
+/* ===== 图片横幅轮播：读取 banner.txt（一行一张，最多 5 张），左右滑动 / 每 2 秒自动滚动 / 长按 5 秒展开竖屏 ===== */
+(function bannerCarousel(){
+  var wrap=$("bannerWrap"), track=$("bannerTrack"), dots=$("bannerDots"), overlay=$("bannerOverlay"), zoom=$("bannerZoomImg");
+  if(!wrap) return;
+  var imgs=[], idx=0, timer=null, holdTimer=null;
+  function src(p){
+    if(/^https?:\/\//i.test(p)) return p;
+    p=p.replace(/^chinasmp\//i,""); // 兼容写 chinasmp/xxx 或只写文件名
+    return DATA_BASE+p;
+  }
+  function build(){
+    imgs.forEach(function(p,i){
+      var s=document.createElement("div"); s.className="banner-slide";
+      var img=document.createElement("img"); img.src=src(p); img.alt="服务器横幅";
+      img.onerror=function(){ s.style.display="none"; };
+      s.append(img); track.append(s);
+      var d=document.createElement("span"); d.className="banner-dot";
+      d.onclick=function(){ go(i); };
+      dots.append(d);
+    });
+  }
+  function go(i){
+    idx=(i+imgs.length)%imgs.length;
+    track.style.transform="translateX(-"+(idx*100)+"%)";
+    Array.prototype.forEach.call(dots.children,function(d,k){ d.classList.toggle("active",k===idx); });
+  }
+  function next(){ go(idx+1); }
+  function pause(){ if(timer){ clearInterval(timer); timer=null; } }
+  function resume(){ if(timer===null && imgs.length>1) timer=setInterval(next,2000); }
+  function start(){ go(0); if(imgs.length>1) timer=setInterval(next,2000); }
+  function openZoom(){ if(!imgs[idx]) return; zoom.src=src(imgs[idx]); overlay.hidden=false; }
+  function closeZoom(){ overlay.hidden=true; zoom.src=""; }
+  wrap.addEventListener("pointerdown",function(){ holdTimer=setTimeout(openZoom,5000); pause(); });
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+    wrap.addEventListener(ev,function(){ clearTimeout(holdTimer); holdTimer=null; resume(); });
+  });
+  overlay.addEventListener("click",closeZoom);
+  var DEFAULTS=["1.png","2.png","3.png"]; // banner.txt 为空 / 缺失时的默认服务器图片
+  function activate(list){
+    imgs=(list&&list.length)?list:DEFAULTS.slice();
+    wrap.hidden=false; build(); start();
+  }
+  fetch(DATA_BASE+"banner.txt",{method:"GET",cache:"no-store"})
+    .then(function(res){ if(!res.ok) throw new Error("404"); return res.text(); })
+    .then(function(txt){
+      var head=txt.slice(0,500).toLowerCase();
+      if(head.includes("<!doctype html")||head.includes("<html")) throw new Error("兜底页");
+      activate(txt.split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean).slice(0,5));
+    })
+    .catch(function(){ activate([]); }); // 文件不存在：回退到默认 1/2/3.png
+})();
+
+/* ===== 封禁榜：读取 bans.txt，每行 玩家ID | 封禁时间 | 违规原因 | 状态；手机端左右滑动 ===== */
+(function banList(){
+  var list=$("banList"), empty=$("banEmpty"); if(!list) return;
+  fetch(DATA_BASE+"bans.txt",{method:"GET",cache:"no-store"})
+    .then(function(res){ if(!res.ok) throw new Error("404"); return res.text(); })
+    .then(function(txt){
+      var head=txt.slice(0,500).toLowerCase();
+      if(head.includes("<!doctype html")||head.includes("<html")) throw new Error("兜底页");
+      var rows=txt.split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean);
+      var items=rows.map(function(line){
+        var c=line.split("|").map(function(x){return x.trim();});
+        return { name:c[0]||"—", time:c[1]||"—", reason:c[2]||"—", status:c[3]||"永久封禁" };
+      }).filter(function(it){ return it.name && it.name!=="—"; });
+      if(!items.length){ empty.style.display="block"; return; }
+      empty.style.display="none";
+      items.forEach(function(it){
+        var card=document.createElement("div"); card.className="ban-card";
+        card.innerHTML=
+          '<div class="ban-name">'+escapeHtml(it.name)+'</div>'+
+          '<div class="ban-row"><span>封禁时间</span><strong>'+escapeHtml(it.time)+'</strong></div>'+
+          '<div class="ban-row"><span>违规原因</span><strong>'+escapeHtml(it.reason)+'</strong></div>'+
+          '<div class="ban-row"><span>状态</span><strong><span class="ban-status">'+escapeHtml(it.status)+'</span></strong></div>';
+        list.append(card);
+      });
+    })
+    .catch(function(){ empty.style.display="block"; });
+})();
+
+/* ===== 服务器存钱罐：读取 chinasmp/rmb.txt（纯数字，无文字），金色字体展示 ===== */
+(function piggyBank(){
+  var amount=$("piggyAmount"); if(!amount) return;
+  function setAmount(raw){
+    // 仅保留数字与小数点，去掉文字/逗号/单位等；空则记 0
+    var m=String(raw||"").match(/[\d.]+/g);
+    var num=m?m.join(""):"0";
+    if(num===""||num===".") num="0";
+    amount.textContent=num;
+  }
+  fetch(DATA_BASE+"rmb.txt",{method:"GET",cache:"no-store"})
+    .then(function(res){ if(!res.ok) throw new Error("404"); return res.text(); })
+    .then(function(txt){
+      var head=txt.slice(0,500).toLowerCase();
+      if(head.includes("<!doctype html")||head.includes("<html")) throw new Error("兜底页");
+      setAmount(txt.trim());
+    })
+    .catch(function(){ setAmount("0"); }); // 文件缺失/为空：显示 0
+})();
+
+/* ===== 性能检测：自动检测 / 手动填入，评级，低配推荐整合包 ===== */
+(function perfCheck(){
+  var panel=$("perfPanel"); if(!panel) return;
+  var autoBtn=$("perfAutoBtn"), manualBtn=$("perfManualBtn");
+  var autoView=$("perfAutoView"), manualView=$("perfManualView");
+  var autoInfo=$("perfAutoInfo"), autoRun=$("perfAutoRun");
+  var result=$("perfResult");
+  var pcFields=$("perfPcFields"), phoneFields=$("perfPhoneFields");
+  var MODPACKS=[
+    {name:"Rapid Opt", desc:"极速优化，跨版本多加载器", img:"chinasmp/modpack1.png", url:"https://modrinth.com/modpack/rapid_optimization"},
+    {name:"LightBoost", desc:"低配优化 + 光影支持", img:"chinasmp/modpack2.png", url:"https://modrinth.com/modpack/lightboost"},
+    {name:"Fabulously Optimized", desc:"轻量优化整合包", img:"chinasmp/modpack3.png", url:"https://modrinth.com/modpack/fabulously-optimized"}
+  ];
+
+  function getGpu(){
+    try{
+      var c=document.createElement("canvas");
+      var gl=c.getContext("webgl")||c.getContext("experimental-webgl");
+      if(!gl) return "";
+      var dbg=gl.getExtension("WEBGL_debug_renderer_info");
+      if(dbg){ return gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)||""; }
+      return gl.getParameter(gl.RENDERER)||"";
+    }catch(e){ return ""; }
+  }
+
+  function detectAuto(){
+    autoInfo.textContent="正在读取当前设备配置…";
+    var ram=(typeof navigator.deviceMemory!=="undefined")?navigator.deviceMemory:null;
+    var cores=navigator.hardwareConcurrency||null;
+    var gpu=getGpu();
+    var platform=navigator.platform||"";
+    if(ram===null && cores===null && !gpu){
+      autoInfo.innerHTML='<strong>自动检测失败</strong>：无法读取当前设备配置，请切换到「手动填入」填写你的电脑 / 手机配置。';
+      toast("自动检测失败，请手动输入");
+      switchManual();
+      return;
+    }
+    var info=[];
+    info.push("平台：<strong>"+(platform||"未知")+"</strong>");
+    info.push("CPU 核心：<strong>"+(cores?cores+" 核":"未知")+"</strong>");
+    info.push("内存：<strong>"+(ram?ram+" GB":"未知（浏览器未提供）")+"</strong>");
+    info.push("GPU：<strong>"+(gpu||"未知")+"</strong>");
+    autoInfo.innerHTML=info.join("　");
+    renderRate(rate({type:"pc", ram:ram, cores:cores, gpu:gpu, cpu:""}));
+  }
+
+  function switchAuto(){ autoBtn.classList.add("active"); manualBtn.classList.remove("active"); autoView.style.display=""; manualView.style.display="none"; }
+  function switchManual(){ manualBtn.classList.add("active"); autoBtn.classList.remove("active"); manualView.style.display=""; autoView.style.display="none"; }
+  function currentType(){ var r=document.querySelector('input[name="perfType"]:checked'); return r?r.value:"pc"; }
+
+  // PC CPU 档位：不要求带 Intel/AMD，按系列与型号识别（高端+2 / 中端+1 / 入门+0）
+  function pcCpuScore(cpu){
+    var s=(cpu||"").toLowerCase();
+    if(/\b(i7|i9|r7|r9|ryzen\s*7|ryzen\s*9|xeon|e5|e7|ultra\s*[579]|threadripper|epyc)\b/.test(s)) return 2;
+    if(/\b(i5|r5|ryzen\s*5|n5|n7)\b/.test(s)) return 1;
+    return 0;
+  }
+  // GPU 档位：支持 GTX/RTX/RX/Arc/核显 或直接写品牌(Nvidia/AMD)、纯型号数字；独显中端以上+1，核显/亮机+0
+  function gpuScore(gpu){
+    var s=(gpu||"").toLowerCase();
+    if(/uhd|hd graphics|hd\s*4\d\d|hd\s*5\d\d|iris|integrated|核显|vega\s*[3678]|intel\s*(uhd|hd)/.test(s)) return 0;
+    if(/rtx|gtx|geforce|nvidia|amd|radeon|rx\s?\d|arc\s?a?\d|mx\d|vega\s*(10|11|20)|titan|quadro|ar\s?[357]\d?/.test(s)) return 1;
+    var num=s.match(/\b(\d{3,4})\b/);
+    if(num){
+      var n=parseInt(num[1],10);
+      if((n>=1000&&n<=4999)||(n>=500&&n<=799)) return 1;
+    }
+    return 0;
+  }
+  // 手机处理器档位：支持骁龙/天玑/麒麟/苹果 或纯型号数字（高端+2 / 中端+1 / 入门+0）
+  function phoneScore(cpu){
+    var s=(cpu||"").toLowerCase();
+    if(/骁龙\s*[89]|骁龙\s*8\s*gen|天玑\s*9|天玑\s*9000|麒麟\s*9|a1[5-9]|a2\d|exynos\s*(2[23]|1[34])|dimensity\s*9|kirin\s*9/.test(s)) return 2;
+    if(/骁龙\s*7|天玑\s*8|麒麟\s*8|a14|骁龙\s*6|天玑\s*7|helio\s*g9[0-9]|exynos\s*1[23]|dimensity\s*[78]|kirin\s*8/.test(s)) return 1;
+    var num=s.match(/\b(\d{3,4})\b/);
+    if(num){
+      var n=parseInt(num[1],10);
+      if(n>=8000||(n>=800&&n<=999)) return 2;
+      if(n>=600) return 1;
+    }
+    return 0;
+  }
+  function rate(d){
+    var ram=Number(d.ram)||0;
+    var score=0;
+    if(ram>=16) score+=3; else if(ram>=8) score+=2; else if(ram>=4) score+=1;
+    if(d.type==="pc"){
+      if((d.cores||0)>=8) score+=2; else if((d.cores||0)>=4) score+=1;
+      score+=pcCpuScore(d.cpu);
+      score+=gpuScore(d.gpu);
+    }else{
+      score+=phoneScore(d.cpu);
+    }
+    if(score>=5) return {level:"smooth", cls:"grade-smooth", title:"流畅", desc:"配置充足，可在较高画质下流畅游玩本服务器。", rec:false};
+    if(score>=4) return {level:"good", cls:"grade-good", title:"良好", desc:"配置良好，可流畅游玩，个别高负载场景可适当降低画质。", rec:false};
+    if(score>=3) return {level:"ok", cls:"grade-ok", title:"一般", desc:"配置中等，建议使用中低画质与合理视距以获得稳定帧率。", rec:false};
+    if(score>=2) return {level:"poor", cls:"grade-poor", title:"比较差", desc:"配置偏弱，建议低画质、关闭多余特效，并搭配优化整合包提升帧率。", rec:true};
+    return {level:"bad", cls:"grade-bad", title:"差", desc:"配置不足，游玩可能明显卡顿，建议升级硬件或使用轻量优化整合包。", rec:true};
+  }
+
+  function renderRate(r){
+    result.style.display="grid";
+    var html='<div class="perf-grade"><span class="badge '+r.cls+'">'+r.title+'</span>'+
+      '<div class="g-text"><div class="g-title">'+r.title+' · 运行本服务器</div><div class="g-desc">'+r.desc+'</div></div></div>';
+    if(r.rec){
+      html+='<div class="perf-reco"><div class="reco-title">低配优化整合包推荐（Modrinth）</div><div class="reco-list">'+
+        MODPACKS.map(function(m){
+          return '<a class="reco-card" href="'+m.url+'" target="_blank" rel="noopener">'+
+            '<img class="reco-thumb" src="'+m.img+'" alt="'+m.name+' 缩略图" loading="lazy" onerror="this.style.display=\'none\'">'+
+            '<div class="reco-info"><div class="reco-name">'+m.name+'</div><div class="reco-desc">'+m.desc+'</div></div>'+
+            '<span class="reco-link">前往 Modrinth ↗</span></a>';
+        }).join("")+'</div></div>';
+    }
+    result.innerHTML=html;
+  }
+
+  function manualSubmit(){
+    var type=currentType();
+    var ram,cpu="",gpu="";
+    if(type==="pc"){
+      cpu=$("perfCpu").value.trim(); gpu=$("perfGpu").value.trim(); ram=Number($("perfRam").value);
+      if(!ram||ram<=0){ toast("请填写内存容量"); return; }
+    }else{
+      cpu=$("perfCpuM").value.trim(); ram=Number($("perfRamM").value);
+      if(!ram||ram<=0){ toast("请填写内存容量"); return; }
+      if(!cpu){ toast("请填写处理器型号"); return; }
+    }
+    renderRate(rate({type:type, ram:ram, cpu:cpu, gpu:gpu, cores:null}));
+  }
+
+  autoBtn.addEventListener("click",function(){ switchAuto(); detectAuto(); });
+  manualBtn.addEventListener("click",switchManual);
+  document.querySelectorAll('input[name="perfType"]').forEach(function(r){
+    r.addEventListener("change",function(){
+      var pc=currentType()==="pc";
+      pcFields.style.display=pc?"":"none";
+      phoneFields.style.display=pc?"none":"";
+    });
+  });
+  autoRun.addEventListener("click",detectAuto);
+  $("perfSubmit").addEventListener("click",manualSubmit);
+
+  detectAuto();
+})();
+
+/* ===== Minecraft 报错日志检测：拖拽上传 + 固定模板分析 ===== */
+(function logAnalyzer(){
+  var panel=$("logPanel"); if(!panel) return;
+  var dz=$("logDropzone"), fileInput=$("logFile"), result=$("logResult");
+  var RULES=[
+    { key:["outofmemoryerror","java heap space","gc overhead"], tag:"内存不足", color:"grade-poor",
+      fix:"建议给游戏分配更多内存（如 4G–6G），降低视距与渲染距离，关闭高材质/高清包；若装了大量模组，移除不必要的模组后再试。" },
+    { key:["noclassdeffounderror","classnotfoundexception","missing mod","dependency","could not find","unable to load mod"], tag:"模组缺失 / 依赖冲突", color:"grade-bad",
+      fix:"缺少前置依赖或模组之间冲突。核对报错中提到的模组是否齐全、是否安装了对应前置库；逐一移除最近添加的模组以定位冲突项。" },
+    { key:["nullpointerexception","null pointer"], tag:"空指针异常", color:"grade-bad",
+      fix:"多为某个模组/插件的程序 bug。记录报错涉及的模组名，更新到最新版或暂时移除该模组；必要时把完整日志发给管理排查。" },
+    { key:["opengl","pixel format","gl error","glfw","renderer","显卡"], tag:"显卡驱动 / 渲染问题", color:"grade-poor",
+      fix:"更新显卡驱动到最新版；关闭光影与高配材质；确认 OpenGL 版本支持；若为核显，建议降低画质或使用独立显卡运行。" },
+    { key:["connection reset","read timed out","timed out","disconnect","connection timed out","socket"], tag:"网络 / 连接问题", color:"grade-ok",
+      fix:"检查本地网络是否稳定，确认服务器在线状态；若为超时/重置，稍后重连即可；必要时切换网络或联系管理员查看服务器负载。" },
+    { key:["illegalstateexception","world","save level","corrupted","存档"], tag:"存档状态异常", color:"grade-poor",
+      fix:"存档或模组状态出现异常。先用备份存档恢复；备份缺失时尝试修复存档；若由某模组导致，移除该模组后再进入世界。" },
+    { key:["shader","iris","optifine","shaderpack","光影"], tag:"光影冲突", color:"grade-poor",
+      fix:"光影/着色器与模组或驱动不兼容。移除光影包测试；更新 Iris / OptiFine 到适配版本；关闭光影后若正常，说明为光影问题。" },
+    { key:["failed to load","crash","exception","error"], tag:"未知 / 综合错误", color:"grade-bad",
+      fix:"未匹配到明确类型。请保留完整崩溃报告（crash-report 与 latest.log），把报错涉及的模组/类名反馈给管理员，或在下方 AI 分析助手描述现象。" }
+  ];
+
+  function extractModule(text){
+    var m=text.match(/\(([^()]*?(?:mod|forge|fabric|quilt)[^()]*?)\)/i);
+    if(m) return m[1].slice(0,80);
+    var m2=text.match(/(?:mod|modid|modId)\s*[:=]\s*([A-Za-z0-9_\-]+)/i);
+    if(m2) return m2[1];
+    var m3=text.match(/\b(?:com|net|org)\.[A-Za-z0-9_.]+/);
+    if(m3) return m3[0].slice(0,80);
+    return "未明确（查看下方关键报错行）";
+  }
+  function pickExceptions(text){
+    var lines=text.split(/\r?\n/).filter(function(l){ return /exception|error|caused by|at [a-z]/i.test(l); });
+    return lines.slice(0,6).join("\n");
+  }
+  function escapeHtml(s){ return s.replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  var CORE_DEPS={ minecraft:1,neoforge:1,forge:1,fabric:1,quilt:1,java:1 };
+  function parseDeps(text){
+    var deps=[], seen={};
+    var re1=/Mod ID:\s*'([^']+)'\s*,\s*Requested by:\s*'([^']+)'\s*,\s*Expected range:\s*'([^']*)'/gi;
+    var m;
+    while((m=re1.exec(text))){
+      var key=m[2]+"->"+m[1];
+      if(!seen[key]){ seen[key]=1; deps.push({owner:m[2], dep:m[1], range:m[3]}); }
+    }
+    var re2=/requires\s+([a-z0-9_\-]+)(?:@([^\s,;]+))?/gi;
+    while((m=re2.exec(text))){
+      var dep=m[1].toLowerCase();
+      if(CORE_DEPS[dep]) continue;
+      if(!seen["->"+dep]){ seen["->"+dep]=1; deps.push({owner:"", dep:dep, range:m[2]||""}); }
+    }
+    var STOP={or:1,and:1,the:1,a:1,mod:1,modification:1,dependency:1};
+    var re3=/(?:missing|could not find|unable to find)\s+(?:required\s+)?(?:dependency|mod|modification|前置(?:模组)?)[:\s]+([a-z0-9_\-]{2,})/gi;
+    while((m=re3.exec(text))){
+      var dep=m[1].toLowerCase();
+      if(CORE_DEPS[dep]||STOP[dep]) continue;
+      if(!seen["->"+dep]){ seen["->"+dep]=1; deps.push({owner:"", dep:dep, range:""}); }
+    }
+    return deps;
+  }
+  function modrinthUrl(dep){
+    return "https://modrinth.com/mod/"+encodeURIComponent(dep);
+  }
+  function depsHtml(deps){
+    if(!deps.length) return "";
+    var rows=deps.map(function(d){
+      var owner=d.owner?('<span class="dep-owner">'+escapeHtml(d.owner)+'</span><span class="dep-arrow">缺少前置</span>'):"";
+      var range=d.range?('<span class="dep-range">（需版本 '+escapeHtml(d.range)+'）</span>'):"";
+      var link='<a class="dep-link" href="'+modrinthUrl(d.dep)+'" target="_blank" rel="noopener">前往 Modrinth 下载 ↗</a>';
+      return '<div class="dep-line">'+owner+'<span class="dep-miss">'+escapeHtml(d.dep)+'</span>'+range+link+'</div>';
+    }).join("");
+    return '<div class="lc-deps"><span class="lc-label">缺失依赖 / 前置（点击可直达下载页）</span>'+rows+'</div>';
+  }
+
+  var currentReport="";
+  function analyze(text){
+    var lower=text.toLowerCase();
+    var hits=RULES.filter(function(r,i){ return i<RULES.length-1 && r.key.some(function(k){ return lower.indexOf(k)>=0; }); });
+    if(!hits.length) hits=[RULES[RULES.length-1]];
+    var seen={}, out=[];
+    hits.forEach(function(h){ if(!seen[h.tag]){ seen[h.tag]=1; out.push(h); } });
+    var mod=extractModule(text);
+    var deps=parseDeps(text);
+    var exc=pickExceptions(text)||"（日志中未提取到典型异常行）";
+    var html="", lines=[];
+    out.forEach(function(r){
+      html+='<div class="log-card">'+
+        '<span class="lc-tag '+r.color+'">'+r.tag+'</span>'+
+        '<div class="lc-row"><span class="lc-label">报错位置 / 相关模组</span><span class="lc-value">'+mod+'</span></div>'+
+        depsHtml(deps)+
+        '<div class="lc-row"><span class="lc-label">解决建议</span><div class="lc-fix">'+r.fix+'</div></div>'+
+        '<pre>'+escapeHtml(exc)+'</pre>'+
+      '</div>';
+      lines.push("【错误类型】"+r.tag);
+      lines.push("【报错位置 / 相关模组】"+mod);
+      if(deps.length){
+        lines.push("【缺失依赖 / 前置】");
+        deps.forEach(function(d){ lines.push("  - "+(d.owner?d.owner+" 缺少前置 ":"")+d.dep+(d.range?"（需版本 "+d.range+"）":"")); });
+      }
+      lines.push("【解决建议】"+r.fix);
+      lines.push("【关键报错行】\n"+exc);
+    });
+    result.style.display="grid";
+    result.innerHTML=html;
+    currentReport="Minecraft 报错分析报告\n======================\n"+lines.join("\n\n");
+    var actions=$("logActions"); if(actions) actions.style.display="flex";
+  }
+
+  function readFile(file){
+    if(!file) return;
+    var reader=new FileReader();
+    reader.onload=function(){ analyze(String(reader.result||"")); };
+    reader.onerror=function(){ toast("文件读取失败"); };
+    reader.readAsText(file);
+  }
+  dz.addEventListener("click",function(){ fileInput.click(); });
+  fileInput.addEventListener("change",function(){ readFile(fileInput.files[0]); });
+  ["dragover","dragenter"].forEach(function(ev){ dz.addEventListener(ev,function(e){ e.preventDefault(); dz.classList.add("dragover"); }); });
+  ["dragleave","dragend"].forEach(function(ev){ dz.addEventListener(ev,function(){ dz.classList.remove("dragover"); }); });
+  dz.addEventListener("drop",function(e){ e.preventDefault(); dz.classList.remove("dragover"); var f=e.dataTransfer.files&&e.dataTransfer.files[0]; readFile(f); });
+
+  function fallbackCopy(){
+    var ta=document.createElement("textarea"); ta.value=currentReport; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast("报告已复制"); }catch(e){ toast("复制失败"); }
+    document.body.removeChild(ta);
+  }
+  function copyReport(){
+    if(!currentReport){ toast("暂无可复制的报告"); return; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(currentReport).then(function(){ toast("报告已复制"); }).catch(fallbackCopy);
+    }else{ fallbackCopy(); }
+  }
+  function downloadReport(){
+    if(!currentReport){ toast("暂无可下载的报告"); return; }
+    var blob=new Blob([currentReport],{type:"text/plain;charset=utf-8"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="mc-crash-report.txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+  }
+  var copyBtn=$("logCopyBtn"), dlBtn=$("logDownloadBtn");
+  if(copyBtn) copyBtn.addEventListener("click",copyReport);
+  if(dlBtn) dlBtn.addEventListener("click",downloadReport);
+})();
+
+/* ===== AI 分析聊天框（本地规则回复，未接入在线模型） ===== */
+(function aiChat(){
+  var box=$("aiChat"); if(!box) return;
+  var input=$("aiInput"), send=$("aiSend");
+  var RULES=[
+    { k:["闪退","崩溃","crash","退出"], a:"闪退/崩溃常见原因：内存不足、模组冲突或驱动问题。建议：① 分配更多内存；② 移除最近添加的模组；③ 更新显卡驱动；④ 把 latest.log / 崩溃报告拖到上方检测板块，可定位具体报错模组。" },
+    { k:["掉帧","卡顿","fps","帧","卡","流畅","延迟高"], a:"掉帧/卡顿建议：降低视距与渲染距离、关闭光影和高清材质、分配更多内存；低配设备可使用优化整合包（见性能检测推荐）。若仅联机卡，多为网络或服务器负载问题。" },
+    { k:["模组","mod","冲突","缺失","前置","依赖"], a:"模组问题排查：先确认模组版本与游戏版本匹配；安装所需前置库（如 Fabric API、前置库）；逐一移除最近添加的模组以定位冲突；把报错日志拖入上方板块可识别缺失/冲突项。" },
+    { k:["光影","shader","iris","optifine","材质","纹理"], a:"光影/材质问题：确认光影包与 Iris/OptiFine 版本兼容；关闭光影测试是否恢复；高清材质包对内存和显存要求较高，低配建议使用默认或低分辨率材质。" },
+    { k:["内存","内存不足","分配内存","ram","heap"], a:"内存不足处理：在启动器分配内存（建议 4G–6G，视模组数量调整）；关闭后台占用程序；不要分配过大内存反而增加 GC 卡顿；模组多时优先精简模组。" },
+    { k:["网络","连接","超时","断连","登不上","进不去服务器","掉线"], a:"连接问题：检查网络是否稳定、服务器是否在线；超时/重置通常是网络或负载问题，稍后重连；确认服务器地址与端口正确；必要时联系管理员查看服务器状态。" },
+    { k:["存档","世界","损坏","存档损坏","回档"], a:"存档异常：优先使用备份存档恢复；备份缺失可尝试存档修复工具；若由某模组导致，移除该模组后再进入世界；重要世界建议定期备份。" }
+  ];
+  function addMsg(text,cls){
+    var d=document.createElement("div"); d.className="ai-msg "+cls; d.textContent=text;
+    box.append(d); box.scrollTop=box.scrollHeight;
+  }
+  function reply(q){
+    var lower=q.toLowerCase();
+    for(var i=0;i<RULES.length;i++){
+      var r=RULES[i];
+      if(r.k.some(function(k){ return lower.indexOf(k.toLowerCase())>=0; })){ addMsg(r.a,"bot"); return; }
+    }
+    addMsg("暂未匹配到对应问题。你可以描述具体现象（闪退/掉帧/模组冲突/光影/内存/网络/存档），或把报错日志拖到上方检测板块，我会按固定模板帮你定位。当前为本地规则解答，未接入在线 AI 模型。","bot");
+  }
+  function sendMsg(){
+    var v=input.value.trim(); if(!v) return;
+    addMsg(v,"user"); input.value="";
+    setTimeout(function(){ reply(v); },200);
+  }
+  send.addEventListener("click",sendMsg);
+  input.addEventListener("keydown",function(e){ if(e.key==="Enter") sendMsg(); });
+  addMsg("你好，我是本地规则分析助手。可询问闪退、掉帧、模组冲突、光影、内存、网络、存档等问题，也可以先上传日志再提问。","bot");
+})();
+
+/* ===== 游玩辅助工具：Java 版本推荐 + 内存分配计算器 ===== */
+(function toolsPanel(){
+  var panel=$("toolsPanel"); if(!panel) return;
+  var JAVA_LINKS={
+    "8":"https://adoptium.net/temurin/releases/?version=8",
+    "17":"https://adoptium.net/temurin/releases/?version=17",
+    "21":"https://adoptium.net/temurin/releases/?version=21",
+    "25":"https://adoptium.net/temurin/releases/?version=25"
+  };
+  var mcVer=$("mcVersion"), javaResult=$("javaResult");
+  function javaFor(version){
+    var m=String(version||"").match(/(\d+)(?:\.(\d+))?(?:\.(\d+))?/);
+    if(!m) return null;
+    var major=parseInt(m[1],10), minor=parseInt(m[2]||"0",10), patch=parseInt(m[3]||"0",10);
+    if(major===1){
+      if(minor<=16) return {ver:"8", range:"1.7 – 1.16", future:false};
+      if(minor===20 && patch>=5) return {ver:"21", range:"1.20.5 及以上", future:false};
+      if(minor<=20) return {ver:"17", range:"1.17 – 1.20.4", future:false};
+      return {ver:"21", range:"1.21 及以上", future:false};
+    }
+    if(major===26) return {ver:"25", range:"26.1 及以上", future:false};
+    if(major>=27) return {ver:"25", range:major+".x 及更新版本（尚未正式发布，建议使用最新 Java）", future:true};
+    return {ver:"21", range:"较新版本", future:false};
+  }
+  $("javaCheck").addEventListener("click",function(){
+    var v=mcVer.value.trim();
+    if(!v){ toast("请填写游戏版本"); return; }
+    var j=javaFor(v);
+    if(!j){ javaResult.style.display="grid"; javaResult.innerHTML='<div class="tr-title">无法识别版本</div><div class="tr-desc">请填写形如 1.20.1 / 1.21.1 的游戏版本号。</div>'; return; }
+    javaResult.style.display="grid";
+    javaResult.innerHTML=
+      '<div class="tr-title">推荐使用 Java '+j.ver+'</div>'+
+      '<div class="tr-desc">适用游戏版本：'+j.range+'。安装对应版本的 Java 后，在启动器的 Java 路径 / 运行环境中选择它。</div>'+
+      '<a class="tr-link" href="'+JAVA_LINKS[j.ver]+'" target="_blank" rel="noopener">前往下载 Java '+j.ver+'（Adoptium Temurin）↗</a>';
+  });
+
+  var totalRam=$("totalRam"), isIgpu=$("isIgpu"), ramResult=$("ramResult");
+  $("ramCalc").addEventListener("click",function(){
+    var total=Number(totalRam.value);
+    if(!total||total<=0){ toast("请填写电脑总内存"); return; }
+    var igpu=isIgpu.checked;
+    var reserve=igpu?6:4;            // 核显需额外预留共享内存
+    var cap=igpu?6:8;                // 上限：核显不建议给太高
+    var xmx=total-reserve;
+    if(xmx<2) xmx=2;
+    if(xmx>cap) xmx=cap;
+    var tight=total<=reserve;
+    var desc=igpu
+      ?"核显会共享一部分系统内存，因此预留更多；分配给游戏的内存不宜过高。"
+      :"独立显卡无需共享系统内存，可适当多分配一些。";
+    if(tight) desc+=" 当前总内存偏紧，建议保留系统运行所需，游戏内存已按最低值给出。";
+    ramResult.style.display="grid";
+    ramResult.innerHTML=
+      '<div class="tr-title">推荐分配 '+xmx+' GB 内存</div>'+
+      '<div class="tr-desc">'+desc+'</div>'+
+      '<div class="tr-cmd">-Xmx'+xmx+'G -Xms'+xmx+'G</div>'+
+      '<div class="tr-desc">将上面的启动参数填入启动器的「JVM 参数 / 启动参数」中；模组较多时可在不超过上限的前提下适当调高。</div>';
+  });
+})();
+
+/* ===== 推荐模组清单：一键复制 / 下载 modlist.txt ===== */
+(function modListPanel(){
+  var panel=$("modListPanel"); if(!panel) return;
+  // 清单条目在此维护：name 模组名 / version 版本 / url Modrinth 下载链接（留空则不显示链接）
+  var MODLIST=[
+    { name:"鼠标手势", version:"2.32", img:"chinasmp/mod1.png", url:"https://modrinth.com/mod/mouse-tweaks" },
+    { name:"sodium", version:"0.9.4", img:"chinasmp/mod2.png", url:"https://modrinth.com/mod/sodium" },
+    { name:"Xaero的世界地图", version:"1.47.8", img:"chinasmp/mod3.png", url:"https://modrinth.com/mod/xaeros-world-map" }
+  ];
+  var list=$("modList");
+  function render(){
+    list.innerHTML=MODLIST.map(function(m,i){
+      var link=m.url?('<a class="mod-link" href="'+m.url+'" target="_blank" rel="noopener">下载 ↗</a>'):"";
+      return '<div class="mod-item"><img class="mod-thumb" src="'+m.img+'" alt="'+escapeHtml(m.name)+' 缩略图" loading="lazy" onerror="this.style.display=\'none\'">'+
+        '<div class="mod-info"><span class="mod-name">'+escapeHtml(m.name)+'</span><span class="mod-ver">版本 '+escapeHtml(m.version)+'</span></div>'+link+'</div>';
+    }).join("");
+  }
+  function plainText(){
+    var lines=["# Z 服务器推荐模组清单","# 共 "+MODLIST.length+" 个模组",""];
+    MODLIST.forEach(function(m,i){
+      lines.push((i+1)+". "+m.name+"（版本 "+m.version+"）");
+      if(m.url) lines.push("   下载："+m.url);
+    });
+    return lines.join("\n");
+  }
+  render();
+  function fallbackCopy(){
+    var ta=document.createElement("textarea"); ta.value=plainText(); document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast("清单已复制"); }catch(e){ toast("复制失败"); }
+    document.body.removeChild(ta);
+  }
+  $("modCopyBtn").addEventListener("click",function(){
+    var text=plainText();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast("清单已复制"); }).catch(fallbackCopy);
+    }else{ fallbackCopy(); }
+  });
+  $("modDownloadBtn").addEventListener("click",function(){
+    var blob=new Blob([plainText()],{type:"text/plain;charset=utf-8"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download="modlist.txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+  });
+})();
+
+/* ===== 管理员团队：5 位管理人员，头像读取 chinasmp/staff1.png ~ staff5.png ===== */
+(function staffPanel(){
+  var list=$("staffList"); if(!list) return;
+  // 在此维护管理员信息：name 昵称 / role 职位 / desc 简介 / img 头像文件名
+  var STAFF=[
+    { name:"Theo", role:"服主", desc:"负责服务器整体规划与核心决策。", img:"chinasmp/staff1.png" },
+    { name:"维护者Lorok", role:"OP兼副服主", desc:"负责服务器官网搭建和维护服务器。", img:"chinasmp/staff2.png" },
+    { name:"ヽ(๏~๏)ﾉ", role:"OP", desc:"负责服务器日常管理和解决玩家纠纷", img:"chinasmp/staff3.png" },
+    { name:"xyb321654", role:"建筑审核", desc:"负责玩家建筑作品的审核与展示。", img:"chinasmp/staff4.png" },
+    { name:"ZYL", role:"前服务器管理员", desc:"负责答疑指引与新人玩家接待。", img:"chinasmp/staff5.png" }
+  ];
+  list.innerHTML=STAFF.map(function(s){
+    return '<div class="staff-card">'+
+      '<img class="staff-avatar" src="'+s.img+'" alt="'+escapeHtml(s.name)+' 头像" loading="lazy" onerror="this.style.display=\'none\'">'+
+      '<div class="staff-info"><div class="staff-name">'+escapeHtml(s.name)+'</div>'+
+      '<div class="staff-role">'+escapeHtml(s.role)+'</div>'+
+      '<div class="staff-desc">'+escapeHtml(s.desc)+'</div></div>'+
+    '</div>';
+  }).join("");
+})();
+
+/* ===== 常见问题 FAQ：正文读取 chinasmp/faq_xx.txt，缺失 / 为空则隐去该项 ===== */
+(function faqChat(){
+  var chat=$("faqChat"); if(!chat) return;
+  var quick=$("faqQuick"), input=$("faqInput"), send=$("faqSend");
+  // 内置固定模板问答：question 标题 / keywords 模糊关键词 / answer 基础模板 / file 对应外部详细说明 TXT
+  var FAQ=[
+    { question:"游戏闪退 / 崩溃怎么办？", file:"faq_01.txt",
+      keywords:["闪退","崩溃","crash","退出","打不开","进不去游戏","启动崩溃","崩了","游戏崩","闪退了"],
+      answer:"闪退 / 崩溃常见原因：内存不足、模组冲突或显卡驱动问题。建议：① 在启动器分配更多内存（4G–6G）；② 逐一移除最近添加的模组，定位冲突项；③ 更新显卡驱动；④ 把 latest.log 或崩溃报告拖到「运行日志检测」板块，可定位具体报错模组。" },
+    { question:"连不上服务器 / 一直超时怎么办？", file:"faq_02.txt",
+      keywords:["连不上","连不到","超时","无法连接","连接","断连","掉线","登不上","进不去服务器","网络","timeout","登不上服务器","连不上服务器"],
+      answer:"连接问题排查：① 检查本地网络是否稳定，确认服务器在线；② 核对服务器地址与端口是否正确；③ 超时 / 掉线多为网络波动或服务器负载，稍后重连即可；④ 若持续连不上，联系管理员查看服务器状态。" },
+    { question:"模组装了不生效 / 前置缺失怎么办？", file:"faq_03.txt",
+      keywords:["模组","mod","前置","依赖","缺失","不生效","加载失败","冲突","前置库","插件不生效","模组没生效"],
+      answer:"模组问题排查：① 确认模组版本与游戏版本匹配；② 安装所需前置库（对应前置 API / 依赖库）；③ 逐一移除最近添加的模组以定位冲突；④ 把报错日志拖入「运行日志检测」板块，可识别缺失 / 冲突的前置模组。" },
+    { question:"卡顿掉帧 / 内存不足怎么办？", file:"faq_04.txt",
+      keywords:["卡顿","掉帧","fps","帧","卡","流畅","内存","内存不足","分配内存","lag","慢","延迟高","画面卡","很卡"],
+      answer:"卡顿 / 掉帧建议：降低视距与渲染距离、关闭光影和高清材质、分配更多内存；低配设备可使用优化整合包（见性能检测推荐）。若仅联机卡顿，多为网络或服务器负载问题。" },
+    { question:"光影 / 材质包不显示怎么办？", file:"faq_05.txt",
+      keywords:["光影","shader","iris","optifine","材质","纹理","材质包","resource","着色器","材质不显示","光影不显示"],
+      answer:"光影 / 材质问题：确认光影包与 Iris / OptiFine 版本兼容；关闭光影测试是否恢复；高清材质包对内存和显存要求较高，低配建议使用默认或低分辨率材质。" },
+    { question:"进世界 / 存档崩溃怎么办？", file:"faq_06.txt",
+      keywords:["存档","世界","损坏","进世界","回档","world","save","进入世界","存档坏","存档损坏"],
+      answer:"存档 / 进世界崩溃：优先使用备份存档恢复；备份缺失可尝试存档修复工具；若由某模组导致，移除该模组后再进入世界；重要世界建议定期备份。" },
+    { question:"Java 安装 / 版本不对怎么办？", file:"faq_07.txt",
+      keywords:["java","java版本","安装java","版本不对","jdk","jre","环境","java 版本","java安装"],
+      answer:"Java 版本问题：按游戏版本安装对应 Java（1.7–1.16 用 Java 8，1.17–1.20.4 用 Java 17，1.20.5 及以上用 Java 21，26.1 及以上用 Java 25）；在启动器的 Java 路径 / 运行环境中选择对应版本；可用「游玩辅助工具」里的 Java 版本推荐查询。" },
+    { question:"账号 / 皮肤 / 离线进服问题怎么办？", file:"faq_08.txt",
+      keywords:["账号","皮肤","离线","登录","正版","昵称","名字","skin","offline","角色名","改名","名字不显示"],
+      answer:"账号 / 皮肤问题：确认账号已正确登录、皮肤已上传并刷新；离线 / 盗版账号无法进入正版验证服务器；若昵称、皮肤不显示，检查昵称是否含非法字符并重新进入服务器。" }
+  ];
+  var txtCache={};
+  function addMsg(text,cls,title){
+    var d=document.createElement("div"); d.className="ai-msg "+cls;
+    if(title){ var t=document.createElement("div"); t.className="faq-q"; t.textContent=title; d.append(t); }
+    var b=document.createElement("div"); b.textContent=text; d.append(b);
+    chat.append(d); chat.scrollTop=chat.scrollHeight;
+  }
+  function loadTxt(file,body,btn){
+    if(txtCache[file]!==undefined){ body.textContent=txtCache[file]; body.hidden=false; btn.textContent="收起"; return; }
+    btn.disabled=true; btn.textContent="读取中…";
+    fetch(DATA_BASE+encodeURIComponent(file),{method:"GET",cache:"no-store"})
+      .then(function(res){ if(!res.ok) throw new Error("404"); return res.text(); })
+      .then(function(text){
+        var head=text.slice(0,500).toLowerCase();
+        if(head.includes("<!doctype html")||head.includes("<html")) throw new Error("兜底页");
+        if(!text||!text.trim()) throw new Error("空");
+        txtCache[file]=text.trim();
+        body.textContent=txtCache[file]; body.hidden=false; btn.disabled=false; btn.textContent="收起";
+      })
+      .catch(function(){ btn.disabled=false; btn.textContent="打开查看"; toast("未找到该问题的详细说明文件"); });
+  }
+  function addFaqBubble(f){
+    var d=document.createElement("div"); d.className="ai-msg bot";
+    var q=document.createElement("div"); q.className="faq-q"; q.textContent=f.question; d.append(q);
+    var a=document.createElement("div"); a.className="faq-ans"; a.textContent=f.answer; d.append(a);
+    var row=document.createElement("div"); row.className="faq-txt";
+    var label=document.createElement("span"); label.className="faq-txt-label"; label.textContent="点TXT文件";
+    var btn=document.createElement("button"); btn.type="button"; btn.className="faq-txt-btn"; btn.textContent="打开查看";
+    row.append(label,btn); d.append(row);
+    var body=document.createElement("div"); body.className="faq-txt-body"; body.hidden=true; d.append(body);
+    btn.addEventListener("click",function(){
+      if(!body.hidden){ body.hidden=true; btn.textContent="打开查看"; return; }
+      loadTxt(f.file,body,btn);
+    });
+    chat.append(d); chat.scrollTop=chat.scrollHeight;
+  }
+  function matchAll(q){
+    var lower=q.toLowerCase();
+    return FAQ.filter(function(f){
+      return f.keywords.some(function(k){ return lower.indexOf(k.toLowerCase())>=0; });
+    });
+  }
+  function reply(q){
+    var hits=matchAll(q);
+    if(hits.length){
+      hits.forEach(addFaqBubble);
+    }else{
+      addMsg("暂未在常见问题中匹配到对应解答。你可以换个说法（闪退 / 连不上 / 模组 / 卡顿 / 光影 / 存档 / Java / 皮肤），或把报错日志拖到「运行日志检测」板块定位具体问题；也可联系管理员反馈。","bot");
+    }
+  }
+  function sendMsg(){
+    var v=input.value.trim(); if(!v) return;
+    addMsg(v,"user"); input.value="";
+    setTimeout(function(){ reply(v); },180);
+  }
+  send.addEventListener("click",sendMsg);
+  input.addEventListener("keydown",function(e){ if(e.key==="Enter") sendMsg(); });
+
+  quick.innerHTML=FAQ.map(function(f,i){
+    return '<button type="button" class="faq-chip" data-i="'+i+'">'+escapeHtml(f.question)+'</button>';
+  }).join("");
+  quick.querySelectorAll(".faq-chip").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var f=FAQ[Number(btn.getAttribute("data-i"))];
+      addMsg(f.question,"user");
+      setTimeout(function(){ addFaqBubble(f); },180);
+    });
+  });
+  addMsg("你好，这里是常见问题帮助助手。输入你的问题（闪退、连不上、模组、卡顿、光影、存档、Java、皮肤等），我会自动匹配对应解答；每条解答下方可打开对应 TXT 查看更详细说明。","bot");
+})();
 
 /* ===== PVP 排行榜：只读读取 chinasmp/8989.json，不提供上传 / 编辑 / 删除 ===== */
 (function pvpLeaderboard(){
@@ -1333,16 +2558,6 @@ loadFiles();
     })
     .catch(function(){ players=[]; })
     .finally(renderAll);
-})();
-
-
-/* ===== 左上角齿轮图标：点击直接打开「网站设置」弹窗 ===== */
-(function fxGearOpenSettings(){
-  var dock = document.getElementById('fxDock');
-  if(!dock) return;
-  function open(){ showModal(document.getElementById('settingsModal')); }
-  dock.addEventListener('click', open);
-  dock.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
 })();
 
 
