@@ -6,6 +6,16 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>
+/* ===== 入口门禁：未经过 index.html 直接进入主页则弹回入口 ===== */
+(function entryGate(){
+  var passed = sessionStorage.getItem('mc_gate')==='1';
+  var ref = document.referrer || '';
+  if(!passed && ref.indexOf('index.html')<0){
+    location.replace('index.html');
+  }
+})();
+</script>
+<script>
 /* ===== 强制清除缓存（页面最早期执行） ===== */
 (function clearCacheOnLoad(){
   // 1. 注销所有 Service Worker，避免 SW 拦截返回旧版本
