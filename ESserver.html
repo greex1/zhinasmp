@@ -34,11 +34,16 @@
 <meta name="theme-color" content="#0b0e14">
 <title>ES服务器权威官网</title>
 <style>
-:root{--bg:#0b0e14;--panel:#131823;--panel2:#192130;--text:#f3f4f6;--muted:#9ca3af;--line:#1f2937;--red:#f87171;--green:#34d399;--gold:#eab308;--gold-soft:#f5c518;--hover:#192130;--radius:16px;--radius-sm:12px;--shadow:0 18px 60px #0009}
+:root{--bg:#0b0e14;--panel:rgba(19,24,35,.5);--panel2:rgba(25,33,48,.5);--text:#f3f4f6;--muted:#9ca3af;--line:#1f2937;--red:#f87171;--green:#34d399;--gold:#eab308;--gold-soft:#f5c518;--hover:#192130;--radius:16px;--radius-sm:12px;--shadow:0 18px 60px #0009}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scrollbar-gutter:stable}
 body{margin:0;background:var(--bg) url("esdata/helloz.webp") center/cover fixed no-repeat;color:var(--text);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .2s,color .2s}
 body::before{content:"";position:fixed;inset:0;background:rgba(11,14,20,.82);z-index:-1;pointer-events:none}
+/* 全站斜向水印：灰色半透明，层级在板块与 tab 栏之下 */
+.watermark{position:fixed;inset:0;z-index:1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180'%3E%3Ctext x='150' y='90' transform='rotate(-30 150 90)' text-anchor='middle' fill='%239ca3af' fill-opacity='0.10' font-size='15' font-family='system-ui,sans-serif'%3E网页由依旧4点半提供%3C/text%3E%3C/svg%3E");background-repeat:repeat}
+header.top-wrap,main,footer{position:relative;z-index:2}
+.bottom-nav{position:relative;z-index:2}
+.drawer-credit{margin-top:auto;padding-top:16px;color:var(--muted);font-size:12px;letter-spacing:1px;text-align:center}
 button,input,textarea{font:inherit;border-radius:var(--radius-sm)}
 button{cursor:pointer}
 /* hidden 属性必须生效：任何类里的显式 display 都不能覆盖 [hidden]，否则空面板/大图遮罩会一直盖在页面上 */
@@ -57,8 +62,7 @@ main{width:min(1080px,calc(100% - 32px));margin:28px auto 100px}
 .fact{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px}
 .fact small{display:block;color:var(--muted);font-size:11px}
 .fact strong{font-size:18px;color:#fff}
-.section-title{display:flex;align-items:center;gap:12px;margin:28px 0 12px;font-size:17px}
-.section-title:after{content:"";height:1px;background:var(--line);flex:1}
+.section-title{display:flex;align-items:center;justify-content:center;gap:12px;margin:28px 0 12px;font-size:17px;text-align:center}
 .info-layout{display:grid;grid-template-columns:1fr 1.5fr;gap:14px}
 .info-card,.files-card,.image-card,.submission{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
 .info-card h3,.files-card h3{margin:0 0 8px;font-size:16px;color:#fff}
@@ -109,8 +113,14 @@ main{width:min(1080px,calc(100% - 32px));margin:28px auto 100px}
 .drawer-buttons{display:flex;flex-direction:column;gap:10px;overflow:auto}
 .drawer-buttons button{padding:13px 16px;border:1px solid var(--line);background:transparent;color:#ddd;font-weight:700;border-radius:var(--radius-sm);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px}
 .drawer-buttons button.active{background:var(--gold);border-color:var(--gold);color:#111}
-.drawer-buttons .nav-warn{color:var(--gold);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.nav-warn{color:#ef4444;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
 .drawer-buttons button.active .nav-warn{color:#111}
+.nav-deprecated{color:#ffd24a;font-size:11px;font-weight:600;line-height:1.5;opacity:.92}
+.nav-ai{color:#38bdf8;font-size:11px;font-weight:600;line-height:1.5}
+.nav-gen{color:#34d399;font-size:11px;font-weight:600;line-height:1.5}
+.nav-risk{color:#fb923c;font-size:11px;font-weight:600;line-height:1.5}
+.bottom-nav .nav-warn{font-size:11px}
+.bottom-nav .nav-item-wrap{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
 /* 管理员团队：每人独占一整块大长方形 */
 .staff-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
 .staff-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:flex;flex-direction:row;align-items:center;gap:14px;text-align:left}
@@ -131,14 +141,12 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
 .modal-backdrop{position:fixed;inset:0;background:#000a;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}
 .modal-backdrop.show{display:flex}
 .modal{width:min(620px,100%);max-height:min(78vh,760px);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
-.modal-handle{height:26px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--panel2);transition:transform .2s}
-.modal-handle:before{content:"";width:54px;height:4px;background:var(--muted);border-radius:999px}
-.modal.scrolled .modal-handle:before{transform:translateY(7px)}
-.modal-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.modal-handle{display:none}
+.modal-head{padding:18px 18px 6px;display:flex;justify-content:space-between;gap:12px}
 .modal-head h3{margin:0;font-size:16px;color:#fff}
-.modal-body{padding:18px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.modal-body{padding:12px 18px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 .modal-body pre{font:13px/1.7 ui-monospace,monospace;white-space:pre-wrap;margin:0}
-.dialog-actions{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line)}
+.dialog-actions{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px 18px}
 .dialog-actions button{padding:8px 14px;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:var(--radius-sm);font-weight:700}
 .toast{position:fixed;z-index:40;left:50%;bottom:82px;transform:translateX(-50%);background:var(--panel2);color:#fff;padding:10px 16px;border:1px solid var(--gold);border-radius:var(--radius-sm);display:none;max-width:calc(100% - 24px);text-align:center}
 .toast.show{display:block}
@@ -695,6 +703,7 @@ html.fx-advanced #riskModal{background:rgba(13,13,13,.96)}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
 <body>
+<div class="watermark" aria-hidden="true"></div>
 <!-- 首页公告弹窗：读取 esdata/notice.txt，文件不存在或为空则不弹出 -->
 <div class="modal-backdrop" id="noticeModal" style="z-index:2147483602">
   <div class="modal" role="dialog" aria-modal="true">
@@ -739,7 +748,7 @@ html.z-skip-intro #zIntro{display:none !important}
 
 /* ===== 顶部悬挂小喇叭公告条（读取 importantmessages.txt，不随页面滚动） ===== */
 .horn-bar{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:10px;
-  background:rgba(19,24,35,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  background:rgba(19,24,35,.92);
   border-bottom:1px solid var(--line);padding:9px 14px 9px 56px}
 .horn-icon{flex:none;font-size:15px}
 .horn-track{flex:1;overflow:hidden;min-width:0}
@@ -797,7 +806,7 @@ body.horn-on{padding-top:42px}
     <div id="zZ">ES</div>
   </div>
   <button id="zEnterBtn" type="button">进入首页</button>
-  <div id="zCopyright">© 2026 ES服务器 · 保留所有权利</div>
+  <div id="zCopyright">© 6485 · 保留所有权利</div>
 </div>
 
 <!-- 顶部悬挂小喇叭公告条：读取 esdata/importantmessages.txt，缺失/为空则隐藏 -->
@@ -814,8 +823,8 @@ body.horn-on{padding-top:42px}
     <h2>欢迎来到 ES 服务器</h2>
     <p>简洁、稳定、自由探索。欢迎来到ES服务器唯一官方网站</p>
     <div class="facts">
-      <div class="fact"><small>服务端核心</small><strong>Paper&Geyser</strong></div>
-      <div class="fact"><small>服务器版本</small><strong>Java Edition1.21.11</strong></div>
+      <div class="fact"><small>服务端核心</small><strong>Purpur&Geyser</strong></div>
+      <div class="fact"><small>服务器版本</small><strong>Java Edition26.3</strong></div>
       <div class="fact"><small>客户端兼容</small><strong>Java Edition1.7 – 26.4&Bedrock Edition26.50以上但不包括快照</strong></div>
     </div>
   </div>
@@ -935,19 +944,20 @@ body.horn-on{padding-top:42px}
   <div class="staff-grid" id="staffList"></div>
 </section>
 </main>
-<footer><span>© 2026 ES SERVER · 保留所有权利</span><span>　|　</span><span>QQ交流群：659118278</span></footer>
+<footer><span>© 6485 · 保留所有权利</span><span>　|　</span><span>QQ交流群：659118278</span></footer>
 <button class="nav-burger" id="navBurger" aria-label="菜单"><span></span><span></span><span></span></button>
 <div class="nav-drawer-mask" id="navMask"></div>
 <aside class="nav-drawer" id="navDrawer" aria-label="导航菜单">
   <div class="drawer-head"><h3>菜单</h3><button id="navDrawerClose" aria-label="关闭">✕</button></div>
   <div class="drawer-buttons" id="drawerButtons"></div>
+  <div class="drawer-credit">网站由依旧4点半提供</div>
 </aside>
 <nav class="bottom-nav" id="bottomNav">
   <div class="nav-buttons" id="navButtons"></div>
 </nav>
 <div class="modal-backdrop" id="fileModal"><div class="modal" id="fileModalBox" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3 id="modalTitle">资料内容</h3><span style="font-size:11px;color:var(--muted)">TXT VIEWER</span></div><div class="modal-body" id="modalContent"></div><div class="dialog-actions"><button id="closeFile">关闭</button></div></div></div>
 <div class="modal-backdrop" id="offlineModal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3>服务器暂时关闭</h3><span style="font-size:11px;color:var(--muted)">MAINTENANCE</span></div><div class="modal-body">服务器当前处于离线状态，属于<strong>正常维护 / 例行休整</strong>，并非永久关闭。<br>请稍后再尝试进入服务器，感谢你的理解与支持。</div><div class="dialog-actions"><button id="closeOffline">我知道了</button></div></div></div>
-<div id="riskModal" role="dialog" aria-modal="true"><svg class="risk-warn" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><p class="risk-text">你正在前往第三方网站，第三方网站不受本站控制，所以可能出现一些风险（钓鱼，病毒）请加以辨认是否是你要前往的网站</p><div class="risk-addr-label">前往地址</div><div class="risk-addr" id="riskTargetUrl">—</div><div class="risk-target-name" id="riskTargetName">第三方网页</div><div class="risk-btns"><button id="riskCancel">不前往</button><button id="riskConfirm">前往</button></div><div class="risk-copy">© 2026 ES服务器 · 保留所有权利</div></div>
+<div id="riskModal" role="dialog" aria-modal="true"><svg class="risk-warn" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><p class="risk-text">你正在前往第三方网站，第三方网站不受本站控制，所以可能出现一些风险（钓鱼，病毒）请加以辨认是否是你要前往的网站</p><div class="risk-addr-label">前往地址</div><div class="risk-addr" id="riskTargetUrl">—</div><div class="risk-target-name" id="riskTargetName">第三方网页</div><div class="risk-btns"><button id="riskCancel">不前往</button><button id="riskConfirm">前往</button></div><div class="risk-copy">© 6485 · 保留所有权利</div></div>
 <div class="toast" id="toast"></div>
 <script>
 /*
@@ -960,6 +970,8 @@ const fileModal = $("fileModal"), fileModalBox = $("fileModalBox");
 function toast(message){const t=$("toast");t.textContent=message;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2600)}
 function showModal(el){el.classList.add("show")}
 function hideModal(el){el.classList.remove("show")}
+var pendingMailUrl="";
+function askJumpExternal(url,name){ pendingMailUrl=url; $("riskTargetName").textContent=name; $("riskTargetUrl").textContent=url; showModal($("riskModal")); }
 function escapeHtml(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];})}
 async function fileExists(file){
   const url = DATA_BASE + encodeURIComponent(file);
@@ -1041,6 +1053,8 @@ function goNav(p){
   closeDrawer();
   switchPage(p.id);
 }
+// 服务器状态监测：外部第三方网站，点击经二次确认后新窗口打开
+const STATUS_EXTERNAL_URL='https://mcsrvstat.us/server/play.simpfun.cn:36242';
 function buildNav(){
   PAGES.forEach(p=>{
     var b1=document.createElement("button"); b1.dataset.page=p.id; b1.textContent=p.label;
@@ -1051,6 +1065,16 @@ function buildNav(){
     b2.onclick=()=>goNav(p);
     $("drawerButtons").appendChild(b2);
   });
+  // 外链：服务器状态监测（其他网站，已长期未维护）
+  var extLabel='服务器状态监测';
+  var e1=document.createElement("button"); e1.className="nav-ext";
+  e1.innerHTML='<span class="nav-item-wrap"><span class="nav-label">'+escapeHtml(extLabel)+'</span><span class="nav-warn">⚠ 其他网站</span></span>';
+  e1.onclick=()=>askJumpExternal(STATUS_EXTERNAL_URL,extLabel);
+  $("navButtons").appendChild(e1);
+  var e2=document.createElement("button"); e2.className="nav-ext";
+  e2.innerHTML='<span class="nav-label">'+escapeHtml(extLabel)+'</span><span class="nav-warn">⚠ 其他网站</span><span class="nav-deprecated">该网站长期未被维护，部分功能无法使用</span><span class="nav-ai">AI人机验证</span><span class="nav-gen">疑似AI生成</span><span class="nav-risk">疑似高风险网站</span>';
+  e2.onclick=()=>askJumpExternal(STATUS_EXTERNAL_URL,extLabel);
+  $("drawerButtons").appendChild(e2);
 }
 let drawerSide="left"; // 默认左侧（触屏无指针时保持手机从左滑出）
 function setBurgerSide(side){
@@ -1110,9 +1134,15 @@ $("riskCancel").onclick=()=>hideModal($("riskModal"));
 /* ========== 实时在线人数折线图 ========== */
 (function(){
   var SERVER_ADDR = 'play.simpfun.cn:36242';
-  var API_URL = 'https://api.mcsrvstat.us/3/' + encodeURIComponent(SERVER_ADDR);
+  var ENC = encodeURIComponent(SERVER_ADDR);
+  // 人数数据源：主用 mcstatus.io（识别更准），失败/超时回退 mcsrvstat.us
+  var SOURCES = [
+    'https://api.mcstatus.io/v2/status/java/' + ENC,
+    'https://api.mcsrvstat.us/3/' + ENC
+  ];
+  var FETCH_TIMEOUT = 6000;
   var MAX_POINTS = 60;
-  var INTERVAL = 15000;
+  var INTERVAL = 5000;
 
   var timeLabels = [];
   var onlineData = [];
@@ -1183,42 +1213,60 @@ $("riskCancel").onclick=()=>hideModal($("riskModal"));
     return h + ':' + m + ':' + s;
   }
 
+  function normalize(json){
+    var pl = (json && json.players) ? json.players : null;
+    return { online: !!(json && json.online), onlineNum: pl ? (pl.online||0) : 0, max: pl ? (pl.max||0) : 0 };
+  }
+
+  function fetchSource(url){
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, FETCH_TIMEOUT) : null;
+    var opt = { cache: 'no-store' };
+    if(ctrl) opt.signal = ctrl.signal;
+    return fetch(url, opt).then(function(res){ if(timer) clearTimeout(timer); return res.json(); });
+  }
+
+  function handleOk(r){
+    document.getElementById('liveOnline').textContent = r.onlineNum;
+    document.getElementById('liveMax').textContent = r.max || '--';
+    var statusEl = document.getElementById('liveStatus');
+    statusEl.textContent = r.online ? '运行中' : '离线';
+    statusEl.className = r.online ? 'online' : 'offline';
+
+    // 进入页面检测到服务器明确离线（非查询失败）：弹出正常维护提示，仅弹一次
+    if(r.online===false && !offlineNotified){
+      offlineNotified=true;
+      var om=$("offlineModal"); if(om) showModal(om);
+    }
+
+    timeLabels.push(getTimeLabel());
+    onlineData.push(r.onlineNum);
+    if(timeLabels.length > MAX_POINTS){ timeLabels.shift(); onlineData.shift(); }
+    if(chart) chart.update('none');
+  }
+
+  function handleFail(){
+    document.getElementById('liveOnline').textContent = '--';
+    document.getElementById('liveMax').textContent = '--';
+    var statusEl = document.getElementById('liveStatus');
+    statusEl.textContent = '\u67e5\u8be2\u5931\u8d25';
+    statusEl.className = 'offline';
+    var lastVal = onlineData.length > 0 ? onlineData[onlineData.length - 1] : 0;
+    timeLabels.push(getTimeLabel());
+    onlineData.push(lastVal);
+    if(timeLabels.length > MAX_POINTS){ timeLabels.shift(); onlineData.shift(); }
+    if(chart) chart.update('none');
+  }
+
   function fetchPlayerCount(){
-    fetch(API_URL, { cache: 'no-store' })
-      .then(function(res){ return res.json(); })
-      .then(function(json){
-        var online = (json.online && json.players) ? json.players.online : 0;
-        var max = (json.players && json.players.max) ? json.players.max : 0;
-
-        document.getElementById('liveOnline').textContent = online;
-        document.getElementById('liveMax').textContent = max || '--';
-        var statusEl = document.getElementById('liveStatus');
-        statusEl.textContent = json.online ? '运行中' : '离线';
-        statusEl.className = json.online ? 'online' : 'offline';
-
-        // 进入页面检测到服务器明确离线（非查询失败）：弹出正常维护提示，仅弹一次
-        if(json.online===false && !offlineNotified){
-          offlineNotified=true;
-          var om=$("offlineModal"); if(om) showModal(om);
-        }
-
-        timeLabels.push(getTimeLabel());
-        onlineData.push(online);
-        if(timeLabels.length > MAX_POINTS){ timeLabels.shift(); onlineData.shift(); }
-        if(chart) chart.update('none');
-      })
-      .catch(function(){
-        document.getElementById('liveOnline').textContent = '--';
-        document.getElementById('liveMax').textContent = '--';
-        var statusEl = document.getElementById('liveStatus');
-        statusEl.textContent = '\u67e5\u8be2\u5931\u8d25';
-        statusEl.className = 'offline';
-        var lastVal = onlineData.length > 0 ? onlineData[onlineData.length - 1] : 0;
-        timeLabels.push(getTimeLabel());
-        onlineData.push(lastVal);
-        if(timeLabels.length > MAX_POINTS){ timeLabels.shift(); onlineData.shift(); }
-        if(chart) chart.update('none');
-      });
+    var idx = 0;
+    function tryNext(){
+      if(idx >= SOURCES.length){ handleFail(); return; }
+      fetchSource(SOURCES[idx])
+        .then(function(json){ handleOk(normalize(json)); })
+        .catch(function(){ idx++; tryNext(); });
+    }
+    tryNext();
   }
 
   window.fetchPlayerCount = fetchPlayerCount;
@@ -1245,9 +1293,8 @@ $("riskCancel").onclick=()=>hideModal($("riskModal"));
 (function latencyTest(){
   // 测速节点列表（5-7 个，可按需增减 url）；就近、可跨域发起请求的公开资源
   var NODES = [
-    // 本机 WiFi 直连服务器：当前设备（WiFi）到 play.simpfun.cn:36242 的 HTTP 往返
-    // Paper 服务器端口对 GET 请求会回状态 JSON，故可直接测出真实往返延迟
-    { name: '本机 WiFi · 直连服务器', url: 'http://play.simpfun.cn:36242/' },
+    // 本机 WiFi 到 bing.com 的 HTTP 往返延迟
+    { name: '本机 WiFi · bing.com', url: 'https://www.bing.com/favicon.ico' },
     { name: '电信 · 华东', url: 'https://www.qq.com/favicon.ico' },
     { name: '电信 · 华南', url: 'https://www.baidu.com/favicon.ico' },
     { name: '移动 · 华东', url: 'https://www.163.com/favicon.ico' },
@@ -1625,11 +1672,11 @@ loadFiles();
   var list=$("staffList"); if(!list) return;
   // 在此维护管理员信息：name 昵称 / role 职位 / desc 简介 / img 头像文件名
   var STAFF=[
-    { name:'仅暗恋', role:'服主', desc:'负责服务器整体规划与核心决策。', img:'staff1.png' },
-    { name:'新泽', role:'插件策划兼OP', desc:'负责服务器插件测试和维护服务器。', img:'staff2.png' },
-    { name:'甘蔗', role:'OP', desc:'不清楚', img:'staff3.png' },
-    { name:'荷祉', role:'OP（不清楚）', desc:'不清楚', img:'staff4.png' },
-    { name:'LzHuanyi', role:'群管理', desc:'不清楚', img:'staff5.png' }
+    { name:"仅暗恋", role:"服主", desc:"负责服务器整体规划与核心决策。", img:"esdata/staff1.png" },
+    { name:"新泽", role:"插件策划兼OP", desc:"负责服务器插件测试和维护服务器。", img:"esdata/staff2.png" },
+    { name:"甘蔗", role:"OP", desc:"不清楚", img:"esdata/staff3.png" },
+    { name:"荷祉", role:"OP（不清楚）", desc:"不清楚", img:"esdata/staff4.png" },
+    { name:"LzHuanyi", role:"群管理", desc:"不清楚", img:"esdata/staff5.png" }
   ];
   list.innerHTML=STAFF.map(function(s){
     return '<div class="staff-card">'+
