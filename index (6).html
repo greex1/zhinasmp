@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>请选择服务器</title>
+<style>
+:root{--bg:#0b0e14;--panel:#131823;--panel2:#192130;--text:#f3f4f6;--muted:#9ca3af;--line:#1f2937;--gold:#eab308;--red:#f87171;--radius:16px;--radius-sm:12px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 700px at 50% -10%,#1b2233 0%,var(--bg) 60%);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+.wrap{width:min(380px,100%);text-align:left}
+h1{margin:0 0 8px;font-size:26px;text-align:center}
+.sub{margin:0 0 28px;color:var(--muted);font-size:13px;letter-spacing:1px;text-align:center}
+.list{display:flex;flex-direction:column;gap:16px}
+.server{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;color:var(--text);text-align:left;transition:border-color .15s,background .15s}
+.server:hover{border-color:var(--gold);background:var(--panel2)}
+.server .name{font-size:19px;font-weight:800;display:inline-flex;align-items:center;gap:10px}
+.server .desc{color:var(--muted);font-size:13px;text-align:left}
+.beta{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;color:var(--red);border:1px solid var(--red);border-radius:999px;padding:2px 10px;line-height:1.4}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>请选择服务器</h1>
+  <p class="sub">SELECT SERVER</p>
+  <div class="list">
+    <a class="server" href="ESserver.html">
+      <span class="name">ES 服务器 <span class="beta">beta</span></span>
+      <span class="desc">进入 ES 服务器主页</span>
+    </a>
+    <a class="server" href="Zserver.html">
+      <span class="name">Z 服务器</span>
+      <span class="desc">进入 Z 服务器主页</span>
+    </a>
+  </div>
+</div>
+</body>
+</html>
