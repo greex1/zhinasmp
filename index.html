@@ -91,7 +91,10 @@ h1{margin:0 0 8px;font-size:26px;text-align:center}
   function submit(){
     var pin=input.value.trim();
     var expect=document.querySelector('.server[href="'+pendingUrl+'"]').getAttribute("data-pin");
-    if(pin===expect){ location.href=pendingUrl; }
+    if(pin===expect){
+      sessionStorage.setItem('mc_gate','1');
+      location.href=pendingUrl;
+    }
     else { err.hidden=false; input.select(); }
   }
   ok.addEventListener("click",submit);
