@@ -38,6 +38,17 @@ h1{margin:0 0 8px;font-size:26px;text-align:center}
 .pin-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
 .pin-actions button{padding:9px 18px;border:1px solid var(--line);border-radius:var(--radius-sm);background:transparent;color:var(--text);font-weight:700;cursor:pointer}
 .pin-actions #pinOk{background:var(--gold);border-color:var(--gold);color:#111}
+/* 滑块人机验证弹窗 */
+.slide-mask{position:fixed;inset:0;z-index:21;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px}
+.slide-mask[hidden]{display:none}
+.slide-box{width:min(380px,100%);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:14px}
+.slide-box h3{margin:0;font-size:17px;color:#fff;text-align:center}
+.slide-tip{margin:0;color:var(--muted);font-size:12.5px;text-align:center}
+.slide-track{position:relative;height:46px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;user-select:none;-webkit-user-select:none}
+.slide-track .track-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;letter-spacing:1px;pointer-events:none}
+.slide-handle{position:absolute;top:0;left:0;height:44px;width:46px;background:var(--gold);color:#111;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-weight:800;cursor:grab;touch-action:none}
+.slide-handle:active{cursor:grabbing}
+.slide-err{margin:0;color:var(--red);font-size:12.5px;text-align:center}
 </style>
 </head>
 <body>
@@ -69,6 +80,17 @@ h1{margin:0 0 8px;font-size:26px;text-align:center}
     </div>
   </div>
 </div>
+<div class="slide-mask" id="slideMask" hidden>
+  <div class="slide-box" role="dialog" aria-modal="true">
+    <h3>人机验证</h3>
+    <p class="slide-tip">拖动滑块完成验证</p>
+    <div class="slide-track" id="slideTrack">
+      <span class="track-text" id="trackText">向右拖动滑块</span>
+      <div class="slide-handle" id="slideHandle">→</div>
+    </div>
+    <p class="slide-err" id="slideErr" hidden>验证未通过，请按自然轨迹重新拖动</p>
+  </div>
+</div>
 <script>
 (function(){
   var mask=document.getElementById("pinMask"),
@@ -76,9 +98,16 @@ h1{margin:0 0 8px;font-size:26px;text-align:center}
       err=document.getElementById("pinErr"),
       ok=document.getElementById("pinOk"),
       cancel=document.getElementById("pinCancel"),
+      slideMask=document.getElementById("slideMask"),
+      track=document.getElementById("slideTrack"),
+      handle=document.getElementById("slideHandle"),
+      trackText=document.getElementById("trackText"),
+      slideErr=document.getElementById("slideErr"),
       pendingUrl=null;
+
   function openPin(){ err.hidden=true; input.value=""; mask.hidden=false; input.focus(); }
   function closePin(){ mask.hidden=true; pendingUrl=null; }
+
   document.querySelectorAll(".server").forEach(function(card){
     card.addEventListener("click",function(e){
       e.preventDefault();
@@ -88,13 +117,78 @@ h1{margin:0 0 8px;font-size:26px;text-align:center}
   });
   cancel.addEventListener("click",closePin);
   mask.addEventListener("click",function(e){ if(e.target===mask) closePin(); });
+
+  // ===== 滑块人机验证：轨迹笔直且无停顿判为机器，拦截；有曲度或停顿判为人，放行 =====
+  var MAX_X=0, dragging=false, startX=0, points=[];
+  var Y_THRESHOLD=6, PAUSE_MS=120, MIN_POINTS=5;
+
+  function resetSlide(){
+    handle.style.left="0px";
+    trackText.hidden=false;
+    points=[]; dragging=false;
+  }
+  function openSlide(){
+    slideErr.hidden=true;
+    resetSlide();
+    mask.hidden=true;
+    slideMask.hidden=false;
+    requestAnimationFrame(function(){
+      MAX_X=track.offsetWidth-handle.offsetWidth;
+    });
+  }
+  slideMask.addEventListener("click",function(e){ if(e.target===slideMask){ slideMask.hidden=true; pendingUrl=null; } });
+
+  handle.addEventListener("pointerdown",function(e){
+    e.preventDefault();
+    dragging=true;
+    startX=e.clientX;
+    points=[{x:e.clientX,y:e.clientY,t:Date.now()}];
+    slideErr.hidden=true;
+    if(handle.setPointerCapture) handle.setPointerCapture(e.pointerId);
+  });
+  handle.addEventListener("pointermove",function(e){
+    if(!dragging) return;
+    var dx=e.clientX-startX;
+    var hx=Math.max(0,Math.min(MAX_X,dx));
+    handle.style.left=hx+"px";
+    points.push({x:e.clientX,y:e.clientY,t:Date.now()});
+    if(hx>=MAX_X-4) trackText.hidden=true;
+  });
+  function endDrag(){
+    if(!dragging) return;
+    dragging=false;
+    var hx=parseFloat(handle.style.left)||0;
+    if(hx < MAX_X-4){ resetSlide(); return; } // 没拖到底，弹回
+    evaluate();
+  }
+  handle.addEventListener("pointerup",endDrag);
+  handle.addEventListener("pointercancel",endDrag);
+
+  function evaluate(){
+    if(points.length<MIN_POINTS){ fail(); return; }
+    var ys=points.map(function(p){return p.y;});
+    var rangeY=Math.max.apply(null,ys)-Math.min.apply(null,ys);
+    var paused=false;
+    for(var i=1;i<points.length;i++){
+      if(points[i].t-points[i-1].t>PAUSE_MS){ paused=true; break; }
+    }
+    var curved=rangeY>Y_THRESHOLD;
+    var human=curved||paused; // 有曲度或有停顿 → 放行
+    if(human) pass(); else fail();
+  }
+  function fail(){
+    slideErr.hidden=false;
+    resetSlide();
+  }
+  function pass(){
+    sessionStorage.setItem('mc_gate','1');
+    location.href=pendingUrl;
+  }
+
   function submit(){
     var pin=input.value.trim();
     var expect=document.querySelector('.server[href="'+pendingUrl+'"]').getAttribute("data-pin");
-    if(pin===expect){
-      sessionStorage.setItem('mc_gate','1');
-      location.href=pendingUrl;
-    }
+    if(pin===expect){ openSlide(); }
     else { err.hidden=false; input.select(); }
   }
   ok.addEventListener("click",submit);
