@@ -37,10 +37,10 @@
 :root{--bg:#0b0e14;--panel:rgba(19,24,35,.5);--panel2:rgba(25,33,48,.5);--text:#f3f4f6;--muted:#9ca3af;--line:#1f2937;--red:#f87171;--green:#34d399;--gold:#eab308;--gold-soft:#f5c518;--hover:#192130;--radius:16px;--radius-sm:12px;--shadow:0 18px 60px #0009}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scrollbar-gutter:stable}
-body{margin:0;background:var(--bg) url("esdata/helloz.webp") center/cover fixed no-repeat;color:var(--text);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .2s,color .2s}
-body::before{content:"";position:fixed;inset:0;background:rgba(11,14,20,.82);z-index:-1;pointer-events:none}
+body{margin:0;background:var(--bg) url("chinasmp/helloz.webp") center/cover fixed no-repeat;color:var(--text);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .2s,color .2s}
+body::before{content:"";position:fixed;inset:0;background:rgba(11,14,20,.55);z-index:-1;pointer-events:none}
 /* 全站斜向水印：灰色半透明，层级在板块与 tab 栏之下 */
-.watermark{position:fixed;inset:0;z-index:1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180'%3E%3Ctext x='150' y='90' transform='rotate(-30 150 90)' text-anchor='middle' fill='%239ca3af' fill-opacity='0.10' font-size='15' font-family='system-ui,sans-serif'%3E网页由依旧4点半提供%3C/text%3E%3C/svg%3E");background-repeat:repeat}
+.watermark{position:fixed;inset:0;z-index:1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180'%3E%3Ctext x='150' y='90' transform='rotate(-30 150 90)' text-anchor='middle' fill='%239ca3af' fill-opacity='0.06' font-size='15' font-family='system-ui,sans-serif'%3E网页由依旧4点半提供%3C/text%3E%3C/svg%3E");background-repeat:repeat}
 header.top-wrap,main,footer{position:relative;z-index:2}
 .bottom-nav{position:relative;z-index:2}
 .drawer-credit{margin-top:auto;padding-top:16px;color:var(--muted);font-size:12px;letter-spacing:1px;text-align:center}
@@ -181,13 +181,13 @@ footer{border-top:1px solid var(--line);padding:22px 12px 100px;text-align:cente
 @media(max-width:650px){.player-panel{padding:16px}.player-stats{flex-direction:column}.player-stat{min-width:0}.chart-wrap{height:200px}.player-panel .panel-head{flex-direction:column;align-items:flex-start}}
 
 /* =========================================================
-   高级动效（左上角勾选后启用）：背景换成 esdata/111.png；
+   高级动效（左上角勾选后启用）：背景换成 chinasmp/111.png；
    所有黑/白板块变透明 + 高斯模糊(强档≈70%)；形状仍为锐利四边形(border-radius:0 已全局强制)；
    文字变偏灰；在线人数栏显示三个由浅绿到亮绿、自下而上排列的无杆箭头。
    ========================================================= */
 /* 背景图（高级动效开启时，页面底图换为 111.png，fixed 铺满） */
 html.fx-advanced body{
-  background-image:url("esdata/111.png");
+  background-image:url("chinasmp/111.png");
   background-size:cover;background-position:center;background-repeat:no-repeat;
   background-attachment:fixed}
 
@@ -301,7 +301,7 @@ html.fx-advanced .bottom-nav::before,
 html.fx-advanced .toast::before{
   content:""; position:absolute; left:-30px; right:-30px; top:-30px; bottom:-30px;
   z-index:-1; pointer-events:none;
-  background-image:url("esdata/111.png");
+  background-image:url("chinasmp/111.png");
   background-size:cover; background-position:center; background-repeat:no-repeat;
   background-attachment:fixed;
   -webkit-filter:blur(21px) saturate(120%); filter:blur(21px) saturate(120%)}
