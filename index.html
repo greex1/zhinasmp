@@ -23,6 +23,18 @@ h1{margin:0 0 8px;font-size:26px;text-align:center}
 .watermark{position:fixed;inset:0;z-index:1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180'%3E%3Ctext x='150' y='90' transform='rotate(-30 150 90)' text-anchor='middle' fill='%239ca3af' fill-opacity='0.06' font-size='15' font-family='system-ui,sans-serif'%3E网页由依旧4点半提供%3C/text%3E%3C/svg%3E");background-repeat:repeat}
 .wrap{position:relative;z-index:2}
 .credit{margin:22px 0 0;text-align:center;color:var(--muted);font-size:12px;letter-spacing:1px}
+/* PIN 入口校验弹窗 */
+.pin-mask{position:fixed;inset:0;z-index:20;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px}
+.pin-mask[hidden]{display:none}
+.pin-box{width:min(380px,100%);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 18px;display:flex;flex-direction:column;gap:12px}
+.pin-box h3{margin:0;font-size:17px;color:#fff;text-align:center}
+.pin-tip{margin:0;color:var(--muted);font-size:12.5px;text-align:center}
+.pin-box input{width:100%;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--text);font-size:15px;outline:none;text-align:center;letter-spacing:2px}
+.pin-box input:focus{border-color:var(--gold)}
+.pin-err{margin:0;color:var(--red);font-size:12.5px;text-align:center}
+.pin-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
+.pin-actions button{padding:9px 18px;border:1px solid var(--line);border-radius:var(--radius-sm);background:transparent;color:var(--text);font-weight:700;cursor:pointer}
+.pin-actions #pinOk{background:var(--gold);border-color:var(--gold);color:#111}
 </style>
 </head>
 <body>
@@ -31,16 +43,57 @@ h1{margin:0 0 8px;font-size:26px;text-align:center}
   <h1>请选择服务器</h1>
   <p class="sub">SELECT SERVER</p>
   <div class="list">
-    <a class="server" href="ESserver.html">
+    <a class="server" href="ESserver.html" data-pin="4321">
       <span class="name">ES 服务器 <span class="status-ok">可正常访问</span> <span class="beta">beta</span></span>
       <span class="desc">进入 ES 服务器主页</span>
     </a>
-    <a class="server" href="Zserver.html">
+    <a class="server" href="Zserver.html" data-pin="1234">
       <span class="name">Z 服务器 <span class="status-ok">可正常访问</span></span>
       <span class="desc">进入 Z 服务器主页</span>
     </a>
   </div>
   <p class="credit">网站由依旧4点半提供</p>
 </div>
+<div class="pin-mask" id="pinMask" hidden>
+  <div class="pin-box" role="dialog" aria-modal="true">
+    <h3>进入服务器</h3>
+    <p class="pin-tip">PIN 码获取渠道：群公告</p>
+    <input id="pinInput" type="text" inputmode="numeric" autocomplete="off" placeholder="请输入 PIN 码">
+    <p class="pin-err" id="pinErr" hidden>PIN 码错误，请重试</p>
+    <div class="pin-actions">
+      <button id="pinCancel">取消</button>
+      <button id="pinOk">确认</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var mask=document.getElementById("pinMask"),
+      input=document.getElementById("pinInput"),
+      err=document.getElementById("pinErr"),
+      ok=document.getElementById("pinOk"),
+      cancel=document.getElementById("pinCancel"),
+      pendingUrl=null;
+  function openPin(){ err.hidden=true; input.value=""; mask.hidden=false; input.focus(); }
+  function closePin(){ mask.hidden=true; pendingUrl=null; }
+  document.querySelectorAll(".server").forEach(function(card){
+    card.addEventListener("click",function(e){
+      e.preventDefault();
+      pendingUrl=card.getAttribute("href");
+      openPin();
+    });
+  });
+  cancel.addEventListener("click",closePin);
+  mask.addEventListener("click",function(e){ if(e.target===mask) closePin(); });
+  function submit(){
+    var pin=input.value.trim();
+    var expect=document.querySelector('.server[href="'+pendingUrl+'"]').getAttribute("data-pin");
+    if(pin===expect){ location.href=pendingUrl; }
+    else { err.hidden=false; input.select(); }
+  }
+  ok.addEventListener("click",submit);
+  input.addEventListener("keydown",function(e){ if(e.key==="Enter") submit(); });
+})();
+</script>
 </body>
 </html>
