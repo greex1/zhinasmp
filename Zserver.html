@@ -6,6 +6,16 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>
+/* ===== 入口门禁：未经过 index.html 直接进入主页则弹回入口 ===== */
+(function entryGate(){
+  var passed = sessionStorage.getItem('mc_gate')==='1';
+  var ref = document.referrer || '';
+  if(!passed && ref.indexOf('index.html')<0){
+    location.replace('index.html');
+  }
+})();
+</script>
+<script>
 /* ===== 强制清除缓存（页面最早期执行） ===== */
 (function clearCacheOnLoad(){
   // 1. 注销所有 Service Worker，避免 SW 拦截返回旧版本
@@ -2181,25 +2191,56 @@ loadFiles();
 
 /* ===== 存档领取：领取码校验 + 开放开关 ===== */
 (function saveClaim(){
-  var SAVE_RELEASED = 1;   // ← 开放开关：0=未开放（按钮灰色不可点），1=已开放（可下载）
+  var SAVE_RELEASED = 1;   // ← 开放开关：0=未开放（按钮灰色不可点），1=已开放（可下载）。测试完改回 0 即可关闭
   var SAVE_PIN  = "Zteam1234*";
   var SAVE_FILE = "chinasmp/save.zip";
   var input=$("savePin"), btn=$("saveBtn"), err=$("saveErr"), tip=$("saveTip");
   if(!input||!btn) return;
+  var ERR_PIN="领取码错误，请重试";
   function refresh(){
     var opened = SAVE_RELEASED===1;
     var matched = input.value.trim()===SAVE_PIN;
     btn.disabled = !(opened && matched);
     err.hidden = true;
+    err.textContent = ERR_PIN;
     tip.hidden = opened;
   }
   input.addEventListener("input",refresh);
-  btn.addEventListener("click",function(){
+  btn.addEventListener("click",async function(){
     if(SAVE_RELEASED!==1){ err.hidden=true; tip.hidden=false; return; }
     if(input.value.trim()!==SAVE_PIN){ err.hidden=false; return; }
-    var a=document.createElement("a");
-    a.href=SAVE_FILE; a.download=""; a.style.display="none";
-    document.body.appendChild(a); a.click(); a.remove();
+    err.hidden=true;
+    btn.disabled=true; btn.textContent="正在准备…";
+    try{
+      var resp=await fetch(SAVE_FILE,{cache:"no-store"});
+      if(!resp.ok) throw {kind:"http",status:resp.status};
+      var buf=await resp.arrayBuffer();
+      var head=new Uint8Array(buf).slice(0,4);
+      var isZip=head[0]===0x50&&head[1]===0x4B; // zip 头：P K
+      if(!isZip){
+        var ct=resp.headers.get("content-type")||"";
+        var looksHtml=ct.indexOf("text/html")>=0 || head[0]===0x3C; // '<' 兜底网页
+        throw {kind: looksHtml?"html":"bad"};
+      }
+      var blob=new Blob([buf],{type:"application/zip"});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement("a");
+      a.href=url; a.download="save.zip"; a.style.display="none";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url);},2000);
+    }catch(e){
+      err.hidden=false;
+      if(e.kind==="html"){
+        err.textContent="下载到的是网站页面而不是压缩包：说明 chinasmp/save.zip 在服务器上不存在（路径、文件名或目录不符，或修改后未重新发布）";
+      }else if(e.kind==="http"){
+        err.textContent="存档文件无法访问（HTTP "+e.status+"）：请确认 chinasmp/save.zip 已上传";
+      }else{
+        err.textContent="存档文件损坏：请重新打包后再上传 chinasmp/save.zip";
+      }
+    }finally{
+      btn.disabled=!(SAVE_RELEASED===1 && input.value.trim()===SAVE_PIN);
+      btn.textContent="领取";
+    }
   });
   refresh();
 })();
