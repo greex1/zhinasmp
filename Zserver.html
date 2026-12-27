@@ -56,13 +56,7 @@ button{cursor:pointer}
 a{color:inherit}
 ::selection{background:rgba(55,224,143,.35);color:#fff}
 
-.sky{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;perspective:52vmax;perspective-origin:50% 50%;background:radial-gradient(120% 90% at 50% 0%,#143a63 0%,#0a1e3a 40%,#04080f 82%)}
-.sky-rig{position:absolute;left:50%;top:50%;width:0;height:0;transform:translateZ(52vmax);transform-style:preserve-3d}
-.sky-cube{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;animation:skySpin 150s linear infinite;will-change:transform}
-.sky-face{position:absolute;left:0;top:0;width:104vmax;height:104vmax;margin:-52vmax 0 0 -52vmax;background:#0a1626 var(--img) center/cover no-repeat;transform:rotateY(var(--ry,0deg)) translateZ(52vmax) scaleX(-1);backface-visibility:visible}
-.sky-face.sky-top{transform:rotateX(90deg) translateZ(52vmax) scaleX(-1)}
-.sky-face.sky-bottom{transform:rotateX(-90deg) translateZ(52vmax) scaleX(-1)}
-@keyframes skySpin{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+.sky{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background-color:#0a1626;background-image:url('chinasmp/211.webp'),radial-gradient(120% 90% at 50% 0%,#143a63 0%,#0a1e3a 40%,#04080f 82%);background-position:center,center;background-size:cover,cover;background-repeat:no-repeat}
 .sky-veil{position:absolute;inset:0;background:
   linear-gradient(180deg,rgba(3,6,12,.66) 0%,rgba(3,6,12,.24) 24%,rgba(3,6,12,.22) 62%,rgba(3,6,12,.78) 100%),
   repeating-linear-gradient(0deg,rgba(120,210,255,.035) 0 1px,transparent 1px 44px),
@@ -537,7 +531,6 @@ body.drawer-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate
 }
 @media(prefers-reduced-motion:reduce){
   #zIntro{display:none}
-  .sky-cube{animation:none}
   .js .reveal{opacity:1;transform:none;transition:none}
   .page.active{animation:none}
   .live-dot::after,#riskModal .risk-beacon span{animation:none}
@@ -547,14 +540,6 @@ body.drawer-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate
 </head>
 <body>
 <div class="sky" aria-hidden="true">
-  <div class="sky-rig"><div class="sky-cube">
-    <i class="sky-face" data-sky="0" style="--img:url('chinasmp/panorama_0.webp');--ry:0deg"></i>
-    <i class="sky-face" data-sky="1" style="--img:url('chinasmp/panorama_1.webp');--ry:90deg"></i>
-    <i class="sky-face" data-sky="2" style="--img:url('chinasmp/panorama_2.webp');--ry:180deg"></i>
-    <i class="sky-face" data-sky="3" style="--img:url('chinasmp/panorama_3.webp');--ry:-90deg"></i>
-    <i class="sky-face sky-top" data-sky="4" style="--img:url('chinasmp/panorama_4.webp')"></i>
-    <i class="sky-face sky-bottom" data-sky="5" style="--img:url('chinasmp/panorama_5.webp')"></i>
-  </div></div>
   <div class="sky-veil"></div>
 </div>
 <div class="watermark" aria-hidden="true"></div>
@@ -814,24 +799,6 @@ const riskModalEl = $("riskModal");
 let toastTimer = null;
 let riskTick = null, riskLeft = 5;
 let dataLoaded = false;
-
-(function skyImages(){
-  var exts = ["webp","png","jpg","jpeg"];
-  document.querySelectorAll(".sky-face").forEach(function(face){
-    var m = /url\(['"]?([^'")]+)['"]?\)/.exec(face.getAttribute("style") || "");
-    if(!m) return;
-    var base = m[1].replace(/\.[a-z0-9]+$/i, "");
-    var i = 0;
-    (function tryNext(){
-      if(i >= exts.length){ face.classList.add("sky-miss"); return; }
-      var url = base + "." + exts[i++];
-      var probe = new Image();
-      probe.onload = function(){ face.style.setProperty("--img", "url('" + url + "')"); face.classList.add("sky-ok"); };
-      probe.onerror = tryNext;
-      probe.src = url;
-    })();
-  });
-})();
 
 function toast(message){
   const t=$("toast");
