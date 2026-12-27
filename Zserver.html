@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#05080f">
 <meta name="description" content="Z服务器权威官网：服务器状态监控、延迟测速、PVP 排行榜、封禁榜与资源下载。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2308101d'/%3E%3Cpath d='M16 16h32v10H30l18 22H16V38h18L16 16z' fill='%2337e08f'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2308101d'/%3E%3Cpath d='M16 16h32v9L31 39h17v9H16v-9l17-14H16z' fill='%234cd7ff'/%3E%3C/svg%3E">
 <title>Z服务器权威官网</title>
 <script>
 (function(){
@@ -58,7 +58,7 @@ a{color:inherit}
 
 .sky{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background-color:#0a1626;background-image:url('chinasmp/211.webp'),radial-gradient(120% 90% at 50% 0%,#143a63 0%,#0a1e3a 40%,#04080f 82%);background-position:center,center;background-size:cover,cover;background-repeat:no-repeat}
 .sky-veil{position:absolute;inset:0;background:
-  linear-gradient(180deg,rgba(3,6,12,.66) 0%,rgba(3,6,12,.24) 24%,rgba(3,6,12,.22) 62%,rgba(3,6,12,.78) 100%),
+  linear-gradient(180deg,rgba(3,6,12,.7) 0%,rgba(3,6,12,.4) 24%,rgba(3,6,12,.44) 62%,rgba(3,6,12,.82) 100%),
   repeating-linear-gradient(0deg,rgba(120,210,255,.035) 0 1px,transparent 1px 44px),
   repeating-linear-gradient(90deg,rgba(120,210,255,.035) 0 1px,transparent 1px 44px)}
 body.perf-low .live-dot::after,body.perf-low #riskModal .risk-beacon span{animation:none}
@@ -304,37 +304,40 @@ body.horn-on{padding-top:42px}
 
 footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:22px 12px 28px;text-align:center;color:var(--muted);font:600 12px/1.9 var(--mono);letter-spacing:.5px}
 
-.nav-burger{display:flex;position:fixed;z-index:15;top:16px;right:16px;width:46px;height:46px;background:rgba(8,16,29,.94);border:1px solid var(--line-2);border-radius:10px;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.4);transition:border-color .18s ease,transform .18s ease}
-.nav-burger:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.nav-burger{display:flex;position:fixed;z-index:15;top:16px;right:16px;width:46px;height:46px;background:rgba(6,11,20,.96);border:1px solid rgba(76,215,255,.28);border-radius:10px;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.nav-burger:hover{border-color:var(--cyan)}
 .nav-burger.side-left{left:16px;right:auto}
 .nav-burger.side-right{right:16px;left:auto}
-.nav-burger span{width:20px;height:2px;background:#e3effc;border-radius:1px;transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
+.nav-burger span{width:20px;height:2px;background:#cfe6ff;border-radius:1px}
 body.drawer-open .nav-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 body.drawer-open .nav-burger span:nth-child(2){opacity:0}
 body.drawer-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .nav-drawer-mask{position:fixed;inset:0;z-index:15;background:rgba(2,5,12,.72);display:none}
-.nav-drawer-mask.show{display:block;animation:fadeIn .22s ease both}
-.nav-drawer{position:fixed;z-index:16;top:0;bottom:0;left:0;width:min(310px,84vw);background:linear-gradient(180deg,#081222,#040911);border-right:1px solid var(--line);transform:translateX(-100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:18px 14px;box-shadow:18px 0 50px rgba(0,0,0,.5);will-change:transform}
-.nav-drawer.side-left{left:0;right:auto;border-right:1px solid var(--line);border-left:0}
+.nav-drawer-mask.show{display:block}
+.nav-drawer{position:fixed;z-index:16;top:0;bottom:0;left:0;width:min(310px,84vw);background:linear-gradient(180deg,#060c17,#02050b);border-right:1px solid rgba(76,215,255,.22);transform:translateX(-100%);display:flex;flex-direction:column;padding:18px 14px;box-shadow:12px 0 34px rgba(0,0,0,.55)}
+.nav-drawer.side-left{left:0;right:auto;border-right:1px solid rgba(76,215,255,.22);border-left:0}
 .nav-drawer.side-left.open{transform:translateX(0)}
-.nav-drawer.side-right{left:auto;right:0;border-left:1px solid var(--line);border-right:0;transform:translateX(100%)}
+.nav-drawer.side-right{left:auto;right:0;border-left:1px solid rgba(76,215,255,.22);border-right:0;transform:translateX(100%)}
 .nav-drawer.side-right.open{transform:translateX(0)}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding:0 4px 12px;border-bottom:1px dashed var(--line)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding:0 2px}
 .drawer-head h3{margin:0;font:800 15px/1.4 var(--mono);color:var(--cyan);letter-spacing:2px}
-.drawer-head button{background:rgba(20,32,54,.7);border:1px solid var(--line);color:#e2ecfa;border-radius:8px;width:34px;height:34px;cursor:pointer;transition:border-color .18s ease,color .18s ease}
-.drawer-head button:hover{border-color:var(--red);color:var(--red)}
-.drawer-buttons{display:flex;flex-direction:column;gap:8px;overflow:auto;padding:2px;counter-reset:nav}
+.drawer-head button{background:#08101d;border:1px solid rgba(76,215,255,.24);color:#cfe4ff;border-radius:8px;width:34px;height:34px;cursor:pointer}
+.drawer-head button:hover{border-color:var(--cyan);color:#fff}
+.drawer-buttons{display:flex;flex-direction:column;gap:8px;overflow-x:hidden;overflow-y:auto;padding:1px 3px 1px 1px;counter-reset:nav;scrollbar-width:thin;scrollbar-color:rgba(76,215,255,.32) transparent}
+.drawer-buttons::-webkit-scrollbar{width:5px;height:0}
+.drawer-buttons::-webkit-scrollbar-thumb{background:rgba(76,215,255,.3);border-radius:3px}
+.drawer-buttons::-webkit-scrollbar-track{background:transparent}
 .drawer-credit{margin-top:auto;padding-top:14px;color:var(--dim);font:600 11px/1.5 var(--mono);letter-spacing:1px;text-align:center}
-.drawer-buttons button{counter-increment:nav;padding:12px 14px;border:1px solid var(--line);background:rgba(12,21,38,.7);color:#dbe7f8;font-weight:700;border-radius:10px;text-align:left;cursor:pointer;display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:2px;align-items:center;transition:border-color .18s ease,background .18s ease,transform .18s ease}
-.drawer-buttons button::before{content:counter(nav,decimal-leading-zero);grid-row:1 / span 3;font:800 12px/1 var(--mono);color:var(--dim);letter-spacing:1px}
-.drawer-buttons button > *{grid-column:2}
-.drawer-buttons button:hover{border-color:var(--line-2);background:rgba(18,32,56,.9);transform:translateX(3px)}
-.drawer-buttons button.active{background:linear-gradient(90deg,rgba(55,224,143,.2),rgba(76,215,255,.08));border-color:rgba(55,224,143,.55);color:#fff}
-.drawer-buttons button.active::before{color:var(--green)}
+.drawer-buttons button{counter-increment:nav;width:100%;min-width:0;padding:12px 14px;border:1px solid rgba(76,215,255,.16);background:#070e1a;color:#d6e4f7;font-weight:700;border-radius:10px;text-align:left;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center}
+.drawer-buttons button::before{content:counter(nav,decimal-leading-zero);grid-row:1 / span 4;font:800 12px/1 var(--mono);color:#5d7ba0;letter-spacing:1px}
+.drawer-buttons button > *{grid-column:2;min-width:0}
+.drawer-buttons button:hover{border-color:rgba(76,215,255,.45);background:#0b1830}
+.drawer-buttons button.active{background:linear-gradient(90deg,rgba(59,157,255,.26),rgba(76,215,255,.06));border-color:rgba(76,215,255,.7);color:#fff}
+.drawer-buttons button.active::before{color:#6fc4ff}
 .drawer-buttons .nav-label{font-size:14px;letter-spacing:.5px}
-.drawer-buttons .nav-warn{color:var(--amber);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
-.drawer-buttons button.active .nav-warn{color:#ffd08a}
-.nav-gen{color:var(--green);font-size:11px;font-weight:600;line-height:1.5}
+.drawer-buttons .nav-warn{color:#7cc4ff;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.drawer-buttons button.active .nav-warn{color:#a8d8ff}
+.nav-gen{color:#8fb4dd;font-size:11px;font-weight:600;line-height:1.5}
 .nav-risk{color:#ff8f6b;font-size:11px;font-weight:600;line-height:1.5}
 
 .modal-backdrop{position:fixed;inset:0;background:rgba(2,5,11,.78);z-index:20;display:none;align-items:center;justify-content:center;padding:16px}
@@ -536,6 +539,12 @@ body.drawer-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate
   .live-dot::after,#riskModal .risk-beacon span{animation:none}
   *{scroll-behavior:auto !important}
 }
+:root{--panel:transparent;--panel2:transparent;--panel-2:transparent;--slot:transparent}
+.brand,.hero,.panel-base,.player-panel,.latency-panel,.announce-panel,.banner-wrap,.submission,.piggy-card,.donate-card,.save-panel,.pvp-controls,.pvp-panel,.pvp-tier-col,.ban-card,.staff-card,.moment-card{background:transparent;box-shadow:none}
+.hero::before,.moment-card::before,.ban-card::before,.piggy-card::before{display:none}
+.eyebrow,.chart-wrap,.contact-note,.pvp-table th,.pvp-tier-head,.pvp-view-switch{background:transparent}
+.field input,.field textarea,.save-field input,.pvp-search input{box-shadow:none}
+.field input:focus,.field textarea:focus,.save-field input:focus,.pvp-search input:focus{box-shadow:0 0 0 3px rgba(76,215,255,.16)}
 </style>
 </head>
 <body>
@@ -1005,14 +1014,7 @@ function setDrawerSide(side){
 function sideFromEvent(e){ return (e.clientX!=null && e.clientX < window.innerWidth/2) ? "left" : "right"; }
 function openDrawer(side){
   var d=$("navDrawer");
-  if(side){
-    drawerSide=side;
-    setBurgerSide(side);
-
-    var other=side==="left"?"right":"left";
-    if(d.classList.contains("side-"+other)){ d.style.transition="none"; setDrawerSide(side); void d.offsetWidth; d.style.transition=""; }
-    else setDrawerSide(side);
-  }
+  if(side){ drawerSide=side; setBurgerSide(side); setDrawerSide(side); }
   d.classList.add("open"); $("navMask").classList.add("show"); document.body.classList.add("drawer-open"); $("navBurger").setAttribute("aria-expanded","true");
 }
 function closeDrawer(){ $("navDrawer").classList.remove("open"); $("navMask").classList.remove("show"); document.body.classList.remove("drawer-open"); $("navBurger").setAttribute("aria-expanded","false"); }
