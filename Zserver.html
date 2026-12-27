@@ -6,16 +6,6 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>
-/* ===== 入口门禁：未经过 index.html 直接进入主页则弹回入口 ===== */
-(function entryGate(){
-  var passed = sessionStorage.getItem('mc_gate')==='1';
-  var ref = document.referrer || '';
-  if(!passed && ref.indexOf('index.html')<0){
-    location.replace('index.html');
-  }
-})();
-</script>
-<script>
 /* ===== 强制清除缓存（页面最早期执行） ===== */
 (function clearCacheOnLoad(){
   // 1. 注销所有 Service Worker，避免 SW 拦截返回旧版本
@@ -41,10 +31,10 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0e14">
+<meta name="theme-color" content="#08090d">
 <title>Z服务器权威官网</title>
 <style>
-:root{--bg:#0b0e14;--panel:rgba(19,24,35,.5);--panel2:rgba(25,33,48,.5);--text:#f3f4f6;--muted:#9ca3af;--line:#1f2937;--red:#f87171;--green:#34d399;--gold:#eab308;--gold-soft:#f5c518;--hover:#192130;--radius:16px;--radius-sm:12px;--shadow:0 18px 60px #0009}
+:root{--bg:#08090d;--panel:rgba(19,24,35,.5);--panel2:rgba(25,33,48,.5);--text:#f3f4f6;--muted:#9ca3af;--line:#1f2937;--red:#f87171;--green:#34d399;--gold:#2f7cf6;--gold-soft:#60a5fa;--hover:#192130;--radius:16px;--radius-sm:12px;--shadow:0 18px 60px #0009}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scrollbar-gutter:stable}
 body{margin:0;background:var(--bg) url("chinasmp/helloz.webp") center/cover fixed no-repeat;color:var(--text);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .2s,color .2s}
@@ -82,7 +72,7 @@ main{width:min(1080px,calc(100% - 32px));margin:28px auto 100px}
 .file-row:hover{border-color:var(--gold)}
 .file-row span{min-width:0;overflow-wrap:anywhere}
 .open-btn{background:transparent;border:1px solid var(--line);color:var(--text);padding:8px 16px;white-space:nowrap;border-radius:var(--radius-sm);font-weight:700;font-size:13px}
-.open-btn:hover{background:var(--gold);border-color:var(--gold);color:#111}
+.open-btn:hover{background:var(--gold);border-color:var(--gold);color:#fff}
 .empty{color:var(--muted);font-size:13px;padding:14px;background:var(--panel2);border-radius:var(--radius-sm)}
 .images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%}
 .image-card{width:100%;min-width:0;padding:0;overflow:hidden;border-radius:var(--radius)}
@@ -103,7 +93,7 @@ main{width:min(1080px,calc(100% - 32px));margin:28px auto 100px}
 .bottom-nav{display:none}
 .nav-buttons{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
 .bottom-nav button{flex:0 1 auto;max-width:170px;min-width:96px;padding:10px 16px;border:1px solid var(--line);background:transparent;color:#ddd;font-weight:700;white-space:nowrap;border-radius:var(--radius-sm)}
-.bottom-nav button.active{background:var(--gold);border-color:var(--gold);color:#111}
+.bottom-nav button.active{background:var(--gold);border-color:var(--gold);color:#fff}
 /* 手机端：右上角汉堡按钮 + 左侧滑出抽屉 */
 .nav-burger{display:flex;position:fixed;z-index:15;top:14px;right:14px;width:42px;height:42px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
 .nav-burger.side-left{left:14px;right:auto}
@@ -122,9 +112,9 @@ main{width:min(1080px,calc(100% - 32px));margin:28px auto 100px}
 .drawer-head button{background:var(--panel2);border:1px solid var(--line);color:#ddd;border-radius:var(--radius-sm);width:34px;height:34px;cursor:pointer}
 .drawer-buttons{display:flex;flex-direction:column;gap:10px;overflow:auto}
 .drawer-buttons button{padding:13px 16px;border:1px solid var(--line);background:transparent;color:#ddd;font-weight:700;border-radius:var(--radius-sm);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px}
-.drawer-buttons button.active{background:var(--gold);border-color:var(--gold);color:#111}
+.drawer-buttons button.active{background:var(--gold);border-color:var(--gold);color:#fff}
 .drawer-buttons .nav-warn{color:#ef4444;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
-.drawer-buttons button.active .nav-warn{color:#111}
+.drawer-buttons button.active .nav-warn{color:#fff}
 .bottom-nav .nav-warn{color:#ef4444;font-size:11px;font-weight:600}
 .nav-gen{color:#34d399;font-size:11px;font-weight:600;line-height:1.5}
 .nav-risk{color:#fb923c;font-size:11px;font-weight:600;line-height:1.5}
@@ -270,7 +260,7 @@ html.fx-advanced .brand h1{color:#e2e2e2 !important}
 html.fx-advanced .brand p{color:#b0b0b0 !important}
 html.fx-advanced .modal-handle:before{background:rgba(255,255,255,.45) !important}
 html.fx-advanced .eyebrow{color:#f5c518 !important}
-html.fx-advanced .bottom-nav button.active{background:var(--gold) !important;color:#111 !important;
+html.fx-advanced .bottom-nav button.active{background:var(--gold) !important;color:#fff !important;
   border-color:var(--gold) !important}
 html.fx-advanced footer{background:transparent}
 
@@ -394,7 +384,7 @@ html.fx-advanced #riskModal{background:rgba(13,13,13,.96)}
 .latency-btns button{flex:1 1 120px;padding:11px 16px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel2);color:var(--text);font-weight:700;white-space:nowrap;transition:background .15s,border-color .15s}
 .latency-btns button:hover{background:var(--hover)}
 .latency-btns button:disabled{opacity:.55;cursor:progress}
-.latency-btns button.testing{background:var(--gold);border-color:var(--gold);color:#111}
+.latency-btns button.testing{background:var(--gold);border-color:var(--gold);color:#fff}
 .latency-result{margin-top:14px;padding:13px 15px;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius-sm);font-size:14px;color:var(--muted);min-height:20px;line-height:1.7}
 .latency-result b{color:var(--green);font-size:18px;font-family:ui-monospace,monospace}
 .latency-result b.warn{color:#ffb020}
@@ -433,12 +423,12 @@ html.fx-advanced #riskModal{background:rgba(13,13,13,.96)}
 .pvp-search input:focus{border-color:var(--gold)}
 .pvp-view-switch{display:inline-flex;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:3px}
 .pvp-view-btn{padding:8px 16px;background:transparent;border:1px solid transparent;border-radius:var(--radius-sm);color:var(--muted);font-weight:700;font-size:13px;white-space:nowrap}
-.pvp-view-btn.active{background:var(--gold);border-color:var(--gold);color:#111}
+.pvp-view-btn.active{background:var(--gold);border-color:var(--gold);color:#fff}
 .pvp-filter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .pvp-filter-label{font-size:11px;color:var(--muted);letter-spacing:1px;font-weight:700;flex:none}
 .pvp-tabs,.pvp-pills{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .pvp-tab{padding:6px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap}
-.pvp-tab.active{background:var(--gold);border-color:var(--gold);color:#111}
+.pvp-tab.active{background:var(--gold);border-color:var(--gold);color:#fff}
 .pvp-pill{padding:5px 11px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel2);font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
 .pvp-pill.active{outline:1px solid #fff6}
 .pvp-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
@@ -687,12 +677,12 @@ html.fx-advanced #riskModal{background:rgba(13,13,13,.96)}
 .ai-head small{font-size:11px;color:var(--muted)}
 .ai-chat{display:grid;gap:10px;padding:16px;max-height:300px;overflow:auto}
 .ai-msg{max-width:82%;padding:10px 13px;border-radius:var(--radius-sm);font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
-.ai-msg.user{justify-self:end;background:var(--gold);color:#111;font-weight:600}
+.ai-msg.user{justify-self:end;background:var(--gold);color:#fff;font-weight:600}
 .ai-msg.bot{justify-self:start;background:var(--panel2);border:1px solid var(--line);color:var(--text)}
 .ai-input-row{display:flex;gap:10px;padding:12px 16px;border-top:1px solid var(--line)}
 .ai-input-row input{flex:1;min-width:0;padding:11px 12px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--text);outline:none}
 .ai-input-row input:focus{border-color:var(--gold)}
-.ai-input-row button{flex:none;padding:11px 18px;border:0;border-radius:var(--radius-sm);background:var(--gold);color:#111;font-weight:700}
+.ai-input-row button{flex:none;padding:11px 18px;border:0;border-radius:var(--radius-sm);background:var(--gold);color:#fff;font-weight:700}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
@@ -710,7 +700,7 @@ html.fx-advanced #riskModal{background:rgba(13,13,13,.96)}
 
 <style>
 /* ===== 开场动画层（仅电脑系统播放）：Z 先单独居中 -> 斜向高光扫过（先慢后快）-> Z 向左移一点 -> 右侧「服务器官网」逐字打出 -> 整体居中 -> 进入首页按钮；安卓/iOS 由 html.z-skip-intro 直接隐藏整层 ===== */
-#zIntro{position:fixed;left:0;top:0;right:0;bottom:0;width:100%;height:100vh;height:100dvh;z-index:2147483000;background:#0b0e14;display:block;overflow:hidden}
+#zIntro{position:fixed;left:0;top:0;right:0;bottom:0;width:100%;height:100vh;height:100dvh;z-index:2147483000;background:#08090d;display:block;overflow:hidden}
 #zStage{--ox:0px;--oy:0px;position:absolute;left:50%;top:40%;display:inline-flex;flex-direction:row-reverse;align-items:center;justify-content:center;gap:min(4vw,44px);max-width:96vw;
   transform:translate(calc(-50% + var(--ox)),calc(-50% + var(--oy)));
   transition:transform .9s cubic-bezier(.22,.74,.28,1);}
@@ -724,7 +714,7 @@ html.fx-advanced #riskModal{background:rgba(13,13,13,.96)}
 #zEnterBtn{position:absolute;left:50%;top:78%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;
   transition:opacity .7s ease, background .3s ease;
   padding:12px 40px;font-size:15px;letter-spacing:3px;font-weight:600;cursor:pointer;
-  color:#111;background:var(--gold);border:1px solid var(--gold);border-radius:var(--radius-sm);}
+  color:#fff;background:var(--gold);border:1px solid var(--gold);border-radius:var(--radius-sm);}
 #zEnterBtn.show{opacity:1;pointer-events:auto;}
 #zEnterBtn.show:hover{background:var(--gold-soft);border-color:var(--gold-soft);}
 #zCopyright{position:absolute;left:50%;top:88%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;transition:opacity .7s ease;color:#8f8f8f;font-size:13px;letter-spacing:1px;white-space:nowrap;}
@@ -760,8 +750,15 @@ body.horn-on{padding-top:42px}
 .save-field input:focus{border-color:var(--gold)}
 .save-err{margin:6px 0 0;color:var(--red);font-size:12.5px}
 .save-tip{margin:6px 0 0;color:var(--muted);font-size:12.5px}
-.save-btn{margin-top:16px;width:100%;height:46px;border:0;border-radius:var(--radius-sm);background:var(--gold);color:#111;font-weight:800;font-size:15px;cursor:pointer}
+.save-btn{margin-top:16px;width:100%;height:46px;border:0;border-radius:var(--radius-sm);background:var(--gold);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
 .save-btn:disabled{background:var(--panel2);color:var(--muted);cursor:not-allowed;border:1px solid var(--line)}
+/* ===== 安装说明弹窗：蓝色序号方块 + 步骤文字 ===== */
+.install-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.install-steps li{display:flex;gap:12px;align-items:flex-start}
+.install-num{flex:none;width:26px;height:26px;border-radius:8px;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.install-steps li .step-text{font-size:14px;line-height:1.7;color:var(--text)}
+.install-retry-tip{margin:16px 0 0;color:var(--muted);font-size:12.5px;text-align:center}
+.install-retry-btn{background:var(--gold);border-color:var(--gold);color:#fff}
 
 /* ===== 首页公告轮播（读取 announce.txt，一行一条） ===== */
 .announce-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;gap:12px;align-items:center}
@@ -1030,19 +1027,29 @@ body.horn-on{padding-top:42px}
 </section>
 <section id="savePage" class="page">
   <div class="hero">
-    <div class="eyebrow">SAVE · DOWNLOAD</div>
-    <h2>存档领取</h2>
-    <p>输入正确的领取码后，即可下载服务器存档文件。</p>
+    <div class="eyebrow">RESOURCES · DOWNLOAD</div>
+    <h2>服务器资源下载</h2>
+    <p>选择需要的资源下载，按页面内的安装说明放入游戏。</p>
   </div>
   <div class="save-panel">
-    <div class="section-title">领取存档</div>
+    <div class="section-title">服务器存档</div>
     <div class="save-field">
       <label for="savePin">领取码（PIN）</label>
       <input id="savePin" type="text" autocomplete="off" placeholder="请输入领取码">
     </div>
     <p class="save-err" id="saveErr" hidden>领取码错误，请重试</p>
     <p class="save-tip" id="saveTip">存档入口暂未开放，请稍后再来</p>
-    <button id="saveBtn" class="save-btn" disabled>领取</button>
+    <button id="saveBtn" class="save-btn" disabled>领取存档</button>
+  </div>
+  <div class="save-panel">
+    <div class="section-title">服务器背景图资源包</div>
+    <div class="save-field">
+      <label for="resPin">领取码（PIN）</label>
+      <input id="resPin" type="text" autocomplete="off" placeholder="请输入领取码">
+    </div>
+    <p class="save-err" id="resErr" hidden>领取码错误，请重试</p>
+    <p class="save-tip" id="resTip">资源包暂未开放，请稍后再来</p>
+    <button id="resBtn" class="save-btn" disabled>下载资源包</button>
   </div>
 </section>
 </main>
@@ -1061,6 +1068,7 @@ body.horn-on{padding-top:42px}
 <div class="modal-backdrop" id="emailModal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3>投稿内容已复制</h3><span style="font-size:11px;color:var(--muted)">CHOOSE MAIL</span></div><div class="modal-body">请在打开的邮箱页面中新建邮件，然后将已复制的投稿内容粘贴到正文并发送。</div><div class="dialog-actions"><button id="qqMail">打开 QQ 邮箱</button><button id="163Mail">打开 163 邮箱</button><button id="cancelMail">稍后</button></div></div></div>
 <div class="modal-backdrop" id="pvpPlayerModal"><div class="modal" id="pvpPlayerBox" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3 id="pvpPlayerTitle">玩家详情</h3><span style="font-size:11px;color:var(--muted)">PVP</span></div><div class="modal-body" id="pvpPlayerContent"></div><div class="dialog-actions"><button id="closePvpPlayer">关闭</button></div></div></div>
 <div class="modal-backdrop" id="offlineModal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3>服务器暂时关闭</h3><span style="font-size:11px;color:var(--muted)">MAINTENANCE</span></div><div class="modal-body">服务器当前处于离线状态，属于<strong>正常维护 / 例行休整</strong>，并非永久关闭。<br>请稍后再尝试进入服务器，感谢你的理解与支持。</div><div class="dialog-actions"><button id="closeOffline">我知道了</button></div></div></div>
+<div class="modal-backdrop" id="installModal" style="z-index:2147483603"><div class="modal" role="dialog" aria-modal="true"><div class="modal-handle"></div><div class="modal-head"><h3 id="installTitle">安装说明</h3><span style="font-size:11px;color:var(--muted)">INSTALL</span></div><div class="modal-body"><ol class="install-steps" id="installSteps"></ol><p class="install-retry-tip">如果没有开始下载，点击蓝色按钮重新开始下载</p></div><div class="dialog-actions"><button id="installRetry" class="install-retry-btn">重新下载</button><button id="installClose">关闭</button></div></div></div>
 <div id="riskModal" role="dialog" aria-modal="true"><svg class="risk-warn" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><p class="risk-text">你正在前往第三方网站，第三方网站不受本站控制，所以可能出现一些风险（钓鱼，病毒）请加以辨认是否是你要前往的网站</p><div class="risk-addr-label">前往地址</div><div class="risk-addr" id="riskTargetUrl">—</div><div class="risk-target-name" id="riskTargetName">第三方网页</div><div class="risk-btns"><button id="riskCancel">不前往</button><button id="riskConfirm">前往</button></div><div class="risk-copy">© 6485 · 保留所有权利</div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -1135,7 +1143,7 @@ async function openText(file,name){
 }
 $("closeFile").onclick=()=>hideModal(fileModal);
 $("closeOffline").onclick=()=>hideModal($("offlineModal"));
-[fileModal,$("emailModal"),$("riskModal"),$("offlineModal")].forEach(el=>el.addEventListener("click",e=>{if(e.target===el)hideModal(el)}));
+[fileModal,$("emailModal"),$("riskModal"),$("offlineModal"),$("installModal")].forEach(el=>el.addEventListener("click",e=>{if(e.target===el)hideModal(el)}));
 fileModal.querySelector(".modal-body").addEventListener("scroll",e=>fileModalBox.classList.toggle("scrolled",e.target.scrollTop>8));
 const PAGES=[
   {id:"home",label:"首页"},
@@ -1145,7 +1153,7 @@ const PAGES=[
   {id:"pvp",label:"PVP排行"},
   {id:"ban",label:"封禁榜"},
   {id:"staff",label:"管理员团队"},
-  {id:"save",label:"存档领取"}
+  {id:"save",label:"服务器资源下载"}
 ];
 let currentPage="home";
 function switchPage(page){
@@ -2189,59 +2197,131 @@ loadFiles();
   else { window.addEventListener('load', function(){ requestAnimationFrame(boot); }); }
 })();
 
-/* ===== 存档领取：领取码校验 + 开放开关 ===== */
-(function saveClaim(){
-  var SAVE_RELEASED = 1;   // ← 开放开关：0=未开放（按钮灰色不可点），1=已开放（可下载）。测试完改回 0 即可关闭
-  var SAVE_PIN  = "Zteam1234*";
+/* ===== 服务器资源下载：存档 + 背景图资源包，各自开放开关；不做文件校验，直接下载 ===== */
+(function resourceDownload(){
+  var SAVE_RELEASED = 1;        // ← 存档下载开关：0=未开放（按钮灰色），1=已开放（可下载）。测试完改回 0 关闭
+  var RESOURCE_RELEASED = 1;    // ← 背景图资源包下载开关：0=未开放（按钮灰色），1=已开放（可下载）。测试完改回 0 关闭
+  var SAVE_HASH = "40c0bfa649334f00262981e9cdd67e0a30f89f7e0a207bc8f960b14837191aa8"; // ISEEZ666 的 SHA-256
   var SAVE_FILE = "chinasmp/save.zip";
+  var RES_HASH  = "3c536b1e0c6bb92e61da750d1251a25fb36d937e7ef6f9129cb6ea28ff3bb8b5"; // 资源包长句的 SHA-256
+  var RES_FILE  = "chinasmp/Z服务器资源包背景图.zip";
+
+  var installSteps = {
+    save: [
+      "下载完成，进入游戏存档目录 saves 文件夹",
+      "将下载到的压缩包解压至文件夹内",
+      "打开游戏，进入单人世界即可"
+    ],
+    res: [
+      "下载完成，进入游戏内",
+      "点击设置，点击资源包",
+      "将文件拖入页面内，点击“是”，点击“安装”，退出完成即可"
+    ]
+  };
+  var installTitle = { save:"存档安装说明", res:"资源包安装说明" };
+  var currentKind = "save";
+
   var input=$("savePin"), btn=$("saveBtn"), err=$("saveErr"), tip=$("saveTip");
+  var resPin=$("resPin"), resBtn=$("resBtn"), resErr=$("resErr"), resTip=$("resTip");
   if(!input||!btn) return;
   var ERR_PIN="领取码错误，请重试";
+
+  function doDownload(fileName, blob){
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url; a.download=fileName; a.style.display="none";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},3000);
+  }
+  function openInstall(kind){
+    currentKind=kind;
+    $("installTitle").textContent=installTitle[kind];
+    var ol=$("installSteps"); ol.innerHTML="";
+    installSteps[kind].forEach(function(text,i){
+      var li=document.createElement("li");
+      var num=document.createElement("span"); num.className="install-num"; num.textContent=(i+1);
+      var span=document.createElement("span"); span.className="step-text"; span.textContent=text;
+      li.appendChild(num); li.appendChild(span); ol.appendChild(li);
+    });
+    showModal($("installModal"));
+  }
+  async function fetchAndDownload(kind, fileName, fileUrl){
+    var resp=await fetch(encodeURI(fileUrl),{cache:"no-store"});
+    if(!resp.ok) throw new Error("HTTP "+resp.status);
+    var buf=await resp.arrayBuffer();
+    var blob=new Blob([buf],{type:"application/zip"});
+    doDownload(fileName, blob);
+    openInstall(kind);
+  }
+
+  async function sha256hex(str){
+    var buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+  }
+  var seqSave=0, seqRes=0;
   function refresh(){
-    var opened = SAVE_RELEASED===1;
-    var matched = input.value.trim()===SAVE_PIN;
-    btn.disabled = !(opened && matched);
-    err.hidden = true;
-    err.textContent = ERR_PIN;
-    tip.hidden = opened;
+    var opened=SAVE_RELEASED===1, resOpened=RESOURCE_RELEASED===1;
+    tip.hidden=opened; resTip.hidden=resOpened;
+    var s=++seqSave;
+    sha256hex(input.value.trim()).then(function(h){
+      if(s!==seqSave) return;
+      btn.disabled=!(opened && h===SAVE_HASH);
+      err.hidden=true; err.textContent=ERR_PIN;
+    }).catch(function(){ btn.disabled=true; });
+    var r=++seqRes;
+    sha256hex(resPin.value.trim()).then(function(h){
+      if(r!==seqRes) return;
+      resBtn.disabled=!(resOpened && h===RES_HASH);
+      resErr.hidden=true; resErr.textContent=ERR_PIN;
+    }).catch(function(){ resBtn.disabled=true; });
   }
   input.addEventListener("input",refresh);
+  resPin.addEventListener("input",refresh);
+
   btn.addEventListener("click",async function(){
     if(SAVE_RELEASED!==1){ err.hidden=true; tip.hidden=false; return; }
-    if(input.value.trim()!==SAVE_PIN){ err.hidden=false; return; }
-    err.hidden=true;
-    btn.disabled=true; btn.textContent="正在准备…";
+    var h=await sha256hex(input.value.trim());
+    if(h!==SAVE_HASH){ err.hidden=false; return; }
+    err.hidden=true; btn.disabled=true; btn.textContent="正在准备…";
     try{
-      var resp=await fetch(SAVE_FILE,{cache:"no-store"});
-      if(!resp.ok) throw {kind:"http",status:resp.status};
-      var buf=await resp.arrayBuffer();
-      var head=new Uint8Array(buf).slice(0,4);
-      var isZip=head[0]===0x50&&head[1]===0x4B; // zip 头：P K
-      if(!isZip){
-        var ct=resp.headers.get("content-type")||"";
-        var looksHtml=ct.indexOf("text/html")>=0 || head[0]===0x3C; // '<' 兜底网页
-        throw {kind: looksHtml?"html":"bad"};
-      }
-      var blob=new Blob([buf],{type:"application/zip"});
-      var url=URL.createObjectURL(blob);
-      var a=document.createElement("a");
-      a.href=url; a.download="save.zip"; a.style.display="none";
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function(){URL.revokeObjectURL(url);},2000);
+      await fetchAndDownload("save","save.zip",SAVE_FILE);
     }catch(e){
-      err.hidden=false;
-      if(e.kind==="html"){
-        err.textContent="下载到的是网站页面而不是压缩包：说明 chinasmp/save.zip 在服务器上不存在（路径、文件名或目录不符，或修改后未重新发布）";
-      }else if(e.kind==="http"){
-        err.textContent="存档文件无法访问（HTTP "+e.status+"）：请确认 chinasmp/save.zip 已上传";
-      }else{
-        err.textContent="存档文件损坏：请重新打包后再上传 chinasmp/save.zip";
-      }
+      err.hidden=false; err.textContent="存档文件无法下载：请确认 chinasmp/save.zip 已正确上传";
     }finally{
-      btn.disabled=!(SAVE_RELEASED===1 && input.value.trim()===SAVE_PIN);
-      btn.textContent="领取";
+      refresh();
+      btn.textContent="领取存档";
     }
   });
+
+  resBtn.addEventListener("click",async function(){
+    if(RESOURCE_RELEASED!==1){ resTip.hidden=false; return; }
+    var h=await sha256hex(resPin.value.trim());
+    if(h!==RES_HASH){ resErr.hidden=false; return; }
+    resErr.hidden=true; resBtn.disabled=true; resBtn.textContent="正在准备…";
+    try{
+      await fetchAndDownload("res","Z服务器资源包背景图.zip",RES_FILE);
+    }catch(e){
+      resErr.hidden=false; resErr.textContent="资源包无法下载：请确认 chinasmp/Z服务器资源包背景图.zip 已正确上传";
+    }finally{
+      refresh();
+      resBtn.textContent="下载资源包";
+    }
+  });
+
+  $("installRetry").onclick=async function(){
+    var kind=currentKind;
+    var file = kind==="save"
+      ? {name:"save.zip", url:SAVE_FILE}
+      : {name:"Z服务器资源包背景图.zip", url:RES_FILE};
+    try{
+      var resp=await fetch(encodeURI(file.url),{cache:"no-store"});
+      if(!resp.ok) throw new Error("HTTP "+resp.status);
+      var buf=await resp.arrayBuffer();
+      doDownload(file.name,new Blob([buf],{type:"application/zip"}));
+    }catch(e){ /* 静默保留弹窗，用户可再次点击重试 */ }
+  };
+  $("installClose").onclick=()=>hideModal($("installModal"));
+
   refresh();
 })();
 </script>
